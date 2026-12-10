@@ -112,5 +112,11 @@ export const FamilyProfileSchema = z.object({
   updatedAt: z.string().min(1),
 });
 
+export const PlanTargetsSchema = z.object({
+  dailyEnergy: z.number().positive(),
+  dailyProtein: z.number().positive(),
+  dailyBudget: z.number().positive(),
+});
+
 export type FamilyMember = z.infer<typeof FamilyMemberSchema>;
 export type FamilyProfile = z.infer<typeof FamilyProfileSchema>;

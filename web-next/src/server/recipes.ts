@@ -51,6 +51,7 @@ export function toRecipe(payload: BackendRecipe): Recipe {
     })),
     isLocal: payload.is_local,
     inSeason: payload.in_season,
+    isVegetarian: payload.is_vegetarian,
     tags: payload.tags ?? [],
     priceUpdatedAt: payload.price_updated_at ?? new Date().toISOString(),
   });

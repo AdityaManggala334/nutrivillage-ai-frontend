@@ -3,6 +3,7 @@
 import { Bell, Check, KeyRound, LogOut, Save, ShieldCheck, User, Users } from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
 import { Chip, optionsWith, toggleListItem } from "@/components/chip";
+import { ConfirmButton } from "@/components/confirm-dialog";
 import { PasswordChecklist } from "@/components/password-checklist";
 import {
   Badge,
@@ -16,6 +17,9 @@ import {
   Input,
   Label,
   PasswordInput,
+  RupiahInput,
+  Select,
+  Skeleton,
   Switch,
 } from "@/components/ui";
 import {
@@ -27,17 +31,20 @@ import { useProfile, useSaveProfileMutation } from "@/hooks/use-profile";
 import { initialsOf, useSession } from "@/hooks/use-session";
 import { formatRupiah } from "@/lib/utils";
 import { AccountUpdateSchema, PasswordChangeSchema } from "@/schemas/account";
-import { ALLERGY_OPTIONS, PREFERENCE_OPTIONS } from "@/schemas/explore";
+import {
+  ALLERGY_OPTIONS,
+  PREFERENCE_ONLY,
+} from "@/schemas/explore";
 
 /**
  * FR-18 (data diri), FR-19 (preferensi), FR-21 (notifikasi): halaman Profil.
  *
  * Data diri & notifikasi disimpan di database lewat `/api/account`;
- * data keluarga & preferensi disimpan lewat `/api/profile`.
+ * data keluarga, anggaran & preferensi disimpan lewat `/api/profile`.
  */
 
 const ROLE_LABEL: Readonly<Record<string, string>> = {
-  user: "Masyarakat",
+  user: "Pengguna Pribadi",
   petugas_sppg: "Petugas SPPG",
   admin: "Admin",
   guest: "Tamu",
@@ -49,6 +56,9 @@ const AGE_GROUP_LABEL: Readonly<Record<string, string>> = {
   dewasa: "Dewasa",
   lansia: "Lansia",
 };
+
+/** Kunci pembanding daftar pilihan tanpa peduli urutan. */
+const selectionKey = (items: readonly string[]): string => [...items].sort().join("|");
 
 /** Ikon centang untuk umpan balik "Tersimpan". */
 function SavedFlag({ show }: { readonly show: boolean }) {
@@ -85,6 +95,7 @@ export function ProfileSettings() {
   const [accountError, setAccountError] = useState<string | null>(null);
   const [accountSaved, setAccountSaved] = useState(false);
   const [notifSaved, setNotifSaved] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   useEffect(() => {
     if (account) {
@@ -93,9 +104,13 @@ export function ProfileSettings() {
     }
   }, [account]);
 
-  /* --- Preferensi & pantangan --------------------------------------- */
+  /* --- Anggaran, preferensi & pantangan ----------------------------- */
+  const [dailyBudget, setDailyBudget] = useState("");
+  const [mealsPerDay, setMealsPerDay] = useState("3");
+  const [includeSusu, setIncludeSusu] = useState(true);
   const [preferences, setPreferences] = useState<string[]>([]);
   const [avoided, setAvoided] = useState<string[]>([]);
+  const [budgetError, setBudgetError] = useState<string | null>(null);
   const [prefError, setPrefError] = useState<string | null>(null);
   const [prefSaved, setPrefSaved] = useState(false);
 
@@ -103,8 +118,19 @@ export function ProfileSettings() {
     if (profile) {
       setPreferences([...profile.preferences]);
       setAvoided([...profile.avoidedIngredients]);
+      setDailyBudget(String(Math.round(profile.dailyBudget)));
+      setMealsPerDay(String(profile.mealsPerDay));
+      setIncludeSusu(profile.includeSusu);
     }
   }, [profile]);
+
+  const prefDirty =
+    profile != null &&
+    (Number(dailyBudget) !== Math.round(profile.dailyBudget) ||
+      Number(mealsPerDay) !== profile.mealsPerDay ||
+      includeSusu !== profile.includeSusu ||
+      selectionKey(preferences) !== selectionKey(profile.preferences) ||
+      selectionKey(avoided) !== selectionKey(profile.avoidedIngredients));
 
   /* --- Ganti password ----------------------------------------------- */
   const [currentPassword, setCurrentPassword] = useState("");
@@ -151,14 +177,22 @@ export function ProfileSettings() {
     if (!profile) return;
     setPrefError(null);
     setPrefSaved(false);
+
+    const budgetValue = Number(dailyBudget);
+    if (!dailyBudget || !Number.isFinite(budgetValue) || budgetValue <= 0) {
+      setBudgetError("Budget harian harus lebih dari 0.");
+      return;
+    }
+    setBudgetError(null);
+
     saveProfile.mutate(
       {
-        dailyBudget: profile.dailyBudget,
+        dailyBudget: budgetValue,
         region: profile.region,
         preferences,
         avoidedIngredients: avoided,
-        mealsPerDay: profile.mealsPerDay,
-        includeSusu: profile.includeSusu,
+        mealsPerDay: Number(mealsPerDay),
+        includeSusu,
         members: profile.members.map((member) => ({
           name: member.name,
           age: String(member.age),
@@ -220,6 +254,7 @@ export function ProfileSettings() {
   };
 
   const handleLogout = async () => {
+    setIsLoggingOut(true);
     await fetch("/api/auth/logout", { method: "POST" });
     window.location.assign("/login");
   };
@@ -229,402 +264,465 @@ export function ProfileSettings() {
   const roleLabel = ROLE_LABEL[sessionUser?.role ?? ""] ?? "Pengguna";
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
-      {/* Ringkasan profil */}
-      <Card className="lg:col-span-2">
-        <CardContent>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <div
-              aria-hidden="true"
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-600 text-xl font-bold text-white"
-            >
-              {initialsOf(displayName)}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-lg font-bold text-stone-900 dark:text-stone-50">{displayName}</p>
-              <p className="mt-0.5 truncate text-sm text-stone-500 dark:text-stone-400">
-                {displayEmail}
-              </p>
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                <Badge tone="brand">{roleLabel}</Badge>
-                {isGuest ? <Badge tone="neutral">Mode Tamu</Badge> : null}
+    <div className="space-y-5">
+      <div className="grid gap-5 lg:grid-cols-2">
+        {/* Ringkasan profil */}
+        <Card className="lg:col-span-2">
+          <CardContent>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div
+                aria-hidden="true"
+                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-600 text-xl font-bold text-white"
+              >
+                {accountQuery.isLoading ? "" : initialsOf(displayName)}
               </div>
-            </div>
-            {profile ? (
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
-                <div>
-                  <dt className="text-stone-400">Anggota</dt>
-                  <dd className="font-semibold text-stone-800 dark:text-stone-100">
-                    {profile.members.length} orang
-                  </dd>
+              <div className="min-w-0 flex-1">
+                {accountQuery.isLoading ? (
+                  <Skeleton className="h-6 w-44" />
+                ) : (
+                  <p className="text-lg font-bold text-stone-900 dark:text-stone-50">
+                    {displayName}
+                  </p>
+                )}
+                {accountQuery.isLoading ? (
+                  <Skeleton className="mt-2 h-4 w-56" />
+                ) : (
+                  <p className="mt-0.5 truncate text-sm text-stone-600 dark:text-stone-300">
+                    {displayEmail}
+                  </p>
+                )}
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <Badge tone="brand">{roleLabel}</Badge>
+                  {isGuest ? <Badge tone="neutral">Mode Tamu</Badge> : null}
                 </div>
-                <div>
-                  <dt className="text-stone-400">Budget</dt>
-                  <dd className="font-semibold text-stone-800 dark:text-stone-100">
-                    {formatRupiah(profile.dailyBudget)}
-                  </dd>
-                </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <dt className="text-stone-400">Wilayah</dt>
-                  <dd className="font-semibold text-stone-800 dark:text-stone-100">
+                {profileQuery.isPending ? (
+                  <Skeleton className="mt-2 h-4 w-64" />
+                ) : profile ? (
+                  <p className="mt-2 text-sm text-stone-600 dark:text-stone-300">
+                    {profile.members.length} anggota · {formatRupiah(profile.dailyBudget)}/hari ·{" "}
                     {profile.region}
-                  </dd>
-                </div>
-              </dl>
-            ) : null}
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Data diri (FR-18) */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <User className="size-4 text-brand-600" aria-hidden="true" /> Data Diri
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {accountQuery.isLoading ? (
-            <p className="text-sm text-stone-500 dark:text-stone-400">Memuat data akun…</p>
-          ) : isGuest ? (
-            <div className="space-y-3">
-              <p className="text-sm text-stone-600 dark:text-stone-300">
-                Anda masuk sebagai <b>Tamu</b>. Mode tamu tidak menyimpan data diri maupun notifikasi
-                ke database. Masuk dengan akun untuk menyimpannya.
-              </p>
-              <ButtonLink href="/login">Masuk / Daftar</ButtonLink>
-            </div>
-          ) : (
-            <form onSubmit={handleSaveAccount} className="space-y-4" noValidate>
-              {accountError ? (
-                <p
-                  role="alert"
-                  className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300"
-                >
-                  {accountError}
-                </p>
-              ) : null}
-
-              <div className="space-y-1.5">
-                <Label htmlFor="profile-name">Nama lengkap</Label>
-                <Input
-                  id="profile-name"
-                  value={name}
-                  invalid={Boolean(nameError)}
-                  onChange={(event) => {
-                    setName(event.target.value);
-                    setNameError(null);
-                    setAccountSaved(false);
-                  }}
-                />
-                <FieldError>{nameError}</FieldError>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="profile-email">Email</Label>
-                <Input id="profile-email" value={displayEmail} readOnly disabled />
-                <p className="text-xs text-stone-500 dark:text-stone-400">
-                  Email dipakai untuk masuk sehingga tidak dapat diubah di halaman ini.
-                </p>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="profile-phone">Nomor HP (opsional)</Label>
-                <Input
-                  id="profile-phone"
-                  type="tel"
-                  inputMode="tel"
-                  value={phone}
-                  placeholder="0812xxxxxxx"
-                  invalid={Boolean(phoneError)}
-                  onChange={(event) => {
-                    setPhone(event.target.value);
-                    setPhoneError(null);
-                    setAccountSaved(false);
-                  }}
-                />
-                <FieldError>{phoneError}</FieldError>
-                <p className="text-xs text-stone-500 dark:text-stone-400">
-                  10-15 digit angka; boleh diawali +62.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <Button type="submit" loading={updateAccount.isPending}>
-                  <Save className="size-4" aria-hidden="true" /> Simpan Data Diri
-                </Button>
-                <SavedFlag show={accountSaved} />
-              </div>
-            </form>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Data keluarga (FR-05) */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Users className="size-4 text-brand-600" aria-hidden="true" /> Data Keluarga
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {profileQuery.isPending ? (
-            <p className="text-sm text-stone-500 dark:text-stone-400">Memuat data keluarga…</p>
-          ) : profile ? (
-            <>
-              <dl className="grid grid-cols-2 gap-3 text-sm">
-                <div>
-                  <dt className="text-stone-400">Anggota</dt>
-                  <dd className="font-semibold text-stone-800 dark:text-stone-100">
-                    {profile.members.length} orang
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-stone-400">Budget harian</dt>
-                  <dd className="font-semibold text-stone-800 dark:text-stone-100">
-                    {formatRupiah(profile.dailyBudget)}
-                  </dd>
-                </div>
-                <div className="col-span-2">
-                  <dt className="text-stone-400">Wilayah</dt>
-                  <dd className="font-semibold text-stone-800 dark:text-stone-100">
-                    {profile.region}
-                  </dd>
-                </div>
-              </dl>
-
-              <div>
-                <p className="mb-2 text-sm font-medium text-stone-700 dark:text-stone-200">
-                  Daftar anggota
-                </p>
-                <ul className="space-y-2">
-                  {profile.members.map((member) => (
-                    <li
-                      key={member.id}
-                      className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-800/60"
-                    >
-                      <span className="font-semibold text-stone-800 dark:text-stone-100">
-                        {member.name}
-                      </span>
-                      <span className="text-stone-500 dark:text-stone-400">
-                        • {member.age} tahun
-                      </span>
-                      <span className="text-stone-500 dark:text-stone-400">
-                        • {AGE_GROUP_LABEL[member.ageGroup] ?? member.ageGroup}
-                      </span>
-                      {member.allergies.length > 0 ? (
-                        <span className="text-red-600 dark:text-red-400">
-                          • alergi: {member.allergies.join(", ")}
-                        </span>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <ButtonLink intent="secondary" href="/onboarding?edit=1">
-                Ubah Data Keluarga
-              </ButtonLink>
-            </>
-          ) : (
-            <>
-              <p className="text-sm text-stone-500 dark:text-stone-400">
-                Data keluarga belum diisi.
-              </p>
-              <ButtonLink href="/onboarding">Isi Data Keluarga</ButtonLink>
-            </>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Preferensi & pantangan (FR-19) */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Preferensi &amp; Pantangan</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {!profile ? (
-            <p className="text-sm text-stone-500 dark:text-stone-400">
-              Isi data keluarga terlebih dahulu untuk mengatur preferensi.
-            </p>
-          ) : (
-            <>
-              <div className="space-y-2">
-                <span className="text-sm font-medium text-stone-700 dark:text-stone-200">
-                  Preferensi makanan
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {optionsWith(PREFERENCE_OPTIONS, preferences).map((option) => (
-                    <Chip
-                      key={option}
-                      active={preferences.includes(option)}
-                      onClick={() => {
-                        setPreferences((current) => toggle(current, option));
-                        setPrefSaved(false);
-                      }}
-                    >
-                      {option}
-                    </Chip>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-sm font-medium text-stone-700 dark:text-stone-200">
-                  Bahan yang dihindari (alergi/pantangan)
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {optionsWith(ALLERGY_OPTIONS, avoided).map((option) => (
-                    <Chip
-                      key={option}
-                      danger
-                      active={avoided.includes(option)}
-                      onClick={() => {
-                        setAvoided((current) => toggle(current, option));
-                        setPrefSaved(false);
-                      }}
-                    >
-                      {option}
-                    </Chip>
-                  ))}
-                </div>
-              </div>
-
-              {prefError ? (
-                <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-                  {prefError}
-                </p>
-              ) : null}
-
-              <div className="flex flex-wrap items-center gap-3">
-                <Button
-                  intent="secondary"
-                  loading={saveProfile.isPending}
-                  onClick={handleSavePreferences}
-                >
-                  <Save className="size-4" aria-hidden="true" /> Simpan Preferensi
-                </Button>
-                <SavedFlag show={prefSaved} />
-              </div>
-            </>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Pengaturan akun (FR-21) */}
-      <Card className="lg:col-span-2">
-        <CardHeader>
-          <CardTitle>Pengaturan Akun</CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-6 lg:grid-cols-2">
-          {/* Notifikasi */}
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-2 text-sm text-stone-700 dark:text-stone-200">
-                <Bell className="size-4 text-brand-600" aria-hidden="true" /> Notifikasi
-              </span>
-              <div className="flex items-center gap-3">
-                <SavedFlag show={notifSaved} />
-                <Switch
-                  checked={account?.notificationsEnabled ?? true}
-                  disabled={isGuest || accountQuery.isLoading}
-                  onCheckedChange={handleToggleNotif}
-                  aria-label="Aktifkan notifikasi"
-                />
+                  </p>
+                ) : null}
               </div>
             </div>
-            <p className="text-xs text-stone-500 dark:text-stone-400">
-              {isGuest
-                ? "Mode tamu tidak menyimpan preferensi notifikasi."
-                : "Sakelar disimpan ke akun Anda. Saat dimatikan, daftar notifikasi akan kosong."}
-            </p>
+          </CardContent>
+        </Card>
 
-            <div className="border-t border-stone-100 pt-4 dark:border-stone-800">
-              <Button intent="danger" onClick={handleLogout}>
-                <LogOut className="size-4" aria-hidden="true" /> Keluar dari Akun
-              </Button>
-            </div>
-          </div>
-
-          {/* Ganti password */}
-          <form onSubmit={handleChangePassword} className="space-y-3" noValidate>
-            <p className="flex items-center gap-2 text-sm font-semibold text-stone-700 dark:text-stone-200">
-              <KeyRound className="size-4 text-brand-600" aria-hidden="true" /> Ganti Password
-            </p>
-
-            {isGuest ? (
-              <p className="text-sm text-stone-500 dark:text-stone-400">
-                Mode tamu tidak memiliki password.
-              </p>
+        {/* Data diri (FR-18) */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <User className="size-4 text-brand-600" aria-hidden="true" /> Data Diri
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {accountQuery.isLoading ? (
+              <div aria-busy="true" className="space-y-3">
+                <Skeleton className="h-4 w-24" />
+                <Skeleton className="h-11 w-full" />
+                <Skeleton className="h-11 w-full" />
+                <Skeleton className="h-11 w-full" />
+              </div>
+            ) : isGuest ? (
+              <div className="space-y-3">
+                <p className="text-sm text-stone-600 dark:text-stone-300">
+                  Anda masuk sebagai <b>Tamu</b>. Mode tamu tidak menyimpan data diri maupun
+                  notifikasi ke database. Masuk dengan akun untuk menyimpannya.
+                </p>
+                <ButtonLink href="/login">Masuk / Daftar</ButtonLink>
+              </div>
             ) : (
-              <>
-                {pwdError ? (
+              <form onSubmit={handleSaveAccount} className="space-y-4" noValidate>
+                {accountError ? (
                   <p
                     role="alert"
                     className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300"
                   >
-                    {pwdError}
+                    {accountError}
                   </p>
                 ) : null}
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="pwd-current">Password lama</Label>
-                  <PasswordInput
-                    id="pwd-current"
-                    autoComplete="current-password"
-                    value={currentPassword}
-                    invalid={Boolean(pwdErrors.currentPassword)}
+                  <Label htmlFor="profile-name">Nama akun atau keluarga</Label>
+                  <Input
+                    id="profile-name"
+                    value={name}
+                    invalid={Boolean(nameError)}
                     onChange={(event) => {
-                      setCurrentPassword(event.target.value);
-                      setPwdSaved(false);
+                      setName(event.target.value);
+                      setNameError(null);
+                      setAccountSaved(false);
                     }}
                   />
-                  <FieldError>{pwdErrors.currentPassword}</FieldError>
+                  <FieldError>{nameError}</FieldError>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="pwd-new">Password baru</Label>
-                  <PasswordInput
-                    id="pwd-new"
-                    autoComplete="new-password"
-                    aria-describedby="pwd-new-rules"
-                    value={newPassword}
-                    invalid={Boolean(pwdErrors.newPassword)}
-                    onChange={(event) => {
-                      setNewPassword(event.target.value);
-                      setPwdSaved(false);
-                    }}
-                  />
-                  <PasswordChecklist id="pwd-new-rules" value={newPassword} className="pt-0.5" />
-                  <FieldError>{pwdErrors.newPassword}</FieldError>
+                  <Label htmlFor="profile-email">Email</Label>
+                  <Input id="profile-email" value={displayEmail} readOnly disabled />
+                  <p className="text-xs text-stone-600 dark:text-stone-300">
+                    Email dipakai untuk masuk sehingga tidak dapat diubah di halaman ini.
+                  </p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="pwd-confirm">Ulangi password baru</Label>
-                  <PasswordInput
-                    id="pwd-confirm"
-                    autoComplete="new-password"
-                    value={confirmPassword}
-                    invalid={Boolean(pwdErrors.confirmPassword)}
+                  <Label htmlFor="profile-phone">Nomor HP (opsional)</Label>
+                  <Input
+                    id="profile-phone"
+                    type="tel"
+                    inputMode="tel"
+                    value={phone}
+                    placeholder="0812xxxxxxx"
+                    invalid={Boolean(phoneError)}
                     onChange={(event) => {
-                      setConfirmPassword(event.target.value);
-                      setPwdSaved(false);
+                      setPhone(event.target.value);
+                      setPhoneError(null);
+                      setAccountSaved(false);
                     }}
                   />
-                  <FieldError>{pwdErrors.confirmPassword}</FieldError>
+                  <FieldError>{phoneError}</FieldError>
+                  <p className="text-xs text-stone-600 dark:text-stone-300">
+                    10-15 digit angka; boleh diawali +62.
+                  </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <Button type="submit" intent="secondary" loading={changePassword.isPending}>
-                    <ShieldCheck className="size-4" aria-hidden="true" /> Ganti Password
+                  <Button type="submit" loading={updateAccount.isPending}>
+                    <Save className="size-4" aria-hidden="true" /> Simpan Data Diri
                   </Button>
-                  <SavedFlag show={pwdSaved} />
+                  <SavedFlag show={accountSaved} />
                 </div>
+              </form>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Data keluarga (FR-05) */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="size-4 text-brand-600" aria-hidden="true" /> Data Keluarga
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {profileQuery.isPending ? (
+              <div aria-busy="true" className="space-y-2">
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+              </div>
+            ) : profile ? (
+              <>
+                <div>
+                  <p className="mb-2 text-sm font-medium text-stone-700 dark:text-stone-200">
+                    Daftar anggota ({profile.members.length} orang)
+                  </p>
+                  <ul className="space-y-2">
+                    {profile.members.map((member) => (
+                      <li
+                        key={member.id}
+                        className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-800/60"
+                      >
+                        <span className="font-semibold text-stone-800 dark:text-stone-100">
+                          {member.name}
+                        </span>
+                        <span className="text-stone-600 dark:text-stone-300">
+                          • {member.age} tahun
+                        </span>
+                        <span className="text-stone-600 dark:text-stone-300">
+                          • {AGE_GROUP_LABEL[member.ageGroup] ?? member.ageGroup}
+                        </span>
+                        {member.allergies.length > 0 ? (
+                          <span className="text-red-600 dark:text-red-400">
+                            • alergi: {member.allergies.join(", ")}
+                          </span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <ButtonLink intent="secondary" href="/onboarding/family?edit=1">
+                  Ubah Anggota Keluarga
+                </ButtonLink>
+              </>
+            ) : (
+              <>
+                <p className="text-sm text-stone-600 dark:text-stone-300">
+                  Data keluarga belum diisi.
+                </p>
+                <ButtonLink href="/onboarding/family">Isi Data Keluarga</ButtonLink>
               </>
             )}
-          </form>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+
+        {/* Preferensi, anggaran & porsi (FR-19) */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Preferensi &amp; Anggaran</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {profileQuery.isPending ? (
+              <div aria-busy="true" className="space-y-3">
+                <Skeleton className="h-11 w-full" />
+                <Skeleton className="h-11 w-full" />
+                <Skeleton className="h-24 w-full" />
+              </div>
+            ) : profile ? (
+              <>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="profile-budget">Budget harian</Label>
+                    <RupiahInput
+                      id="profile-budget"
+                      value={dailyBudget}
+                      invalid={Boolean(budgetError)}
+                      onChange={(digits) => {
+                        setDailyBudget(digits);
+                        setBudgetError(null);
+                        setPrefSaved(false);
+                      }}
+                    />
+                    <FieldError>{budgetError}</FieldError>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="profile-meals">Frekuensi makan</Label>
+                    <Select
+                      id="profile-meals"
+                      value={mealsPerDay}
+                      onChange={(event) => {
+                        setMealsPerDay(event.target.value);
+                        setPrefSaved(false);
+                      }}
+                    >
+                      {[1, 2, 3, 4, 5].map((count) => (
+                        <option key={count} value={count}>
+                          {count} kali makan per hari
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+                </div>
+
+                <label className="flex min-h-11 items-center justify-between gap-3 rounded-xl bg-stone-50 px-3 py-2 text-sm font-medium text-stone-700 dark:bg-stone-800/60 dark:text-stone-200">
+                  <span>Sertakan susu dalam rekomendasi</span>
+                  <Switch
+                    checked={includeSusu}
+                    onCheckedChange={(checked) => {
+                      setIncludeSusu(checked);
+                      setPrefSaved(false);
+                    }}
+                    aria-label="Sertakan susu dalam rekomendasi"
+                  />
+                </label>
+
+                <div className="space-y-2">
+                  <span className="text-sm font-medium text-stone-700 dark:text-stone-200">
+                    Preferensi makanan
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {optionsWith(PREFERENCE_ONLY, preferences).map((option) => (
+                      <Chip
+                        key={option}
+                        active={preferences.includes(option)}
+                        onClick={() => {
+                          setPreferences((current) => toggle(current, option));
+                          setPrefSaved(false);
+                        }}
+                      >
+                        {option}
+                      </Chip>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <span className="text-sm font-medium text-stone-700 dark:text-stone-200">
+                    Bahan yang dihindari (alergi/pantangan)
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {optionsWith(ALLERGY_OPTIONS, avoided).map((option) => (
+                      <Chip
+                        key={option}
+                        danger
+                        active={avoided.includes(option)}
+                        onClick={() => {
+                          setAvoided((current) => toggle(current, option));
+                          setPrefSaved(false);
+                        }}
+                      >
+                        {option}
+                      </Chip>
+                    ))}
+                  </div>
+                </div>
+
+                {prefError ? (
+                  <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+                    {prefError}
+                  </p>
+                ) : null}
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button
+                    intent="secondary"
+                    loading={saveProfile.isPending}
+                    disabled={!prefDirty}
+                    onClick={handleSavePreferences}
+                  >
+                    <Save className="size-4" aria-hidden="true" /> Simpan Perubahan
+                  </Button>
+                  {prefDirty ? (
+                    <span className="text-xs font-medium text-amber-700 dark:text-amber-400">
+                      Ada perubahan belum disimpan
+                    </span>
+                  ) : (
+                    <SavedFlag show={prefSaved} />
+                  )}
+                </div>
+              </>
+            ) : (
+              <p className="text-sm text-stone-600 dark:text-stone-300">
+                Isi data keluarga terlebih dahulu untuk mengatur preferensi.
+              </p>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Pengaturan akun (FR-21) */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Pengaturan Akun</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {/* Notifikasi */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <span className="flex items-center gap-2 text-sm text-stone-700 dark:text-stone-200">
+                  <Bell className="size-4 text-brand-600" aria-hidden="true" /> Notifikasi
+                </span>
+                <div className="flex items-center gap-3">
+                  <SavedFlag show={notifSaved} />
+                  <Switch
+                    checked={account?.notificationsEnabled ?? true}
+                    disabled={isGuest || accountQuery.isLoading}
+                    onCheckedChange={handleToggleNotif}
+                    aria-label="Notifikasi"
+                  />
+                </div>
+              </div>
+              <p className="text-xs text-stone-600 dark:text-stone-300">
+                {isGuest
+                  ? "Mode tamu tidak menyimpan preferensi notifikasi."
+                  : "Sakelar disimpan ke akun Anda. Saat dimatikan, daftar notifikasi akan kosong."}
+              </p>
+            </div>
+
+            {/* Ganti password */}
+            <form
+              onSubmit={handleChangePassword}
+              className="space-y-3 border-t border-stone-100 pt-5 dark:border-stone-800"
+              noValidate
+            >
+              <p className="flex items-center gap-2 text-sm font-semibold text-stone-700 dark:text-stone-200">
+                <KeyRound className="size-4 text-brand-600" aria-hidden="true" /> Ganti Password
+              </p>
+
+              {isGuest ? (
+                <p className="text-sm text-stone-600 dark:text-stone-300">
+                  Mode tamu tidak memiliki password.
+                </p>
+              ) : (
+                <>
+                  {pwdError ? (
+                    <p
+                      role="alert"
+                      className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300"
+                    >
+                      {pwdError}
+                    </p>
+                  ) : null}
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="pwd-current">Password lama</Label>
+                    <PasswordInput
+                      id="pwd-current"
+                      autoComplete="current-password"
+                      value={currentPassword}
+                      invalid={Boolean(pwdErrors.currentPassword)}
+                      onChange={(event) => {
+                        setCurrentPassword(event.target.value);
+                        setPwdSaved(false);
+                      }}
+                    />
+                    <FieldError>{pwdErrors.currentPassword}</FieldError>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="pwd-new">Password baru</Label>
+                    <PasswordInput
+                      id="pwd-new"
+                      autoComplete="new-password"
+                      aria-describedby="pwd-new-rules"
+                      value={newPassword}
+                      invalid={Boolean(pwdErrors.newPassword)}
+                      onChange={(event) => {
+                        setNewPassword(event.target.value);
+                        setPwdSaved(false);
+                      }}
+                    />
+                    <PasswordChecklist id="pwd-new-rules" value={newPassword} className="pt-0.5" />
+                    <FieldError>{pwdErrors.newPassword}</FieldError>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="pwd-confirm">Ulangi password baru</Label>
+                    <PasswordInput
+                      id="pwd-confirm"
+                      autoComplete="new-password"
+                      value={confirmPassword}
+                      invalid={Boolean(pwdErrors.confirmPassword)}
+                      onChange={(event) => {
+                        setConfirmPassword(event.target.value);
+                        setPwdSaved(false);
+                      }}
+                    />
+                    <FieldError>{pwdErrors.confirmPassword}</FieldError>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Button type="submit" intent="secondary" loading={changePassword.isPending}>
+                      <ShieldCheck className="size-4" aria-hidden="true" /> Ganti Password
+                    </Button>
+                    <SavedFlag show={pwdSaved} />
+                  </div>
+                </>
+              )}
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Zona keluar — dipisah dari pengaturan agar tidak salah klik. */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white px-5 py-4 shadow-card sm:flex-row sm:items-center sm:justify-between dark:border-stone-800 dark:bg-stone-900">
+        <div>
+          <p className="text-sm font-semibold text-stone-800 dark:text-stone-100">Sesi akun</p>
+          <p className="mt-0.5 text-xs text-stone-600 dark:text-stone-300">
+            Masuk sebagai {displayEmail}. Keluar akan mengakhiri sesi di perangkat ini.
+          </p>
+        </div>
+        <ConfirmButton
+          intent="danger"
+          title="Keluar dari akun?"
+          description="Anda akan keluar dari akun ini dan diarahkan ke halaman masuk."
+          confirmLabel="Keluar"
+          loading={isLoggingOut}
+          onConfirm={() => void handleLogout()}
+        >
+          <LogOut className="size-4" aria-hidden="true" /> Keluar dari Akun
+        </ConfirmButton>
+      </div>
     </div>
   );
 }

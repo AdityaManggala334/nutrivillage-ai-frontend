@@ -32,6 +32,15 @@ export function formatDateId(iso: string): string {
   }).format(new Date(iso));
 }
 
+/** Format jam simpan ISO ke "HH.MM" (24 jam, id-ID). */
+export function formatTimeId(iso: string): string {
+  return new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date(iso));
+}
+
 /** Hash sederhana deterministik untuk query key rekomendasi. */
 export function hashObject(value: unknown): string {
   const json = JSON.stringify(value);

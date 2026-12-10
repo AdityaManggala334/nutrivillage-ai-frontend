@@ -31,6 +31,19 @@ export const BENEFICIARY_LEVEL_ORDER: readonly BeneficiaryLevel[] = [
   "lainnya",
 ];
 
+/**
+ * Waktu sajian MBG per jenjang (Juknis BGN 401.1/2025, Tabel 5.2 butir 6).
+ * TK/PAUD dan SD kelas 1–3 dilayani pagi; jenjang di atasnya siang. Petugas
+ * tidak memilih waktu sajian — nilainya diturunkan dari jenjang.
+ */
+export const servingTimeOf = (level: BeneficiaryLevel): "pagi" | "siang" =>
+  level === "sd_1_3" ? "pagi" : "siang";
+
+export const SERVING_TIME_LABELS: Readonly<Record<"pagi" | "siang", string>> = {
+  pagi: "Makan pagi",
+  siang: "Makan siang",
+};
+
 /* ------------------------------------------------------------------ */
 /* Model respons API                                                   */
 /* ------------------------------------------------------------------ */

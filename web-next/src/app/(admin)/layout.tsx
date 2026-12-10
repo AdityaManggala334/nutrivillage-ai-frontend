@@ -4,7 +4,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { AdminNav } from "@/components/admin-nav";
+import { AdminReveal } from "@/components/admin-reveal";
 import { AdminTopbar } from "@/components/admin-topbar";
+import { ToastProvider } from "@/components/toast";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { getUserByToken } from "@/server/auth";
 
@@ -24,6 +26,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   if (user.role !== "admin") redirect("/dashboard");
 
   return (
+    <ToastProvider>
     <div className="relative isolate min-h-screen bg-stone-100 dark:bg-stone-950">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="animate-mesh absolute -top-32 left-1/3 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl dark:bg-brand-900/25" />
@@ -49,10 +52,11 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         <div className="min-w-0 flex-1">
           <AdminTopbar />
           <main id="konten-utama" className="mx-auto w-full max-w-[1500px] px-4 py-6 md:px-6">
-            {children}
+            <AdminReveal>{children}</AdminReveal>
           </main>
         </div>
       </div>
     </div>
+    </ToastProvider>
   );
 }

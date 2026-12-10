@@ -56,7 +56,7 @@ export function Select({ className, invalid = false, ...props }: SelectProps) {
       aria-invalid={invalid || undefined}
       className={cn(
         fieldBase,
-        "appearance-none bg-[length:1rem] bg-[right_0.75rem_center] bg-no-repeat pr-10",
+        "select-chevron appearance-none bg-[length:1rem] bg-[right_0.75rem_center] bg-no-repeat pr-10",
         invalid
           ? "border-red-400 focus:border-red-500 focus:ring-red-500/30"
           : "border-stone-300 dark:border-stone-700",

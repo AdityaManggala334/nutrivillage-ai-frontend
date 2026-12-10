@@ -102,6 +102,8 @@ export const AdminSppgOfficerSchema = z.object({
   sppgUnit: z.string().min(1),
   region: z.string().min(1),
   position: z.string().nullable(),
+  assignmentLetterFileId: z.string().nullable().optional(),
+  assignmentLetterName: z.string().nullable().optional(),
 });
 
 export const AdminUserSchema = z.object({

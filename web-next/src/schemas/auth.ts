@@ -7,7 +7,7 @@ import { isValidPhone } from "./account";
  * Validasi form autentikasi (FR-01 Registrasi, FR-02 Login) dan model user.
  * Tipe diturunkan dengan `z.infer` (single source of truth).
  *
- * Peran mencakup masyarakat (`user`), petugas SPPG MBG (`petugas_sppg`),
+ * Peran mencakup pengguna pribadi (`user`), petugas SPPG (`petugas_sppg`),
  * admin, dan tamu (`guest`).
  */
 
@@ -21,8 +21,17 @@ export const RegistrableRoleSchema = z.enum(["user", "petugas_sppg"]);
 export type RegistrableRole = z.infer<typeof RegistrableRoleSchema>;
 
 export const REGISTRABLE_ROLE_LABELS: Readonly<Record<RegistrableRole, string>> = {
-  user: "Masyarakat",
-  petugas_sppg: "Petugas SPPG MBG",
+  user: "Pengguna Pribadi",
+  petugas_sppg: "Petugas SPPG",
+};
+
+/** Label peran untuk tampilan admin/profil (konsisten dengan selector registrasi). */
+export const USER_ROLE_LABELS: Readonly<Record<string, string>> = {
+  user: "Pengguna Pribadi",
+  petugas_sppg: "Petugas SPPG",
+  petugas_lapangan: "Petugas Lapangan",
+  admin: "Admin",
+  guest: "Tamu",
 };
 
 export const RegisterSchema = z
@@ -40,19 +49,14 @@ export const RegisterSchema = z
       .regex(/[0-9]/, "Password harus memuat angka"),
     confirmPassword: z.string().min(1, "Konfirmasi password wajib diisi"),
     role: RegistrableRoleSchema.default("user"),
-    /** Opsional (10-15 digit bila diisi). Bisa diubah di halaman Profil. */
+    /** Opsional untuk pengguna pribadi, wajib untuk petugas SPPG. */
     phone: z
       .string()
       .trim()
       .max(30, "Nomor HP terlalu panjang")
-      .refine(isValidPhone, "Nomor HP harus terdiri dari 10-15 digit angka")
+      .refine((value) => !value || isValidPhone(value), "Nomor HP harus terdiri dari 10-15 digit angka")
       .optional(),
-
-    // Field khusus petugas SPPG MBG (wajib bila role = petugas_sppg).
-    nip: z.string().trim().max(50, "NIP maksimal 50 karakter").optional(),
-    sppgUnit: z.string().trim().max(150, "Nama unit maksimal 150 karakter").optional(),
-    region: z.string().trim().max(100, "Wilayah maksimal 100 karakter").optional(),
-    position: z.string().trim().max(100, "Jabatan maksimal 100 karakter").optional(),
+    acceptTerms: z.boolean().refine((value) => value, "Anda harus menyetujui Syarat & Ketentuan"),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Konfirmasi password tidak sama",
@@ -60,21 +64,40 @@ export const RegisterSchema = z
   })
   .superRefine((data, ctx) => {
     if (data.role !== "petugas_sppg") return;
-    const required: ReadonlyArray<readonly [keyof typeof data, string, number]> = [
-      ["nip", "NIP wajib diisi untuk petugas SPPG", 3],
-      ["sppgUnit", "Nama unit SPPG wajib diisi", 3],
-      ["region", "Wilayah SPPG wajib diisi", 3],
-    ];
-    for (const [field, message, min] of required) {
-      const value = data[field];
-      if (typeof value !== "string" || value.trim().length < min) {
-        ctx.addIssue({ code: "custom", path: [field], message });
-      }
+    if (!data.phone || !data.phone.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["phone"],
+        message: "Nomor HP wajib diisi untuk petugas SPPG",
+      });
     }
   });
 
+/** Profil petugas SPPG yang dilengkapi pada onboarding tahap 2. */
+export const SppgProfileSchema = z.object({
+  nip: z.string().trim().min(3, "NIP minimal 3 karakter").max(50, "NIP maksimal 50 karakter"),
+  sppgUnit: z.string().trim().min(3, "Nama unit SPPG minimal 3 karakter").max(150),
+  region: z.string().trim().min(3, "Wilayah SPPG wajib diisi").max(100),
+  position: z.string().trim().max(100).nullish(),
+});
+
+/** Respons POST /api/sppg/upload-assignment. */
+export const UploadAssignmentSchema = z.object({
+  success: z.literal(true),
+  fileId: z.string().min(1),
+});
+
+export type UploadAssignmentResult = z.infer<typeof UploadAssignmentSchema>;
+export const ASSIGNMENT_MAX_BYTES = 2 * 1024 * 1024;
+export const ASSIGNMENT_ALLOWED_TYPES = [
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+] as const;
+
 export type LoginInput = z.infer<typeof LoginSchema>;
 export type RegisterInput = z.infer<typeof RegisterSchema>;
+export type SppgProfileInput = z.infer<typeof SppgProfileSchema>;
 
 export const UserRoleSchema = z.enum([
   "user",
@@ -89,6 +112,9 @@ export const SppgOfficerSchema = z.object({
   sppgUnit: z.string().min(1),
   region: z.string().min(1),
   position: z.string().nullable().optional(),
+  /** Ada isinya = petugas sudah mengunggah surat tugas. */
+  assignmentLetterFileId: z.string().nullable().optional(),
+  assignmentLetterName: z.string().nullable().optional(),
 });
 
 export const UserSchema = z.object({
@@ -97,6 +123,8 @@ export const UserSchema = z.object({
   email: z.email(),
   role: UserRoleSchema,
   createdAt: z.string().min(1),
+  /** false = akun petugas SPPG masih menunggu verifikasi admin. */
+  isActive: z.boolean().default(true),
   sppgOfficer: SppgOfficerSchema.nullable().optional(),
 });
 

@@ -3,10 +3,11 @@ import "server-only";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE } from "@/lib/constants";
 import type { MealPlan, MealPlanEntry, ShoppingList } from "@/schemas/domain";
-import { DayOfWeekSchema, MealSlotSchema } from "@/schemas/domain";
+import { DayOfWeekSchema, MealSlotSchema, SppgComponentSchema } from "@/schemas/domain";
 import {
   BackendError,
   backendAssignMealPlan,
+  backendCopyMealPlanDay,
   backendDeleteShoppingItem,
   backendGenerateShoppingList,
   backendGetShoppingList,
@@ -15,6 +16,7 @@ import {
   backendRemoveMealPlan,
   type BackendMealPlanEntry,
   type BackendShoppingList,
+  type MealPlanScope,
 } from "@/server/backend-api";
 import { getUserByToken } from "@/server/auth";
 import { toRecipe } from "@/server/recipes";
@@ -61,6 +63,9 @@ function toMealPlanEntry(entry: BackendMealPlanEntry): MealPlanEntry | null {
       slot: MealSlotSchema.parse(entry.slot),
       recipe: toRecipe(entry.recipe),
       note: entry.note ?? "",
+      component: entry.mbg_slot ? SppgComponentSchema.parse(entry.mbg_slot) : null,
+      schoolId: entry.school_id ? String(entry.school_id) : null,
+      groupId: entry.group_id ? String(entry.group_id) : null,
     };
   } catch {
     // Data resep tidak lengkap → lewati agar daftar tetap tampil.
@@ -69,9 +74,12 @@ function toMealPlanEntry(entry: BackendMealPlanEntry): MealPlanEntry | null {
 }
 
 /** Jadwal milik sesi aktif untuk satu pekan (dari tabel `meal_plans`). */
-export async function listMealPlansFromDb(weekId: string): Promise<MealPlan> {
+export async function listMealPlansFromDb(
+  weekId: string,
+  scope?: MealPlanScope,
+): Promise<MealPlan> {
   const token = await accountToken();
-  const entries = await backendListMealPlans(token, weekId);
+  const entries = await backendListMealPlans(token, weekId, scope);
   return {
     weekId,
     // B6: label pekan mengikuti pekan yang diminta, bukan selalu "Pekan Ini".
@@ -110,6 +118,9 @@ export async function assignMealPlanDb(input: {
   readonly slot: MealPlanEntry["slot"];
   readonly recipeId: string;
   readonly note: string;
+  readonly schoolId?: string | null;
+  readonly groupId?: string | null;
+  readonly component?: MealPlanEntry["component"];
 }): Promise<MealPlanEntry> {
   const recipeId = Number(input.recipeId);
   if (!Number.isInteger(recipeId) || recipeId <= 0) {
@@ -123,11 +134,35 @@ export async function assignMealPlanDb(input: {
     slot: input.slot,
     recipe_id: recipeId,
     note: input.note,
+    school_id: input.schoolId ? Number(input.schoolId) : null,
+    group_id: input.groupId ? Number(input.groupId) : null,
+    mbg_slot: input.component ?? null,
   });
 
   const mapped = toMealPlanEntry(entry);
   if (!mapped) throw new BackendError("Resep tidak ditemukan.", 404);
   return mapped;
+}
+
+/** Salin seluruh menu satu hari ke hari lain (timpa hari tujuan di backend). */
+export async function copyMealPlanDayDb(input: {
+  readonly weekId: string;
+  readonly fromDay: MealPlanEntry["day"];
+  readonly toDay: MealPlanEntry["day"];
+  readonly schoolId?: string | null;
+  readonly groupId?: string | null;
+}): Promise<MealPlanEntry[]> {
+  const token = await accountToken();
+  const entries = await backendCopyMealPlanDay(token, {
+    week_id: input.weekId,
+    from_day: input.fromDay,
+    to_day: input.toDay,
+    school_id: input.schoolId ? Number(input.schoolId) : null,
+    group_id: input.groupId ? Number(input.groupId) : null,
+  });
+  return entries
+    .map(toMealPlanEntry)
+    .filter((entry): entry is MealPlanEntry => entry !== null);
 }
 
 export async function removeMealPlanDb(entryId: string): Promise<{ entryId: string }> {
@@ -189,6 +224,8 @@ export async function getShoppingListFromDb(): Promise<ShoppingList> {
 export async function generateShoppingListDb(input: {
   readonly weekId?: string;
   readonly recipeId?: string;
+  readonly schoolId?: string | null;
+  readonly groupId?: string | null;
 }): Promise<ShoppingList> {
   const token = await accountToken();
 
@@ -203,6 +240,8 @@ export async function generateShoppingListDb(input: {
   return toShoppingList(
     await backendGenerateShoppingList(token, {
       week_id: input.weekId ?? DEFAULT_WEEK_ID,
+      school_id: input.schoolId ? Number(input.schoolId) : null,
+      group_id: input.groupId ? Number(input.groupId) : null,
     }),
   );
 }

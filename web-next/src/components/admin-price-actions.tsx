@@ -3,6 +3,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Check, X } from "lucide-react";
 import { useState } from "react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { useToast } from "@/components/toast";
 import { Button } from "@/components/ui";
 import type { PriceStatus } from "@/schemas/admin";
 
@@ -16,6 +18,8 @@ export function AdminPriceActions({ id, status }: AdminPriceActionsProps) {
   const queryClient = useQueryClient();
   const [loading, setLoading] = useState<PriceStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [confirmReject, setConfirmReject] = useState(false);
+  const toast = useToast();
 
   const setStatus = async (next: PriceStatus) => {
     setLoading(next);
@@ -37,6 +41,7 @@ export function AdminPriceActions({ id, status }: AdminPriceActionsProps) {
       // Muat ulang daftar harga & statistik dashboard.
       await queryClient.invalidateQueries({ queryKey: ["admin-master", "prices"] });
       await queryClient.invalidateQueries({ queryKey: ["admin-stats"] });
+      toast.notify("success", next === "approved" ? "Harga disetujui." : "Harga ditolak.");
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Gagal");
     } finally {
@@ -51,7 +56,7 @@ export function AdminPriceActions({ id, status }: AdminPriceActionsProps) {
 
   return (
     <div className="flex items-center gap-2">
-      {error ? <span className="text-xs text-red-600">{error}</span> : null}
+      {error ? <span role="alert" className="text-xs text-red-600 dark:text-red-400">{error}</span> : null}
       <Button
         intent="primary"
         size="sm"
@@ -60,14 +65,22 @@ export function AdminPriceActions({ id, status }: AdminPriceActionsProps) {
       >
         <Check className="size-3.5" aria-hidden="true" /> Setujui
       </Button>
-      <Button
-        intent="outline"
-        size="sm"
-        loading={loading === "rejected"}
-        onClick={() => void setStatus("rejected")}
-      >
+      <Button intent="outline" size="sm" onClick={() => setConfirmReject(true)}>
         <X className="size-3.5" aria-hidden="true" /> Tolak
       </Button>
+
+      <ConfirmDialog
+        open={confirmReject}
+        onOpenChange={setConfirmReject}
+        title="Tolak data ini?"
+        description="Data yang ditolak tidak akan dipakai oleh sistem. Tindakan ini dapat dipulihkan dengan menyetujuinya kembali."
+        confirmLabel="Ya, Tolak"
+        loading={loading === "rejected"}
+        onConfirm={() => {
+          setConfirmReject(false);
+          void setStatus("rejected");
+        }}
+      />
     </div>
   );
 }

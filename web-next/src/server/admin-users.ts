@@ -40,6 +40,8 @@ function toAdminUser(user: BackendAdminUser): AdminUser {
           sppgUnit: user.sppg_officer.sppg_unit,
           region: user.sppg_officer.region,
           position: user.sppg_officer.position,
+          assignmentLetterFileId: user.sppg_officer.assignment_letter_file_id,
+          assignmentLetterName: user.sppg_officer.assignment_letter_name,
         }
       : null,
     schoolsCount: user.schools_count,

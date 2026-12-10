@@ -74,13 +74,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html
+      lang="id"
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${playfair.variable} ${dmSans.variable}`}
+    >
       <head>
         <ThemeScript />
       </head>
-      <body
-        className={`${plusJakarta.variable} ${playfair.variable} ${dmSans.variable} min-h-screen font-sans`}
-      >
+      <body className="min-h-screen font-sans">
         <Providers>
           <a
             href="#konten-utama"

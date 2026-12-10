@@ -78,3 +78,19 @@ export async function apiDelete<TResult>(
   });
   return parseResponse(response, schema);
 }
+
+/** Unggah berkas multipart (mis. surat tugas SPPG) dengan validasi respons. */
+export async function apiUpload<TResult>(
+  url: string,
+  file: File,
+  schema: z.ZodType<TResult>,
+): Promise<TResult> {
+  const body = new FormData();
+  body.append("file", file);
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { Accept: "application/json" },
+    body,
+  });
+  return parseResponse(response, schema);
+}

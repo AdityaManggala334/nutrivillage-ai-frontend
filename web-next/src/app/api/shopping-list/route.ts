@@ -14,7 +14,11 @@ import { backendErrorResponse, jsonError, parseJsonBody } from "@/server/http";
 export const dynamic = "force-dynamic";
 
 const GenerateBodySchema = z.union([
-  z.object({ weekId: z.string().min(1) }),
+  z.object({
+    weekId: z.string().min(1),
+    schoolId: z.string().min(1).nullish(),
+    groupId: z.string().min(1).nullish(),
+  }),
   z.object({ recipeId: z.string().min(1) }),
 ]);
 

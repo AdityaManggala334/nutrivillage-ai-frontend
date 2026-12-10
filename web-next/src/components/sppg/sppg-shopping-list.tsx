@@ -6,10 +6,11 @@ import { useMemo } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { SppgContextSelector } from "@/components/sppg/sppg-context-selector";
 import { Badge, ButtonLink, GlassCard } from "@/components/ui";
-import { useRecipes } from "@/hooks/use-recipes";
-import { useBudgetPolicies } from "@/hooks/use-schools";
+import { useSppgMealPlan } from "@/hooks/use-sppg-meal-plan";
+import { useBudgetPolicies, useSchools } from "@/hooks/use-schools";
+import { DEFAULT_WEEK_ID } from "@/lib/constants";
 import { formatRupiah } from "@/lib/utils";
-import { planKeyOf, totalPorsi, useSppgStore } from "@/stores/sppg-store";
+import { totalPorsi, useSppgStore } from "@/stores/sppg-store";
 
 interface MergedItem {
   readonly name: string;
@@ -18,31 +19,29 @@ interface MergedItem {
   price: number;
 }
 
-/** Shopping List Petugas SPPG — dihitung dari Meal Planner (yield-aware). */
+/** Shopping List Petugas SPPG — dihitung dari paket MBG di Meal Planner. */
 export function SppgShoppingList() {
-  const recipesQuery = useRecipes();
   const budgetQuery = useBudgetPolicies();
+  const schoolsQuery = useSchools();
   const rows = useSppgStore((state) => state.rows);
   const label = useSppgStore((state) => state.label);
+  const schoolId = useSppgStore((state) => state.schoolId);
+  const groupId = useSppgStore((state) => state.groupId);
   const contextBudget = useSppgStore((state) => state.budgetPerPortion);
-  const plans = useSppgStore((state) => state.plans);
+  const planQuery = useSppgMealPlan(DEFAULT_WEEK_ID, schoolId, groupId);
 
   const studentCount = totalPorsi(rows);
-  const planKey = planKeyOf(rows, label);
-  const schedule = useMemo(() => plans[planKey] ?? {}, [plans, planKey]);
-  const mealCount = Object.keys(schedule).length;
-
-  const recipeById = useMemo(
-    () => new Map((recipesQuery.data ?? []).map((recipe) => [recipe.id, recipe])),
-    [recipesQuery.data],
+  const schedule = useMemo(
+    () => planQuery.data?.entries ?? [],
+    [planQuery.data],
   );
+  const mealCount = schedule.length;
 
   const { items, total } = useMemo(() => {
     const map = new Map<string, MergedItem>();
     if (studentCount <= 0) return { items: [], total: 0 };
-    for (const recipeId of Object.values(schedule)) {
-      const recipe = recipeById.get(recipeId);
-      if (!recipe) continue;
+    for (const entry of schedule) {
+      const recipe = entry.recipe;
       const factor = studentCount / recipe.servings;
       for (const ingredient of recipe.ingredients) {
         const key = `${ingredient.name.toLowerCase()}::${ingredient.unit}`;
@@ -59,9 +58,11 @@ export function SppgShoppingList() {
     }
     const list = [...map.values()].sort((a, b) => b.price - a.price);
     return { items: list, total: list.reduce((acc, item) => acc + item.price, 0) };
-  }, [schedule, recipeById, studentCount]);
+  }, [schedule, studentCount]);
 
-  const perPortionAvg = mealCount > 0 ? total / (studentCount * mealCount) : 0;
+  const dayCount = new Set(schedule.map((entry) => entry.day)).size;
+  // Biaya per porsi per hari: total dibagi (porsi × jumlah hari terisi).
+  const perPortionAvg = dayCount > 0 ? total / (studentCount * dayCount) : 0;
   const globalPolicy = (budgetQuery.data ?? []).find((policy) => policy.scope === "global");
   const limit =
     contextBudget ?? (globalPolicy?.verified ? globalPolicy.amountPerPortion : null);
@@ -74,11 +75,27 @@ export function SppgShoppingList() {
         <SppgContextSelector />
       </GlassCard>
 
-      {rows.length === 0 ? (
+      {schoolsQuery.isPending ? (
+        <div className="space-y-3" aria-busy="true">
+          <p role="status" className="sr-only">
+            Memuat konteks sekolah…
+          </p>
+          <GlassCard className="h-28 w-full animate-pulse p-5" />
+          <GlassCard className="h-64 w-full animate-pulse p-5" />
+        </div>
+      ) : rows.length === 0 ? (
         <EmptyState
           title="Belum ada konteks rencana"
           description="Pilih sekolah & kelompok di atas atau susun porsi lewat Explore SPPG, lalu tambahkan menu di Meal Planner."
         />
+      ) : planQuery.isPending ? (
+        <div className="space-y-3" aria-busy="true">
+          <p role="status" className="sr-only">
+            Memuat rencana menu…
+          </p>
+          <GlassCard className="h-28 w-full animate-pulse p-5" />
+          <GlassCard className="h-64 w-full animate-pulse p-5" />
+        </div>
       ) : mealCount === 0 ? (
         <EmptyState
           title="Belum ada rencana menu"
@@ -93,7 +110,8 @@ export function SppgShoppingList() {
                 <p className="text-xs text-stone-400">Konteks</p>
                 <p className="mt-0.5 font-semibold text-stone-900">{label}</p>
                 <p className="mt-1 text-xs text-stone-500">
-                  {studentCount} siswa ({rows.length} jenjang) • {mealCount} menu terjadwal
+                  {studentCount} siswa ({rows.length} jenjang) • {mealCount} komponen pada{" "}
+                  {dayCount} hari
                 </p>
               </div>
               <div className="text-right">

@@ -1,11 +1,13 @@
 "use client";
 
-import { Loader2, Plus, Trash2 } from "lucide-react";
+import { Loader2, Lock, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Button, FieldError, Input, Label, Select } from "@/components/ui";
+import { DietaryPreferences } from "@/components/explore/dietary-preferences";
+import { Button, FieldError, Input, Label, RupiahInput, Select } from "@/components/ui";
 import { useProfile, useSaveProfileMutation } from "@/hooks/use-profile";
 import { useSession } from "@/hooks/use-session";
+import { MADIUN_REGION } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { ALLERGY_OPTIONS } from "@/schemas/explore";
 import {
@@ -37,41 +39,6 @@ const emptyMember = (): MemberInput => ({
 const toggleItem = (list: readonly string[], value: string): string[] =>
   list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 
-const SLIDES = [
-  {
-    title: "Selamat datang di NutriVillage AI",
-    description:
-      "Aplikasi ini membantu keluarga menyusun menu harian bergizi dengan mempertimbangkan anggaran dan pangan lokal Madiun.",
-    points: [
-      "Rekomendasi paket makan lengkap: pokok, hewani, nabati, sayur, buah, dan susu.",
-      "Porsi dan kebutuhan gizi dihitung per anggota keluarga.",
-      "Semua saran bisa disesuaikan dengan budget dan pantangan.",
-    ],
-  },
-  {
-    title: "Sesuaikan dengan budget keluarga",
-    description:
-      "Tentukan anggaran harian Anda. Menu yang melebihi budget otomatis tidak akan direkomendasikan.",
-    points: [
-      "Harga bahan diperbarui dan diverifikasi admin.",
-      "Anda bisa mengubah budget kapan saja di Explore.",
-      "Biaya per porsi ditampilkan transparan.",
-    ],
-  },
-  {
-    title: "Manfaatkan pangan lokal & musiman",
-    description:
-      "Rekomendasi mengutamakan komoditas lokal yang sedang musim agar lebih hemat dan segar.",
-    points: [
-      "Skor lokal dan musim ikut menentukan pilihan menu.",
-      "Bahan yang sedang musim cenderung lebih hemat.",
-      "Menu tetap menghormati alergi dan pantangan keluarga.",
-    ],
-  },
-] as const;
-
-const MAX_STEP = SLIDES.length;
-
 type FormErrors = Record<string, string>;
 
 const mapIssues = (issues: ReadonlyArray<{ path: PropertyKey[]; message: string }>): FormErrors => {
@@ -92,11 +59,9 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
   const isGuest = sessionQuery.data?.role === "guest";
   const prefilled = useRef(false);
 
-  const [step, setStep] = useState(editMode ? MAX_STEP : 0);
   const [dailyBudget, setDailyBudget] = useState("75000");
-  const [region, setRegion] = useState("Kabupaten Madiun");
-  const [preferences, setPreferences] = useState("sayur, ikan");
-  const [avoidedIngredients, setAvoidedIngredients] = useState("");
+  const [preferences, setPreferences] = useState<string[]>(["Sayur"]);
+  const [avoidedIngredients, setAvoidedIngredients] = useState<string[]>([]);
   const [mealsPerDay, setMealsPerDay] = useState("3");
   const [includeSusu, setIncludeSusu] = useState(true);
   const [members, setMembers] = useState<MemberInput[]>([emptyMember()]);
@@ -115,9 +80,8 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
     const profile = profileQuery.data;
     if (!editMode || prefilled.current || !profile) return;
     setDailyBudget(String(profile.dailyBudget));
-    setRegion(profile.region);
-    setPreferences(profile.preferences.join(", "));
-    setAvoidedIngredients(profile.avoidedIngredients.join(", "));
+    setPreferences(profile.preferences);
+    setAvoidedIngredients(profile.avoidedIngredients);
     setMealsPerDay(String(profile.mealsPerDay));
     setIncludeSusu(profile.includeSusu);
     setMembers(
@@ -171,7 +135,7 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
     event.preventDefault();
     const payload = {
       dailyBudget,
-      region,
+      region: MADIUN_REGION,
       preferences,
       avoidedIngredients,
       mealsPerDay,
@@ -200,9 +164,6 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
     });
   };
 
-  const isForm = step >= MAX_STEP;
-  const slide = SLIDES[Math.min(step, SLIDES.length - 1)] ?? SLIDES[0];
-
   if (isProcessing) {
     return (
       <section aria-labelledby="onboarding-title" className="app-container flex justify-center py-24">
@@ -229,20 +190,7 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
           Onboarding NutriVillage AI
         </h1>
 
-        <p className="mb-2 text-center text-xs font-medium text-stone-500">
-          Langkah {Math.min(step + 1, MAX_STEP)} dari {MAX_STEP}
-        </p>
-        <ol className="flex items-center justify-center gap-2" aria-label="Progres onboarding">
-          {[0, 1, 2, 3].map((index) => (
-            <li
-              key={index}
-              className={`h-2 w-10 rounded-full transition-colors duration-500 ${index <= step ? "bg-brand-600" : "bg-stone-200"}`}
-            />
-          ))}
-        </ol>
-
-        <div className="glass-strong animate-scale-in mt-6 min-h-[26rem] rounded-3xl p-6 sm:min-h-[30rem] sm:p-10">
-          {isForm ? (
+        <div className="glass-strong animate-scale-in mt-6 rounded-3xl p-6 sm:p-10">
             <form onSubmit={handleSubmit} noValidate className="animate-fade-in">
               {serverError ? (
                 <div
@@ -260,59 +208,35 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
                   riwayat, dan rencana menu tersimpan. Anda tetap bisa memakai Explore secara manual.
                 </div>
               ) : null}
-              <h2 className="text-xl">Ringkasan Keluarga</h2>
+              <h2 className="text-xl">Ringkasan keluarga</h2>
               <p className="mt-1 text-sm text-stone-600">
                 Isi anggaran, wilayah, dan anggota keluarga agar rekomendasi lebih tepat.
               </p>
 
               <div className="mt-5 grid gap-x-4 sm:grid-cols-2">
                 <div className="mb-3 space-y-1.5">
-                  <Label htmlFor="family-budget">Budget Harian (Rp)</Label>
-                  <Input
+                  <Label htmlFor="family-budget">Anggaran harian</Label>
+                  <RupiahInput
                     id="family-budget"
-                    type="number"
-                    min={10000}
-                    max={5000000}
-                    step={5000}
-                    placeholder="Contoh: 75000"
+                    placeholder="75.000"
                     value={dailyBudget}
                     invalid={Boolean(errors.dailyBudget)}
-                    onChange={(event) => setDailyBudget(event.target.value)}
+                    onChange={setDailyBudget}
                   />
                   <FieldError>{errors.dailyBudget}</FieldError>
                 </div>
                 <div className="mb-3 space-y-1.5">
-                  <Label htmlFor="family-region">Wilayah</Label>
-                  <Input
-                    id="family-region"
-                    value={region}
-                    invalid={Boolean(errors.region)}
-                    onChange={(event) => setRegion(event.target.value)}
-                  />
-                  <FieldError>{errors.region}</FieldError>
+                  <Label>Wilayah</Label>
+                  <p className="flex h-11 items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-sm font-medium text-stone-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200">
+                    <Lock className="size-3.5 shrink-0 text-stone-400" aria-hidden="true" />
+                    {MADIUN_REGION}
+                  </p>
+                  <p className="text-xs text-stone-500 dark:text-stone-400">
+                    Layanan saat ini hanya menjangkau Kabupaten Madiun.
+                  </p>
                 </div>
                 <div className="mb-3 space-y-1.5">
-                  <Label htmlFor="family-preferences">Preferensi Makanan</Label>
-                  <Input
-                    id="family-preferences"
-                    placeholder="Contoh: sayur, ikan"
-                    value={preferences}
-                    onChange={(event) => setPreferences(event.target.value)}
-                  />
-                  <p className="text-xs text-stone-500">Pisahkan dengan koma.</p>
-                </div>
-                <div className="mb-3 space-y-1.5">
-                  <Label htmlFor="family-avoided">Bahan yang Dihindari</Label>
-                  <Input
-                    id="family-avoided"
-                    placeholder="Contoh: kacang, seafood"
-                    value={avoidedIngredients}
-                    onChange={(event) => setAvoidedIngredients(event.target.value)}
-                  />
-                  <p className="text-xs text-stone-500">Pisahkan dengan koma.</p>
-                </div>
-                <div className="mb-3 space-y-1.5">
-                  <Label htmlFor="family-meals">Makan per Hari</Label>
+                  <Label htmlFor="family-meals">Waktu makan per hari</Label>
                   <Input
                     id="family-meals"
                     type="number"
@@ -325,7 +249,7 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
                   <FieldError>{errors.mealsPerDay}</FieldError>
                 </div>
                 <div className="mb-3 space-y-1.5">
-                  <Label htmlFor="family-susu">Sertakan Susu</Label>
+                  <Label htmlFor="family-susu">Sertakan susu</Label>
                   <label className="flex items-center gap-2 py-2 text-sm text-stone-700 dark:text-stone-200">
                     <input
                       id="family-susu"
@@ -339,7 +263,18 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
                 </div>
               </div>
 
-              <h3 className="mt-8 text-lg">Anggota Keluarga</h3>
+              <div className="mt-8 rounded-xl border border-stone-200 p-4 dark:border-stone-800">
+                <DietaryPreferences
+                  preferences={preferences}
+                  allergies={avoidedIngredients}
+                  onChange={({ preferences: nextPreferences, allergies: nextAvoided }) => {
+                    setPreferences(nextPreferences);
+                    setAvoidedIngredients(nextAvoided);
+                  }}
+                />
+              </div>
+
+              <h3 className="mt-8 text-lg">Anggota keluarga</h3>
               <p className="mt-1 text-sm text-stone-600">Tambahkan seluruh anggota keluarga.</p>
 
               <div className="mt-4 space-y-4">
@@ -499,41 +434,6 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
                 </Button>
               </div>
             </form>
-          ) : (
-            <>
-              <div className="flex flex-1 flex-col justify-center text-center">
-                <div
-                  className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-100 text-2xl font-bold text-brand-700"
-                  aria-hidden="true"
-                >
-                  {step + 1}
-                </div>
-                <h2 className="mt-6 text-2xl sm:text-3xl">{slide.title}</h2>
-                <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-300">
-                  {slide.description}
-                </p>
-                <ul className="mx-auto mt-6 grid max-w-2xl gap-2 text-left text-sm text-stone-700 sm:grid-cols-3 dark:text-stone-300">
-                  {slide.points.map((point) => (
-                    <li key={point} className="rounded-xl bg-white/60 p-3 dark:bg-stone-900/40">
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-8 flex items-center justify-between gap-3">
-                <Button
-                  intent="ghost"
-                  onClick={() => setStep((current) => Math.max(0, current - 1))}
-                  disabled={step === 0}
-                >
-                  Kembali
-                </Button>
-                <Button onClick={() => setStep((current) => current + 1)}>
-                  {step >= SLIDES.length - 1 ? "Isi Data Keluarga" : "Lanjut"}
-                </Button>
-              </div>
-            </>
-          )}
         </div>
       </div>
     </section>

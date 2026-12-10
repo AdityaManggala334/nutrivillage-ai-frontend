@@ -62,32 +62,39 @@ export function RecipeActions({ recipeId, recipeName }: RecipeActionsProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
-        <SaveRecipeButton recipeId={recipeId} />
-        <FavoriteToggleButton recipeId={recipeId} />
-        <Button
-          intent="harvest"
-          size="sm"
-          loading={shoppingMutation.isPending}
-          onClick={handleShopping}
-        >
-          <ShoppingCart className="size-4" aria-hidden="true" /> Tambah ke Shopping List
-        </Button>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="min-w-0">
+          <SaveRecipeButton recipeId={recipeId} className="h-11 w-full" />
+        </div>
+        <div className="min-w-0">
+          <FavoriteToggleButton recipeId={recipeId} className="h-11 w-full" />
+        </div>
       </div>
 
-      <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 dark:border-stone-800 dark:bg-stone-900/60">
-        <p className="mb-3 flex items-center gap-2 text-sm font-medium text-stone-700 dark:text-stone-200">
+      <Button
+        intent="harvest"
+        fullWidth
+        loading={shoppingMutation.isPending}
+        onClick={handleShopping}
+      >
+        <ShoppingCart className="size-4" aria-hidden="true" /> Tambah ke Shopping List
+      </Button>
+
+      <div className="space-y-4 rounded-xl border border-stone-200 bg-stone-50 p-5 dark:border-stone-800 dark:bg-stone-900/60">
+        <p className="flex items-center gap-2 text-sm font-medium text-stone-700 dark:text-stone-200">
           <CalendarPlus className="size-4 text-brand-600" aria-hidden="true" />
           Tambahkan ke Meal Planner
         </p>
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="space-y-1">
-            <Label htmlFor="assign-day">Hari</Label>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-4">
+            <Label htmlFor="assign-day" className="shrink-0">
+              Hari
+            </Label>
             <Select
               id="assign-day"
               value={day}
               onChange={(event) => setDay(event.target.value as DayOfWeek)}
-              className="w-36"
+              className="h-10 w-36 shrink-0 sm:w-40"
             >
               {DAYS.map((option) => (
                 <option key={option} value={option}>
@@ -96,13 +103,15 @@ export function RecipeActions({ recipeId, recipeName }: RecipeActionsProps) {
               ))}
             </Select>
           </div>
-          <div className="space-y-1">
-            <Label htmlFor="assign-slot">Waktu makan</Label>
+          <div className="flex items-center justify-between gap-4">
+            <Label htmlFor="assign-slot" className="shrink-0">
+              Waktu makan
+            </Label>
             <Select
               id="assign-slot"
               value={slot}
               onChange={(event) => setSlot(event.target.value as MealSlot)}
-              className="w-40"
+              className="h-10 w-36 shrink-0 sm:w-40"
             >
               {MEAL_SLOTS.map((option) => (
                 <option key={option} value={option}>
@@ -111,7 +120,9 @@ export function RecipeActions({ recipeId, recipeName }: RecipeActionsProps) {
               ))}
             </Select>
           </div>
-          <Button onClick={handleAssign} loading={assignMutation.isPending}>
+        </div>
+        <div className="flex justify-end">
+          <Button onClick={handleAssign} loading={assignMutation.isPending} className="min-w-32">
             Jadwalkan
           </Button>
         </div>

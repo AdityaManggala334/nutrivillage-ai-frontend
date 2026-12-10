@@ -64,7 +64,7 @@ export default async function AdminMonitoringPage() {
                 <AdminStatusBadge status={log.status} />
               </AdminCell>
               <AdminCell>{log.source}</AdminCell>
-              <AdminCell>{log.message}</AdminCell>
+              <AdminCell className="max-w-[22rem]"><span className="line-clamp-2 whitespace-normal break-words text-stone-600 dark:text-stone-300">{log.message}</span></AdminCell>
               <AdminCell className="tabular-nums">{log.itemsScraped}</AdminCell>
             </tr>
           ))}

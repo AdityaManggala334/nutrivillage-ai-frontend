@@ -1,18 +1,6 @@
 "use client";
 
-import {
-  ArrowRight,
-  Calendar,
-  Compass,
-  Heart,
-  History,
-  Leaf,
-  ShoppingCart,
-  Sprout,
-  Apple,
-  User,
-  Wallet,
-} from "lucide-react";
+import { ArrowRight, User } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { ErrorState } from "@/components/error-state";
@@ -48,37 +36,6 @@ const toPayload = (profile: FamilyProfile): ExploreFormData => ({
   includeSusu: profile.includeSusu,
 });
 
-function QuickAction({
-  title,
-  description,
-  href,
-  icon: Icon,
-}: {
-  title: string;
-  description: string;
-  href: string;
-  icon: typeof Compass;
-}) {
-  return (
-    <Link
-      href={href}
-      className="glass-subtle lift group flex items-center gap-4 rounded-xl p-4 text-left"
-    >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
-        <Icon className="size-[19px]" aria-hidden="true" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold text-stone-800">{title}</span>
-        <span className="mt-0.5 block text-[11px] text-stone-400">{description}</span>
-      </span>
-      <ArrowRight
-        className="size-4 text-stone-300 transition group-hover:translate-x-0.5 group-hover:text-brand-600"
-        aria-hidden="true"
-      />
-    </Link>
-  );
-}
-
 /** FR-07: halaman utama dashboard. */
 export function DashboardHome() {
   const { data: user } = useSession();
@@ -92,27 +49,20 @@ export function DashboardHome() {
 
   return (
     <div className="space-y-7">
-      {/* Greeting */}
-      <section className="animate-fade-up">
-        <p className="text-xs font-medium text-brand-700">Selamat datang kembali</p>
-        <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 id="dashboard-title" className="text-2xl font-bold tracking-tight text-stone-900 md:text-3xl">
-              Halo, {userName}
-            </h1>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-stone-500">
-              Temukan pilihan makanan yang sesuai kebutuhan keluarga dan budget harianmu.
-            </p>
-          </div>
-          <div className="hidden md:block">
-            <Badge tone="brand" className="px-2.5 py-1 text-xs">
-              Pangan Lokal Madiun
-            </Badge>
-          </div>
-        </div>
+      {/* Sapaan — satu judul, tanpa label kecil di atasnya */}
+      <section>
+        <h1
+          id="dashboard-title"
+          className="font-editorial text-[2rem] leading-[1.1] font-medium tracking-[-0.01em] text-balance text-stone-900 md:text-[2.6rem] dark:text-stone-50"
+        >
+          Halo, {userName}
+        </h1>
+        <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-pretty text-stone-500 dark:text-stone-400">
+          Temukan pilihan makanan yang sesuai kebutuhan keluarga dan budget harianmu.
+        </p>
       </section>
 
-      {/* Profile summary */}
+      {/* Profile summary — sengaja dipertahankan seperti versi lama */}
       {profileQuery.isPending ? (
         <div className="glass-subtle h-32 animate-pulse rounded-2xl" />
       ) : !profile ? (
@@ -124,7 +74,7 @@ export function DashboardHome() {
             Lengkapi data keluarga agar rekomendasi menu dapat disesuaikan dengan kebutuhanmu.
           </p>
           <div className="mt-4">
-            <ButtonLink href="/onboarding">Lengkapi Profil</ButtonLink>
+            <ButtonLink href="/onboarding/family">Lengkapi Profil</ButtonLink>
           </div>
         </div>
       ) : (
@@ -202,163 +152,81 @@ export function DashboardHome() {
         />
       ) : null}
 
-      {/* Two columns */}
-      <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="min-w-0">
-          <section aria-labelledby="recommendation-title">
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-semibold tracking-wider text-brand-700 uppercase">
-                  Untuk keluargamu
-                </p>
-                <h2 id="recommendation-title" className="mt-1 text-xl font-bold text-stone-900">
-                  Rekomendasi Terakhir
-                </h2>
-                <p className="mt-1 text-xs text-stone-500">
-                  Pilihan berdasarkan profil dan budget keluarga.
-                </p>
-              </div>
-              <Link
-                href="/explore"
-                className="flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-900"
-              >
-                Lihat semua
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-            {!profile ? (
-              <div className="glass-subtle rounded-2xl p-8 text-center">
-                <p className="text-sm font-semibold text-stone-800">Belum ada rekomendasi</p>
-                <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500">
-                  Lengkapi profil keluarga terlebih dahulu, lalu buat rekomendasi melalui Explore.
-                </p>
-                <div className="mt-4">
-                  <ButtonLink href="/onboarding">Lengkapi Profil</ButtonLink>
-                </div>
-              </div>
-            ) : recommendations.isPending ? (
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {[0, 1, 2].map((index) => (
-                  <RecipeCardSkeleton key={index} />
-                ))}
-              </div>
-            ) : recommendations.isError ? (
-              <ErrorState
-                title="Rekomendasi belum dapat dimuat"
-                message={
-                  recommendations.error instanceof Error
-                    ? recommendations.error.message
-                    : "Terjadi kesalahan."
-                }
-                action={
-                  <Button
-                    intent="danger"
-                    onClick={() => void recommendations.refetch()}
-                    loading={recommendations.isFetching}
-                  >
-                    Coba Lagi
-                  </Button>
-                }
-              />
-            ) : !recommendations.data || recommendations.data.meals.length === 0 ? (
-              <div className="glass-subtle rounded-2xl p-8 text-center">
-                <p className="text-sm font-semibold text-stone-800">Belum ada rekomendasi</p>
-                <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500">
-                  Coba buat rekomendasi menu melalui Explore berdasarkan kebutuhan keluarga.
-                </p>
-                <div className="mt-4">
-                  <ButtonLink href="/explore">Buka Explore</ButtonLink>
-                </div>
-              </div>
-            ) : (
-              <MealPlanResults plan={recommendations.data!} compact />
-            )}
-          </section>
-
-          {/* Quick actions */}
-          <section className="mt-9">
-            <div className="mb-4">
-              <h2 className="text-lg font-bold text-stone-900">Akses Cepat</h2>
-              <p className="mt-1 text-xs text-stone-500">
-                Lanjutkan aktivitasmu di NutriVillage AI.
-              </p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <QuickAction title="Explore Menu" description="Buat rekomendasi baru" href="/explore" icon={Compass} />
-              <QuickAction title="Meal Planner" description="Atur menu selama 7 hari" href="/meal-planner" icon={Calendar} />
-              <QuickAction title="Daftar Belanja" description="Kelola bahan yang akan dibeli" href="/shopping-list" icon={ShoppingCart} />
-              <QuickAction title="Riwayat" description="Lihat rekomendasi sebelumnya" href="/history" icon={History} />
-              <QuickAction title="Menu Favorit" description="Menu yang kamu tandai favorit" href="/favorites" icon={Heart} />
-            </div>
-          </section>
+      {/* Rekomendasi — lebar penuh setelah kolom kanan dihapus */}
+      <section aria-labelledby="recommendation-title">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="recommendation-title" className="text-xl font-bold text-stone-900 dark:text-stone-50">
+              Menu untuk keluargamu
+            </h2>
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+              Disesuaikan dengan profil dan budget keluarga.
+            </p>
+          </div>
+          <Link
+            href="/explore"
+            className="text-xs font-semibold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300"
+          >
+            Lihat semua
+          </Link>
         </div>
 
-        {/* Right column */}
-        <aside className="space-y-4">
-          <section className="glass rounded-2xl p-5">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-[11px] font-medium text-stone-400">Budget Harian</p>
-                <p className="mt-1 text-xl font-bold text-stone-900">
-                  {profile ? formatRupiah(profile.dailyBudget) : "—"}
-                </p>
-              </div>
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white" aria-hidden="true">
-                <Wallet className="size-[18px]" />
-              </span>
+        {!profile ? (
+          <div className="glass-subtle rounded-2xl p-8 text-center">
+            <p className="text-sm font-semibold text-stone-800">Belum ada rekomendasi</p>
+            <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500">
+              Lengkapi profil keluarga terlebih dahulu, lalu buat rekomendasi melalui Explore.
+            </p>
+            <div className="mt-4">
+              <ButtonLink href="/onboarding/family">Lengkapi Profil</ButtonLink>
             </div>
-            <div className="mt-4 border-t border-stone-200/70 pt-3 dark:border-stone-700/60">
-              <p className="text-[10px] leading-relaxed text-stone-400">
-                Batas anggaran bahan pangan harian yang dipakai mesin rekomendasi. Ubah melalui
-                Pengaturan Profil.
-              </p>
+          </div>
+        ) : recommendations.isPending ? (
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {[0, 1, 2].map((index) => (
+              <RecipeCardSkeleton key={index} />
+            ))}
+          </div>
+        ) : recommendations.isError ? (
+          <ErrorState
+            title="Rekomendasi belum dapat dimuat"
+            message={
+              recommendations.error instanceof Error
+                ? recommendations.error.message
+                : "Terjadi kesalahan."
+            }
+            action={
+              <Button
+                intent="danger"
+                onClick={() => void recommendations.refetch()}
+                loading={recommendations.isFetching}
+              >
+                Coba Lagi
+              </Button>
+            }
+          />
+        ) : !recommendations.data || recommendations.data.meals.length === 0 ? (
+          <div className="glass-subtle rounded-2xl p-8 text-center">
+            <p className="text-sm font-semibold text-stone-800">Belum ada rekomendasi</p>
+            <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500">
+              Coba buat rekomendasi menu melalui Explore berdasarkan kebutuhan keluarga.
+            </p>
+            <div className="mt-4">
+              <ButtonLink href="/explore">Buka Explore</ButtonLink>
             </div>
-          </section>
+          </div>
+        ) : (
+          <MealPlanResults plan={recommendations.data!} compact />
+        )}
+      </section>
 
-          <section className="glass rounded-2xl p-5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Leaf className="size-[18px] text-brand-700" aria-hidden="true" />
-                <h2 className="text-sm font-bold text-stone-900">Pangan Lokal</h2>
-              </div>
-              <Link href="/explore" className="text-[11px] font-semibold text-brand-700">
-                Lihat semua
-              </Link>
-            </div>
-            <p className="mt-1 text-[11px] text-stone-400">
-              Contoh komoditas yang bisa tersedia di wilayah Madiun.
-            </p>
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              {[
-                { name: "Bayam", Icon: Sprout },
-                { name: "Kangkung", Icon: Leaf },
-                { name: "Tomat", Icon: Apple },
-              ].map(({ name, Icon }) => (
-                <div key={name}>
-                  <div className="flex h-20 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-                    <Icon className="size-6" aria-hidden="true" />
-                  </div>
-                  <p className="mt-2 text-[11px] font-medium text-stone-700">{name}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="overflow-hidden rounded-2xl bg-brand-800 p-5 text-white">
-            <p className="text-[10px] font-semibold tracking-wider text-brand-200 uppercase">
-              Tips hari ini
-            </p>
-            <p className="mt-3 text-sm leading-relaxed font-medium">
-              Kombinasikan bahan lokal dengan sumber protein agar menu tetap sederhana, terjangkau,
-              dan bergizi.
-            </p>
-            <div className="mt-5 flex justify-end text-brand-300">
-              <Leaf className="size-7" aria-hidden="true" />
-            </div>
-          </section>
-        </aside>
-      </div>
+      {/* Catatan penutup — teks biasa, bukan kartu berwarna */}
+      <section className="border-t border-stone-200 pt-4 dark:border-stone-800">
+        <p className="max-w-[75ch] text-xs leading-relaxed text-pretty text-stone-500 dark:text-stone-400">
+          <span className="font-semibold text-stone-700 dark:text-stone-200">Tips.</span> Kombinasikan
+          bahan lokal dengan sumber protein agar menu tetap sederhana, terjangkau, dan bergizi.
+        </p>
+      </section>
     </div>
   );
 }

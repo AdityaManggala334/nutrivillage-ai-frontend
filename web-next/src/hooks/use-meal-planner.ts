@@ -10,6 +10,7 @@ import {
   MealPlanSchema,
   MealSlotSchema,
   ShoppingListSchema,
+  SppgComponentSchema,
 } from "@/schemas/domain";
 
 const RemoveResultSchema = z.object({ entryId: z.string() });
@@ -20,16 +21,45 @@ export const AssignMealInputSchema = z.object({
   slot: MealSlotSchema,
   recipeId: z.string().min(1),
   note: z.string(),
+  /** Cakupan paket MBG; kosong = jadwal keluarga. */
+  schoolId: z.string().min(1).nullish(),
+  groupId: z.string().min(1).nullish(),
+  component: SppgComponentSchema.nullish(),
 });
 
 export type AssignMealInput = z.infer<typeof AssignMealInputSchema>;
 
+export const CopyMealDayInputSchema = z.object({
+  weekId: z.string().min(1),
+  fromDay: DayOfWeekSchema,
+  toDay: DayOfWeekSchema,
+  schoolId: z.string().min(1).nullish(),
+  groupId: z.string().min(1).nullish(),
+});
+
+export type CopyMealDayInput = z.infer<typeof CopyMealDayInputSchema>;
+
 /** Modul 7: Server State jadwal mingguan. */
-export function useMealPlan(weekId: string) {
+export function useMealPlan(
+  weekId: string,
+  scope?: { schoolId: string | null; groupId: string | null },
+) {
+  const schoolId = scope?.schoolId ?? null;
+  const groupId = scope?.groupId ?? null;
+  const scoped = Boolean(schoolId);
   return useQuery({
-    queryKey: queryKeys.mealPlans.detail(weekId),
+    queryKey: scoped
+      ? queryKeys.mealPlans.scoped(weekId, schoolId ?? "", groupId ?? "")
+      : queryKeys.mealPlans.detail(weekId),
     queryFn: ({ signal }) =>
-      apiGet(`/api/meal-plans?week=${weekId}`, MealPlanSchema, signal),
+      apiGet(
+        `/api/meal-plans?week=${weekId}${scoped ? `&school=${schoolId}` : ""}${
+          groupId ? `&group=${groupId}` : ""
+        }`,
+        MealPlanSchema,
+        signal,
+      ),
+    enabled: !scoped || Boolean(schoolId),
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 15,
   });
@@ -42,7 +72,25 @@ export function useAssignMealMutation(weekId: string) {
     mutationFn: (input: AssignMealInput) =>
       apiSend("/api/meal-plans", "POST", AssignMealInputSchema.parse(input), MealPlanEntrySchema),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.mealPlans.detail(weekId) });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.mealPlans.all });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.shoppingList.byWeek(weekId) });
+    },
+  });
+}
+
+/** Salin semua menu satu hari ke hari lain dalam pekan yang sama. */
+export function useCopyMealDayMutation(weekId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CopyMealDayInput) =>
+      apiSend(
+        "/api/meal-plans/copy",
+        "POST",
+        CopyMealDayInputSchema.parse(input),
+        z.array(MealPlanEntrySchema),
+      ),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.mealPlans.all });
       void queryClient.invalidateQueries({ queryKey: queryKeys.shoppingList.byWeek(weekId) });
     },
   });
@@ -54,7 +102,7 @@ export function useRemoveMealMutation(weekId: string) {
     mutationFn: (entryId: string) =>
       apiDelete(`/api/meal-plans?week=${weekId}&entryId=${entryId}`, RemoveResultSchema),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.mealPlans.detail(weekId) });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.mealPlans.all });
       void queryClient.invalidateQueries({ queryKey: queryKeys.shoppingList.byWeek(weekId) });
     },
   });

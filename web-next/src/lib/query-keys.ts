@@ -13,6 +13,7 @@ export const queryKeys = {
   profile: {
     all: ["profile"] as const,
     detail: () => ["profile", "detail"] as const,
+    targets: () => ["profile", "targets"] as const,
   },
   session: {
     all: ["session"] as const,
@@ -29,6 +30,9 @@ export const queryKeys = {
   mealPlans: {
     all: ["meal-plans"] as const,
     detail: (weekId: string) => ["meal-plans", weekId] as const,
+    /** Paket MBG satu kelompok (sekolah + kelompok) pada satu pekan. */
+    scoped: (weekId: string, schoolId: string, groupId: string) =>
+      ["meal-plans", weekId, schoolId, groupId] as const,
   },
   shoppingList: {
     all: ["shopping-list"] as const,

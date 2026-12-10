@@ -16,7 +16,7 @@ export default function SppgExplorePage() {
       <SectionHeading
         eyebrow="Rekomendasi Menu Massal"
         title="Explore Menu SPPG"
-        description="Pilih sekolah dan kelompok penerima, tetapkan anggaran bahan pangan per porsi, lalu susun rekomendasi menu sesuai jumlah porsi."
+        description="Pilih sekolah dan kelompok penerima, tetapkan anggaran bahan pangan per porsi untuk tiap jenjang, lalu susun rekomendasi menu sesuai jumlah porsi."
       />
       <SppgExplore />
     </div>

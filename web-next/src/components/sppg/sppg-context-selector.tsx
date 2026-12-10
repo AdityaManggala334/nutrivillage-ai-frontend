@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { ButtonLink, Label, Select, Skeleton } from "@/components/ui";
 import { useSchools } from "@/hooks/use-schools";
+import { formatRupiah } from "@/lib/utils";
 import { BENEFICIARY_LEVEL_LABELS, totalStudents } from "@/schemas/school";
 import { useSppgStore } from "@/stores/sppg-store";
 
@@ -49,7 +50,13 @@ export function SppgContextSelector() {
     if (!selectedSchool) return;
     const group = selectedSchool.groups.find((item) => item.id === groupId);
     if (!group) {
-      setContext({ rows: [], label: selectedSchool.name, budgetPerPortion: null });
+      setContext({
+        rows: [],
+        label: selectedSchool.name,
+        budgetPerPortion: null,
+        schoolId: String(selectedSchool.id),
+        groupId: null,
+      });
       return;
     }
     const groupLabel =
@@ -60,6 +67,8 @@ export function SppgContextSelector() {
       rows: [{ level: group.level, studentCount: group.studentCount }],
       label: `${selectedSchool.name} • ${groupLabel}`,
       budgetPerPortion: group.budgetPerPortion,
+      schoolId: String(selectedSchool.id),
+      groupId: String(group.id),
     });
   }, [selectedSchool, groupId, setContext]);
 
@@ -145,7 +154,7 @@ export function SppgContextSelector() {
           <p className="text-xs text-stone-500">
             {selectedGroup.studentCount} siswa
             {selectedGroup.budgetPerPortion
-              ? ` • batas ${selectedGroup.budgetPerPortion.toLocaleString("id-ID")} /porsi`
+              ? ` • batas ${formatRupiah(selectedGroup.budgetPerPortion)} /porsi`
               : " • batas anggaran per kelompok belum diatur"}
           </p>
         ) : null}

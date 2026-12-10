@@ -1,9 +1,10 @@
 "use client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Heart, Loader2 } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui";
 import { apiGet, apiSend } from "@/lib/api-client";
+import { cn } from "@/lib/utils";
 import { HistoryEntrySchema, type HistoryEntry } from "@/schemas/domain";
 
 const EntryOrNull = HistoryEntrySchema.nullable();
@@ -14,8 +15,10 @@ const EntryOrNull = HistoryEntrySchema.nullable();
  */
 export function FavoriteToggleButton({
   recipeId,
+  className,
 }: {
   readonly recipeId: string;
+  readonly className?: string;
 }) {
   const queryClient = useQueryClient();
   const [entry, setEntry] = useState<HistoryEntry | null>(null);
@@ -62,11 +65,16 @@ export function FavoriteToggleButton({
     <Button
       type="button"
       size="sm"
-      intent={aktif ? "harvest" : "outline"}
+      intent="outline"
       loading={toggle.isPending || busy || muat.isPending}
       onClick={() => toggle.mutate()}
       aria-pressed={aktif}
       aria-label={aktif ? "Hapus dari favorit" : "Tambahkan ke favorit"}
+      className={cn(
+        "border border-rose-400/60 bg-neutral-800 text-rose-200 shadow-sm hover:border-rose-300 hover:bg-neutral-700 hover:text-rose-100 dark:border-rose-400/60 dark:hover:border-rose-300",
+        aktif ? "border-rose-300 ring-1 ring-rose-400/40 dark:border-rose-300" : "",
+        className,
+      )}
     >
       <Heart className="size-4" fill={aktif ? "currentColor" : "none"} aria-hidden="true" />
       {aktif ? "Favorit" : "Favoritkan"}

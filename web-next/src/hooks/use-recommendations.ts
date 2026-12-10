@@ -6,6 +6,7 @@ import { hashObject } from "@/lib/utils";
 import { queryKeys } from "@/lib/query-keys";
 import { MealPlanSchema } from "@/schemas/meal-plan";
 import type { ExploreFormData } from "@/schemas/explore";
+import { usePlanTargetStore } from "@/stores/plan-target-store";
 
 /**
  * Modul 7: rencana paket makan diperlakukan sebagai Server State.
@@ -17,9 +18,16 @@ export function useRecommendations(payload: ExploreFormData | null) {
 
   return useQuery({
     queryKey: queryKeys.recommendations.byHash(hash),
-    queryFn: () => {
+    queryFn: async () => {
       if (!payload) throw new Error("Parameter rekomendasi belum diisi");
-      return apiSend("/api/recommendations", "POST", payload, MealPlanSchema);
+      const plan = await apiSend("/api/recommendations", "POST", payload, MealPlanSchema);
+      // Target dipakai rekap Meal Planner; hidup selama sesi peramban saja.
+      usePlanTargetStore.getState().setTarget({
+        dailyEnergy: plan.target.dailyEnergy,
+        dailyProtein: plan.target.dailyProtein,
+        dailyBudget: plan.dailyBudget,
+      });
+      return plan;
     },
     enabled: payload !== null,
     // Payload yang sama selalu menghasilkan rekomendasi yang sama, sehingga

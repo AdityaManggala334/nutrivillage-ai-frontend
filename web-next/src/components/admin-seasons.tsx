@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   AdminCell,
   AdminPageHeader,
-  AdminStatusBadge,
   AdminTable,
 } from "@/components/admin-table";
 import {
@@ -14,11 +13,10 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  FieldError,
   Label,
   Select,
 } from "@/components/ui";
-import { useMasterList, useMasterUpdate, type MasterRow } from "@/hooks/use-master";
+import { useMasterList, useMasterUpdate } from "@/hooks/use-master";
 import { MONTH_LABELS } from "@/lib/constants";
 
 /** Satu baris tabel = satu bahan, bukan satu bulan. */
@@ -148,6 +146,10 @@ export function AdminSeasons() {
 
       {listQuery.isPending ? (
         <p className="text-sm text-stone-500">Memuat data musim…</p>
+      ) : listQuery.isError ? (
+        <p className="rounded-2xl px-4 py-6 text-center text-sm text-red-600">
+          {listQuery.error instanceof Error ? listQuery.error.message : "Gagal memuat data musim."}
+        </p>
       ) : baris.length === 0 ? (
         <p className="rounded-xl border border-dashed border-stone-300 px-4 py-8 text-center text-sm text-stone-500 dark:border-stone-700">
           Belum ada data musim. Tambahkan lewat halaman Bahan atau impor dataset.
@@ -163,7 +165,7 @@ export function AdminSeasons() {
               <AdminCell>{row.rentang}</AdminCell>
               <AdminCell align="center">
                 <Badge tone={row.status === "in_season" ? "brand" : "neutral"}>
-                  {row.status === "in_season" ? "Musim" : "Di luar musim"}
+                  {row.status === "in_season" ? "Musim" : "Luar Musim"}
                 </Badge>
               </AdminCell>
               <AdminCell align="right">
@@ -181,7 +183,7 @@ export function AdminSeasons() {
           <DialogHeader>
             <DialogTitle>Rentang bulan: {edit?.nama}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <form onSubmit={(e) => { e.preventDefault(); void kirim(); }} className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="musim-start">Dari bulan</Label>
@@ -208,26 +210,26 @@ export function AdminSeasons() {
                 </Select>
               </div>
             </div>
-            <FieldError>Boleh memotong tahun, misalnya November sampai Februari.</FieldError>
+            <p className="text-xs text-stone-500 dark:text-stone-400">Boleh memotong tahun, misalnya November sampai Februari.</p>
             <div className="space-y-1.5">
               <Label htmlFor="musim-status">Status</Label>
               <Select id="musim-status" value={status} onChange={(e) => setStatus(e.target.value)}>
                 <option value="in_season">Musim (melimpah)</option>
-                <option value="off_season">Di luar musim</option>
+                <option value="off_season">Luar Musim</option>
               </Select>
             </div>
             {pesan ? (
-              <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{pesan}</p>
+              <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300">{pesan}</p>
             ) : null}
             <div className="flex justify-end gap-2 pt-2">
-              <Button intent="ghost" onClick={tutup}>
+              <Button type="button" intent="ghost" onClick={tutup}>
                 Batal
               </Button>
-              <Button intent="primary" loading={simpan.isPending} onClick={() => void kirim()}>
+              <Button type="submit" intent="primary" loading={simpan.isPending}>
                 Simpan
               </Button>
             </div>
-          </div>
+          </form>
         </DialogContent>
       </Dialog>
     </div>

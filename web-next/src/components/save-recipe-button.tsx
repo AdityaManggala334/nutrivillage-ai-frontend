@@ -12,6 +12,8 @@ export interface SaveRecipeButtonProps {
   readonly compact?: boolean;
   /** B4: aksi tetap boleh diulang tanpa membuat baris duplikat. */
   readonly allowRepeat?: boolean;
+  /** Kelas tambahan untuk tombol, mis. lebar penuh. */
+  readonly className?: string;
 }
 
 /**
@@ -29,6 +31,7 @@ export function SaveRecipeButton({
   note = "",
   compact = false,
   allowRepeat = false,
+  className,
 }: SaveRecipeButtonProps) {
   const mutation = useSaveHistoryMutation();
 
@@ -42,6 +45,7 @@ export function SaveRecipeButton({
         loading={mutation.isPending}
         onClick={() => mutation.mutate({ recipeId, kind, note })}
         aria-label="Simpan menu ke riwayat"
+        className={className}
       >
         {mutation.isError ? (
           <>

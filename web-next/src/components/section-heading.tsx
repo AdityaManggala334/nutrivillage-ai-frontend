@@ -13,7 +13,7 @@ export function SectionHeading({ eyebrow, title, description, action }: SectionH
     <div className="animate-fade-up flex flex-wrap items-end justify-between gap-3">
       <div>
         {eyebrow ? (
-          <p className="text-xs font-semibold tracking-wide text-brand-600 uppercase dark:text-brand-400">
+          <p className="text-xs font-semibold tracking-wide text-brand-700 uppercase dark:text-brand-300">
             {eyebrow}
           </p>
         ) : null}

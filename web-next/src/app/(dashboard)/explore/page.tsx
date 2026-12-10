@@ -13,9 +13,8 @@ export default function ExplorePage() {
   return (
     <div className="space-y-5">
       <SectionHeading
-        eyebrow="Rekomendasi Menu"
-        title="Explore Menu"
-        description="Atur parameter kebutuhan keluarga, lalu sistem akan menyusun rekomendasi menu bergizi dengan skor nutrisi, anggaran, dan pangan lokal."
+        title="Explore menu"
+        description="Atur anggaran, tujuan gizi, dan kebutuhan keluarga. Sistem menyusun paket makan per waktu dengan skor nutrisi, anggaran, dan pangan lokal."
       />
       <ExploreClient />
     </div>

@@ -118,12 +118,8 @@ export interface RegisterUserInput {
   readonly email: string;
   readonly password: string;
   readonly role?: RegistrableRole;
-  /** Nomor HP opsional (10-15 digit) — disimpan pada `users.phone`. */
+  /** Nomor HP (10-15 digit) — disimpan pada `users.phone`. */
   readonly phone?: string;
-  readonly nip?: string;
-  readonly sppgUnit?: string;
-  readonly region?: string;
-  readonly position?: string;
 }
 
 export async function registerUser(input: RegisterUserInput): Promise<AuthResult> {
@@ -133,10 +129,6 @@ export async function registerUser(input: RegisterUserInput): Promise<AuthResult
     password: input.password,
     role: input.role ?? "user",
     phone: input.phone,
-    nip: input.nip,
-    sppgUnit: input.sppgUnit,
-    region: input.region,
-    position: input.position,
   };
   const session = await backendRegister(payload);
   cacheUser(session.user);

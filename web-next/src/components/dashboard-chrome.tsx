@@ -37,6 +37,8 @@ interface NavLink {
   readonly href: string;
   readonly icon: typeof Home;
   readonly badge?: string;
+  /** Aktif hanya bila path persis sama — untuk item akar seperti /sppg yang punya subhalaman. */
+  readonly exact?: boolean;
 }
 
 interface NavGroup {
@@ -48,7 +50,7 @@ const FAMILY_NAV: readonly NavGroup[] = [
   {
     title: "Menu",
     links: [
-      { label: "Beranda", href: "/dashboard", icon: Home },
+      { label: "Beranda", href: "/dashboard", icon: Home, exact: true },
       { label: "Explore", href: "/explore", icon: Compass },
       { label: "Meal Planner", href: "/meal-planner", icon: Calendar },
       { label: "Daftar Belanja", href: "/shopping-list", icon: ShoppingCart },
@@ -74,7 +76,7 @@ const SPPG_NAV: readonly NavGroup[] = [
   {
     title: "SPPG",
     links: [
-      { label: "Dashboard SPPG", href: "/sppg", icon: Home },
+      { label: "Dashboard SPPG", href: "/sppg", icon: Home, exact: true },
       { label: "Data Sekolah", href: "/sppg/schools", icon: School },
     ],
   },
@@ -99,7 +101,7 @@ const LAPANGAN_NAV: readonly NavGroup[] = [
   {
     title: "Survei Pasar",
     links: [
-      { label: "Input Harga", href: "/lapangan", icon: ShoppingCart },
+      { label: "Input Harga", href: "/lapangan", icon: ShoppingCart, exact: true },
       { label: "Kiriman Saya", href: "/lapangan/kiriman", icon: Bell },
     ],
   },
@@ -110,7 +112,7 @@ const LAPANGAN_NAV: readonly NavGroup[] = [
 ];
 
 const ROLE_LABEL: Readonly<Record<string, string>> = {
-  user: "Masyarakat",
+  user: "Pengguna Pribadi",
   petugas_sppg: "Petugas SPPG",
   petugas_lapangan: "Petugas Lapangan",
   admin: "Admin",
@@ -127,8 +129,9 @@ const accountTarget = (role?: string): { href: string; label: string } => {
 function NavItem({ item }: { item: NavLink }) {
   const pathname = usePathname();
   const setSidebarOpen = useUIStore((state) => state.setSidebarOpen);
-  const isActive =
-    item.href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(item.href);
+  const isActive = item.exact
+    ? pathname === item.href
+    : pathname === item.href || pathname.startsWith(`${item.href}/`);
   const Icon = item.icon;
 
   return (
@@ -470,6 +473,12 @@ function AccountMenu({ compact }: { readonly compact?: boolean }) {
 /** Topbar dashboard — versi mobile + desktop. */
 export function DashboardTopbar() {
   const setSidebarOpen = useUIStore((state) => state.setSidebarOpen);
+  const pathname = usePathname();
+  const activeLink = [...FAMILY_NAV, ...SPPG_NAV, ...LAPANGAN_NAV]
+    .flatMap((group) => group.links)
+    .filter((link) => pathname === link.href || pathname.startsWith(`${link.href}/`))
+    .sort((a, b) => b.href.length - a.href.length)[0];
+  const PageIcon = activeLink?.icon ?? Compass;
 
   return (
     <>
@@ -499,9 +508,9 @@ export function DashboardTopbar() {
       <header className="glass sticky top-0 z-30 hidden h-[72px] items-center justify-between border-x-0 border-t-0 border-b border-white/50 px-8 lg:flex dark:border-white/10">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-stone-50 text-stone-500">
-            <Compass className="size-[18px]" aria-hidden="true" />
+            <PageIcon className="size-[18px]" aria-hidden="true" />
           </div>
-          <p className="text-sm text-stone-500">Dashboard</p>
+          <p className="text-sm text-stone-500">{activeLink?.label ?? "Dashboard"}</p>
         </div>
 
         <div className="flex items-center gap-5">

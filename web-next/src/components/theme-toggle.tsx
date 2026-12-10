@@ -22,7 +22,6 @@ export function ThemeToggle({ variant = "icon", className }: ThemeToggleProps) {
       <button
         type="button"
         onClick={toggleTheme}
-        aria-pressed={isDark}
         className={cn(
           "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800",
           className,
@@ -43,7 +42,6 @@ export function ThemeToggle({ variant = "icon", className }: ThemeToggleProps) {
       type="button"
       onClick={toggleTheme}
       aria-label={label}
-      aria-pressed={isDark}
       title={label}
       className={cn(
         "inline-flex size-10 items-center justify-center rounded-xl text-stone-600 transition-colors hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800",

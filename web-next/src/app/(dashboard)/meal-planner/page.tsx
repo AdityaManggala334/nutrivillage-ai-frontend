@@ -13,9 +13,8 @@ export default function MealPlannerPage() {
   return (
     <div className="space-y-5">
       <SectionHeading
-        eyebrow="Jadwal Masak"
-        title="Meal Planner Mingguan"
-        description="Klik slot untuk memilih menu atau seret menu dari daftar. Jadwal tersimpan otomatis dan dapat diubah kapan saja."
+        title="Meal planner"
+        description="Susun menu sepekan per waktu makan. Klik sel untuk memilih menu; jadwal tersimpan otomatis."
       />
       <MealPlannerBoard />
     </div>

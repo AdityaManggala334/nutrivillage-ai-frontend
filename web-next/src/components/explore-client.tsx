@@ -5,6 +5,7 @@ import { ExploreForm } from "@/components/explore-form";
 import { ExploreLockedPanel } from "@/components/explore-locked-panel";
 import { RecommendationResults } from "@/components/recommendation-results";
 import { useSession } from "@/hooks/use-session";
+import { useSmartSticky } from "@/hooks/use-smart-sticky";
 import { queryKeys } from "@/lib/query-keys";
 import { useExploreStore } from "@/stores/explore-store";
 
@@ -24,15 +25,24 @@ export function ExploreClient() {
   const payload = useExploreStore((state) => state.payload);
   const setPayload = useExploreStore((state) => state.setPayload);
   const fetchingCount = useIsFetching({ queryKey: queryKeys.recommendations.all });
+  const sticky = useSmartSticky<HTMLDivElement>();
 
   if (tamu) {
     return <ExploreLockedPanel />;
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_1fr]">
-      <div className="glass h-fit rounded-2xl p-5">
-        <ExploreForm onGenerate={setPayload} isLoading={payload !== null && fetchingCount > 0} />
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+      {/* Pembungkus wajib: elemen sticky menempel di dalam containing block-nya,
+          dan grid yang stretch memberi ruang setinggi kolom hasil. */}
+      <div className="min-w-0">
+        <div
+          ref={sticky.ref}
+          style={sticky.top === null ? undefined : { top: sticky.top }}
+          className="rounded-2xl border border-stone-200 bg-white p-5 lg:sticky dark:border-stone-800 dark:bg-stone-900"
+        >
+          <ExploreForm onGenerate={setPayload} isLoading={payload !== null && fetchingCount > 0} />
+        </div>
       </div>
       <div className="min-w-0">
         <RecommendationResults payload={payload} />

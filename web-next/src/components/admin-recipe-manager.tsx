@@ -1,8 +1,11 @@
 "use client";
 
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { useToast } from "@/components/toast";
 import { ImagePlus, Pencil, Plus, Trash2, X } from "lucide-react";
 import { type FormEvent, useRef, useState } from "react";
-import { AdminCell, AdminPageHeader, AdminTable } from "@/components/admin-table";
+import { AdminActionCell, AdminCell, AdminPageHeader, AdminTable } from "@/components/admin-table";
+import { AdminPagination } from "@/components/admin-pagination";
 import { Badge, Button, Dialog, DialogContent, DialogHeader, DialogTitle, FieldError, Input, Label, Select, Textarea } from "@/components/ui";
 import { useMasterCreate, useMasterDelete, useMasterList, useMasterUpdate, type MasterRow } from "@/hooks/use-master";
 import { formatRupiah } from "@/lib/utils";
@@ -155,6 +158,10 @@ export function AdminRecipeManager() {
   const [error, setError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   /** Baris yang sedang dibuka dialog preview fotonya. */
+  const [confirmRow, setConfirmRow] = useState<MasterRow | null>(null);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const toast = useToast();
   const [preview, setPreview] = useState<{ url: string; alt: string } | null>(null);
   const targetUpload = useRef<MasterRow | null>(null);
   const fileInput = useRef<HTMLInputElement | null>(null);
@@ -264,21 +271,34 @@ export function AdminRecipeManager() {
         await createMutation.mutateAsync(body);
       }
       setOpen(false);
+      toast.notify("success", editing ? "Perubahan menu tersimpan." : "Menu baru tersimpan.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal menyimpan menu.");
     }
   }
 
   async function remove(row: MasterRow) {
-    if (!window.confirm("Hapus menu ini?")) return;
     try {
       await deleteMutation.mutateAsync(Number(row.id));
+      toast.notify("success", "Menu berhasil dihapus.");
     } catch (err) {
-      window.alert(err instanceof Error ? err.message : "Gagal menghapus.");
+      toast.notify("danger", err instanceof Error ? err.message : "Gagal menghapus.");
+    } finally {
+      setConfirmRow(null);
     }
   }
 
   const busy = createMutation.isPending || updateMutation.isPending || deleteMutation.isPending;
+
+  const semua = listQuery.data ?? [];
+  const q = search.trim().toLowerCase();
+  const terfilter = q
+    ? semua.filter((row) => JSON.stringify(row).toLowerCase().includes(q))
+    : semua;
+  const PAGE_SIZE = 15;
+  const pageCount = Math.max(1, Math.ceil(terfilter.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const paged = terfilter.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   return (
     <div>
@@ -292,20 +312,44 @@ export function AdminRecipeManager() {
         }
       />
 
+        <ConfirmDialog
+          open={confirmRow !== null}
+          onOpenChange={(b) => (b ? setConfirmRow(confirmRow) : setConfirmRow(null))}
+          title="Hapus menu ini?"
+          description={`Menu "${String(confirmRow?.name ?? "")}" akan dihapus permanen dan tidak dapat dibatalkan.`}
+          loading={deleteMutation.isPending}
+          onConfirm={() => confirmRow && void remove(confirmRow)}
+        />
+
+      <div className="mb-4 flex justify-end">
+        <Input
+          type="search"
+          className="w-full sm:w-64"
+          value={search}
+          placeholder="Cari menu…"
+          aria-label="Cari menu"
+          onChange={(event) => { setSearch(event.target.value); setPage(1); }}
+        />
+      </div>
+
       {listQuery.isLoading ? (
-        <p className="glass rounded-2xl px-4 py-6 text-center text-sm text-stone-500">Memuat data…</p>
+        <AdminTable headers={["Foto", "Nama", "Kategori", "Porsi", "Komposisi", "Estimasi Biaya", "Aksi"]} loading>
+          <tr aria-hidden="true" />
+        </AdminTable>
       ) : listQuery.isError ? (
-        <p className="glass rounded-2xl px-4 py-6 text-center text-sm text-red-600">
+        <p role="alert" className="rounded-2xl px-4 py-6 text-center text-sm text-red-600">
           {listQuery.error instanceof Error ? listQuery.error.message : "Gagal memuat data."}
         </p>
       ) : (listQuery.data ?? []).length === 0 ? (
-        <p className="glass rounded-2xl px-4 py-6 text-center text-sm text-stone-500">Belum ada menu.</p>
+        <p className="rounded-xl border border-dashed border-stone-300 px-4 py-8 text-center text-sm text-stone-500 dark:border-stone-700">
+          {search.trim() ? `Tidak ada menu yang cocok dengan pencarian "${search}".` : <>Belum ada menu. Klik <b>Tambah</b> untuk membuat.</>}
+        </p>
       ) : (
         <AdminTable
           headers={["Foto", "Nama", "Kategori", "Porsi", "Komposisi", "Estimasi Biaya", "Aksi"]}
           aligns={["center", "left", "left", "left", "left", "right", "right"]}
         >
-          {(listQuery.data ?? []).map((row) => (
+          {paged.map((row) => (
             <tr key={String(row.id)} className="transition hover:bg-stone-50 dark:hover:bg-stone-800/40">
               <AdminCell align="center">
                 {row.image_url ? (
@@ -331,23 +375,33 @@ export function AdminRecipeManager() {
               <AdminCell>{String(row.servings)} porsi</AdminCell>
               <AdminCell>{((row.ingredients ?? []) as unknown[]).length} bahan</AdminCell>
               <AdminCell align="right" className="tabular-nums">{formatRupiah(Number(row.estimated_cost ?? 0))}</AdminCell>
-              <AdminCell align="right">
-                <div className="flex items-center justify-end gap-1">
+              <AdminActionCell>
                   <Button intent="ghost" size="sm" className="text-xs" onClick={() => pilihFotoBaris(row)} disabled={uploading}>
                     <ImagePlus className="size-3.5" aria-hidden="true" /> Foto
                   </Button>
                   <Button intent="ghost" size="sm" className="text-xs" onClick={() => openEdit(row)}>
                     <Pencil className="size-3.5" aria-hidden="true" /> Ubah
                   </Button>
-                  <Button intent="ghost" size="icon" className="size-8 text-red-600" aria-label="Hapus" onClick={() => remove(row)} disabled={busy}>
+                  <Button intent="ghost" size="icon" className="size-8 text-red-600" aria-label={`Hapus ${String(row.name)}`} onClick={() => setConfirmRow(row)} disabled={busy}>
                     <Trash2 className="size-4" aria-hidden="true" />
                   </Button>
-                </div>
-              </AdminCell>
+              </AdminActionCell>
             </tr>
           ))}
         </AdminTable>
       )}
+      {terfilter.length > PAGE_SIZE ? (
+        <div className="overflow-hidden rounded-xl border border-t-0 border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
+          <AdminPagination
+            page={safePage}
+            pageCount={pageCount}
+            onPageChange={setPage}
+            total={terfilter.length}
+            shownFrom={(safePage - 1) * PAGE_SIZE + 1}
+            shownTo={Math.min(safePage * PAGE_SIZE, terfilter.length)}
+          />
+        </div>
+      ) : null}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-2xl">
@@ -365,6 +419,9 @@ export function AdminRecipeManager() {
                 <Select id="r-cat" value={form.category} onChange={(e) => patch({ category: e.target.value })}>
                   {RECIPE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
                 </Select>
+                <p className="text-xs text-stone-500">
+                  Camilan dan Minuman dipakai mesin untuk slot Selingan.
+                </p>
               </div>
               <div className="space-y-1">
                 <Label htmlFor="r-serv">Jumlah porsi</Label>

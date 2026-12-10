@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { GuestLoginButton } from "@/components/guest-login-button";
 import { PasswordChecklist } from "@/components/password-checklist";
 import { Button, FieldError, Input, Label, PasswordInput } from "@/components/ui";
@@ -87,10 +87,8 @@ export function AuthForm() {
   const [regPassword, setRegPassword] = useState("");
   const [regConfirm, setRegConfirm] = useState("");
   const [regRole, setRegRole] = useState<RegistrableRole>("user");
-  const [regNip, setRegNip] = useState("");
-  const [regSppgUnit, setRegSppgUnit] = useState("");
-  const [regRegion, setRegRegion] = useState("");
-  const [regPosition, setRegPosition] = useState("");
+  const [regAcceptTerms, setRegAcceptTerms] = useState(false);
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
 
   const loginMutation = useLoginMutation();
   const registerMutation = useRegisterMutation();
@@ -109,15 +107,27 @@ export function AuthForm() {
    * terbawa saat berpindah akun.
    */
   const redirectAfterAuth = (session: AuthSession) => {
+    const { role, isActive, sppgOfficer } = session.user;
     const target =
-      session.user.role === "admin"
+      role === "admin"
         ? "/admin"
-        : session.user.role === "petugas_sppg"
-          ? "/sppg/onboarding"
-          : session.user.role === "petugas_lapangan"
+        : role === "petugas_sppg"
+          ? !isActive
+            ? "/waiting-verification"
+            : sppgOfficer
+              ? "/sppg/onboarding"
+              : "/onboarding/sppg"
+          : role === "petugas_lapangan"
             ? "/lapangan"
-            : "/onboarding";
+            : "/onboarding/welcome";
     window.location.assign(target);
+  };
+
+  /** Setelah registrasi: petugas melengkapi profil dulu, pengguna ke welcome. */
+  const redirectAfterRegister = (session: AuthSession) => {
+    window.location.assign(
+      session.user.role === "petugas_sppg" ? "/onboarding/sppg" : "/onboarding/welcome",
+    );
   };
 
   /** Login Google baru tersedia sebagai tampilan; OAuth menyusul. */
@@ -152,30 +162,19 @@ export function AuthForm() {
       password: regPassword,
       confirmPassword: regConfirm,
       role: regRole,
-      nip: regNip,
-      sppgUnit: regSppgUnit,
-      region: regRegion,
-      position: regPosition,
+      acceptTerms: regAcceptTerms,
     });
     if (!result.success) {
       setErrors(mapIssues(result.error.issues));
+      // Fokus ke ringkasan error agar pengguna keyboard/screen reader langsung tahu.
+      errorSummaryRef.current?.focus();
       return;
     }
     setErrors({});
     setServerError(null);
     setInfoMessage(null);
     registerMutation.mutate(result.data, {
-      onSuccess: () => {
-        // FR-01: tidak auto-login. Kembali ke tab Masuk dengan form kosong.
-        setMode("login");
-        setErrors({});
-        setServerError(null);
-        setLoginEmail("");
-        setLoginPassword("");
-        setRegPassword("");
-        setRegConfirm("");
-        setSuccessMessage("Akun berhasil dibuat. Silakan masuk dengan akun Anda.");
-      },
+      onSuccess: redirectAfterRegister,
       onError: (error) => setServerError(error.message),
     });
   };
@@ -246,6 +245,25 @@ export function AuthForm() {
                 className="mt-6 rounded-xl bg-stone-100 px-4 py-3 text-sm text-stone-600 dark:bg-stone-800/70 dark:text-stone-300"
               >
                 {infoMessage}
+              </div>
+            ) : null}
+
+            {mode === "register" && Object.keys(errors).length > 0 ? (
+              <div
+                ref={errorSummaryRef}
+                role="alert"
+                tabIndex={-1}
+                aria-labelledby="register-error-title"
+                className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 focus:outline-2 focus:outline-red-600 dark:bg-red-950/50 dark:text-red-300"
+              >
+                <h2 id="register-error-title" className="font-semibold">
+                  Periksa kembali isian berikut:
+                </h2>
+                <ul className="mt-1.5 list-disc space-y-0.5 pl-5">
+                  {Object.entries(errors).map(([field, message]) => (
+                    <li key={field}>{message}</li>
+                  ))}
+                </ul>
               </div>
             ) : null}
 
@@ -323,7 +341,7 @@ export function AuthForm() {
               </form>
             ) : (
               <form onSubmit={handleRegister} noValidate className="mt-6 space-y-4">
-                {/* Pemilih peran: masyarakat biasa atau petugas SPPG MBG */}
+                {/* Pemilih peran: pengguna pribadi atau petugas SPPG */}
                 <fieldset className="space-y-2">
                   <legend className="text-sm font-medium text-stone-700 dark:text-stone-200">
                     Daftar sebagai
@@ -358,59 +376,6 @@ export function AuthForm() {
                   <FieldError>{errors.name}</FieldError>
                 </div>
 
-                {regRole === "petugas_sppg" ? (
-                  <>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="register-nip">NIP Petugas</Label>
-                      <Input
-                        id="register-nip"
-                        name="nip"
-                        placeholder="Contoh: 199203152019032007"
-                        value={regNip}
-                        invalid={Boolean(errors.nip)}
-                        onChange={(event) => setRegNip(event.target.value)}
-                      />
-                      <FieldError>{errors.nip}</FieldError>
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="register-sppg-unit">Nama Unit SPPG</Label>
-                      <Input
-                        id="register-sppg-unit"
-                        name="sppgUnit"
-                        placeholder="Contoh: SPPG Dolopo"
-                        value={regSppgUnit}
-                        invalid={Boolean(errors.sppgUnit)}
-                        onChange={(event) => setRegSppgUnit(event.target.value)}
-                      />
-                      <FieldError>{errors.sppgUnit}</FieldError>
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="register-region">Wilayah SPPG</Label>
-                      <Input
-                        id="register-region"
-                        name="region"
-                        placeholder="Contoh: Kec. Dolopo, Kab. Madiun"
-                        value={regRegion}
-                        invalid={Boolean(errors.region)}
-                        onChange={(event) => setRegRegion(event.target.value)}
-                      />
-                      <FieldError>{errors.region}</FieldError>
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="register-position">Jabatan (opsional)</Label>
-                      <Input
-                        id="register-position"
-                        name="position"
-                        placeholder="Contoh: Ahli Gizi"
-                        value={regPosition}
-                        invalid={Boolean(errors.position)}
-                        onChange={(event) => setRegPosition(event.target.value)}
-                      />
-                      <FieldError>{errors.position}</FieldError>
-                    </div>
-                  </>
-                ) : null}
-
                 <div className="space-y-1.5">
                   <Label htmlFor="register-email">Email</Label>
                   <Input
@@ -428,7 +393,9 @@ export function AuthForm() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="register-phone">Nomor HP (opsional)</Label>
+                  <Label htmlFor="register-phone">
+                    Nomor HP {regRole === "user" ? "(opsional)" : ""}
+                  </Label>
                   <Input
                     id="register-phone"
                     name="phone"
@@ -483,6 +450,20 @@ export function AuthForm() {
                     </p>
                   ) : null}
                   <FieldError>{errors.confirmPassword}</FieldError>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="flex items-start gap-2.5 text-sm text-stone-600 dark:text-stone-300">
+                    <input
+                      type="checkbox"
+                      checked={regAcceptTerms}
+                      onChange={(event) => setRegAcceptTerms(event.target.checked)}
+                      aria-invalid={Boolean(errors.acceptTerms) || undefined}
+                      className="mt-0.5 size-4 shrink-0 accent-brand-600"
+                    />
+                    <span>Saya menyetujui Syarat &amp; Ketentuan</span>
+                  </label>
+                  <FieldError>{errors.acceptTerms}</FieldError>
                 </div>
 
                 <Button type="submit" size="lg" fullWidth loading={isBusy}>

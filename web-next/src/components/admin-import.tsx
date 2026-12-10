@@ -2,6 +2,7 @@
 
 import { Loader2, Upload } from "lucide-react";
 import { useState } from "react";
+import { useToast } from "@/components/toast";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input, Label, Select } from "@/components/ui";
 
 /** FR-30: admin mengunggah CSV dataset (pratinjau lalu terapkan). */
@@ -17,6 +18,7 @@ export function AdminImport() {
   const [loading, setLoading] = useState<"preview" | "apply" | null>(null);
   const [report, setReport] = useState<Record<string, unknown> | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const toast = useToast();
 
   const kirim = async (terapkan: boolean) => {
     if (!files || files.length === 0) {
@@ -50,6 +52,7 @@ export function AdminImport() {
         | null;
       if (!response.ok) throw new Error(data?.message ?? "Impor gagal.");
       setReport(data ?? {});
+      if (terapkan) toast.notify("success", "Dataset berhasil diterapkan.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Impor gagal.");
     } finally {
@@ -98,7 +101,7 @@ export function AdminImport() {
               <Upload className="mr-2 size-4" /> Terapkan
             </Button>
           </div>
-          {error ? <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p> : null}
+          {error ? <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300">{error}</p> : null}
         </CardContent>
       </Card>
 
@@ -125,23 +128,28 @@ export function AdminImport() {
                       Harga disetujui: {harga.approved ?? 0} · menunggu: {harga.pending ?? 0} · ditolak: {harga.rejected ?? 0}
                     </p>
                     {harga.bahan_tanpa_harga ? (
-                      <p className="mt-1 text-red-600">
+                      <p className="mt-1 text-red-600 dark:text-red-400">
                         {harga.bahan_tanpa_harga} bahan dipakai menu belum punya harga disetujui
                         {harga.contoh_bahan_tanpa_harga?.length
                           ? `: ${harga.contoh_bahan_tanpa_harga.join(", ")}`
                           : ""}. Lengkapi di halaman Verifikasi Harga.
                       </p>
                     ) : (
-                      <p className="mt-1 text-emerald-700">
+                      <p className="mt-1 text-emerald-700 dark:text-emerald-400">
                         Semua bahan yang dipakai menu sudah punya harga disetujui.
                       </p>
                     )}
                   </div>
                 );
               })()}
-              <pre className="max-h-[28rem] overflow-auto rounded-xl bg-stone-900 p-4 text-xs text-stone-100">
-                {JSON.stringify(report, null, 2)}
-              </pre>
+              <details className="rounded-xl border border-stone-200 dark:border-stone-700">
+                <summary className="cursor-pointer px-3 py-2 text-xs font-medium text-stone-500 dark:text-stone-400">
+                  Detail teknis (JSON)
+                </summary>
+                <pre className="max-h-[28rem] overflow-auto rounded-b-xl bg-stone-900 p-4 text-xs text-stone-100">
+                  {JSON.stringify(report, null, 2)}
+                </pre>
+              </details>
             </div>
           ) : (
             <p className="text-sm text-stone-500">

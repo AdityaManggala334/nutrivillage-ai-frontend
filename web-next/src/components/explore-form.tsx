@@ -1,17 +1,37 @@
 "use client";
 
-import { Pencil, Sparkles, Trash2, UserPlus } from "lucide-react";
-import { useState } from "react";
-import { Button, Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, FieldError, Input, Label, Select } from "@/components/ui";
+import { ChevronDown, Lock, Pencil, Sparkles, Trash2, UserPlus } from "lucide-react";
+import { useId, useState } from "react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { DietaryPreferences } from "@/components/explore/dietary-preferences";
+import { GoalWeightStrip } from "@/components/explore/goal-weight-strip";
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  FieldError,
+  Input,
+  Label,
+  RupiahInput,
+  Select,
+  Switch,
+} from "@/components/ui";
 import { useProfile } from "@/hooks/use-profile";
-import { AGE_GROUP_LABELS, GOAL_DESCRIPTIONS, GOAL_LABELS } from "@/lib/constants";
-import { cn } from "@/lib/utils";
+import {
+  AGE_GROUP_LABELS,
+  GOAL_DESCRIPTIONS,
+  GOAL_LABELS,
+  MADIUN_REGION,
+} from "@/lib/constants";
+import { cn, formatRupiah } from "@/lib/utils";
 import {
   ALLERGY_OPTIONS,
   ExploreFormSchema,
   ExploreMemberSchema,
   MEAL_SLOT_OPTIONS,
-  PREFERENCE_OPTIONS,
   totalMembers,
   type ExploreFormData,
   type ExploreMember,
@@ -171,16 +191,18 @@ function MemberDialog({
 /** FR-08: parameter rekomendasi dengan data per anggota keluarga. */
 export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
   const profileQuery = useProfile();
+  const budgetId = useId();
+  const budgetHintId = useId();
   const [budgetInput, setBudgetInput] = useState("50000");
   const [goal, setGoal] = useState<ExploreFormData["goal"]>("seimbang");
   const [members, setMembers] = useState<ExploreMember[]>([]);
   const [preferences, setPreferences] = useState<string[]>(["Sayur"]);
   const [allergies, setAllergies] = useState<string[]>([]);
-  const [location, setLocation] = useState("Kabupaten Madiun");
   const [mealSlots, setMealSlots] = useState<MealSlotValue[]>(["sarapan", "makan_siang", "makan_malam"]);
   const [includeSusu, setIncludeSusu] = useState(true);
   const [errors, setErrors] = useState<FormErrors>({});
   const [dialog, setDialog] = useState<{ index: number | null; draft: MemberDraft } | null>(null);
+  const [konfirmasiPakai, setKonfirmasiPakai] = useState(false);
 
   const profile = profileQuery.data;
   const groups = members.reduce<Record<string, number>>((acc, member) => {
@@ -189,6 +211,8 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
     acc[group] = (acc[group] ?? 0) + 1;
     return acc;
   }, {});
+
+  const rataRataPerWaktu = Math.round(Number(budgetInput || 0) / Math.max(mealSlots.length, 1));
 
   const pakaiKeluarga = () => {
     if (!profile) return;
@@ -206,7 +230,6 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
     setBudgetInput(String(profile.dailyBudget));
     setPreferences(profile.preferences);
     setAllergies(profile.avoidedIngredients);
-    setLocation(profile.region);
     // Profil tidak menyimpan slot; gunakan default + mealsPerDay profil sebagai jumlah slot pertama.
     const semuaSlot = MEAL_SLOT_OPTIONS.map((o) => o.value);
     setMealSlots(semuaSlot.slice(0, Math.min(Math.max(profile.mealsPerDay, 1), 5)));
@@ -222,6 +245,28 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
     setDialog(null);
   };
 
+  const toggleSlot = (value: MealSlotValue) => {
+    setMealSlots((current) => {
+      if (current.includes(value)) {
+        // Minimal satu waktu makan harus tersisa.
+        return current.length === 1 ? current : current.filter((item) => item !== value);
+      }
+      return current.length >= 5 ? current : [...current, value];
+    });
+  };
+
+  /** Kembalikan form ke nilai awal tanpa menyentuh profil tersimpan. */
+  const aturUlang = () => {
+    setBudgetInput("50000");
+    setGoal("seimbang");
+    setMembers([]);
+    setPreferences(["Sayur"]);
+    setAllergies([]);
+    setMealSlots(["sarapan", "makan_siang", "makan_malam"]);
+    setIncludeSusu(true);
+    setErrors({});
+  };
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const candidate = {
@@ -230,7 +275,7 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
       members,
       preferences,
       allergies,
-      location,
+      location: MADIUN_REGION,
       mealsPerDay: String(mealSlots.length),
       mealSlots,
       includeSusu,
@@ -246,160 +291,245 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
 
   return (
     <form onSubmit={handleSubmit} aria-label="Form parameter rekomendasi menu" className="space-y-6" noValidate>
-      <div className="rounded-xl border border-brand-200 bg-brand-50/60 p-4 dark:border-brand-900 dark:bg-brand-950/30">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-sm font-semibold text-brand-900 dark:text-brand-100">Data anggota keluarga</p>
-            <p className="mt-1 text-xs text-stone-600 dark:text-stone-300">
-              {members.length > 0
-                ? `${members.length} orang · ${Object.entries(groups).map(([key, value]) => `${AGE_GROUP_LABELS[key as keyof typeof AGE_GROUP_LABELS]} ${value}`).join(" · ")}`
-                : "Pilih template data keluarga dari onboarding atau isi manual."}
+      <header className="border-b border-stone-200 pb-3 dark:border-stone-800">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-base font-semibold text-stone-900 dark:text-stone-50">Parameter menu</h2>
+          <div className="flex items-baseline gap-3">
+            <p className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
+              {members.length} anggota · {mealSlots.length} waktu makan
             </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" size="sm" onClick={pakaiKeluarga} disabled={!profile || profileQuery.isPending}>
-              <Sparkles className="size-4" /> Gunakan Data Keluarga
-            </Button>
-            <Button
+            <button
               type="button"
-              size="sm"
-              intent="secondary"
-              onClick={() => setDialog({ index: null, draft: emptyMember() })}
+              onClick={aturUlang}
+              className="text-xs font-medium text-brand-700 underline-offset-4 hover:underline dark:text-brand-300"
             >
-              <UserPlus className="size-4" /> Atur Manual
-            </Button>
+              Atur ulang
+            </button>
           </div>
         </div>
-        {!profile && !profileQuery.isPending ? (
-          <p className="mt-2 text-xs text-stone-500">Belum ada profil keluarga. Isi onboarding atau atur manual.</p>
-        ) : null}
+        <p className="mt-1 flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
+          <Lock className="size-3 shrink-0" aria-hidden="true" />
+          {MADIUN_REGION} · rekomendasi hanya untuk wilayah ini
+        </p>
+      </header>
+
+      <div className="space-y-1.5">
+        <Label htmlFor={budgetId}>Anggaran harian keluarga</Label>
+        <RupiahInput
+          id={budgetId}
+          value={budgetInput}
+          onChange={setBudgetInput}
+          placeholder="50.000"
+          invalid={Boolean(errors.dailyBudget)}
+          aria-describedby={budgetHintId}
+        />
+        <FieldError>{errors.dailyBudget}</FieldError>
+        <p id={budgetHintId} className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
+          ≈ {formatRupiah(rataRataPerWaktu)} rata-rata per waktu makan
+        </p>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="goal">Tujuan gizi</Label>
+        <Select id="goal" value={goal} onChange={(event) => setGoal(event.target.value as ExploreFormData["goal"])}>
+          {Object.entries(GOAL_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </Select>
+        <p className="text-xs text-stone-500 dark:text-stone-400">{GOAL_DESCRIPTIONS[goal]}</p>
+        <GoalWeightStrip goal={goal} />
+      </div>
+
+      <fieldset className="space-y-1.5">
+        <div className="flex items-baseline justify-between gap-2">
+          <legend className="text-sm font-medium text-stone-700 dark:text-stone-200">Waktu makan</legend>
+          <span className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
+            {mealSlots.length} dari 5
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {MEAL_SLOT_OPTIONS.map((option) => {
+            const active = mealSlots.includes(option.value);
+            const label = "hint" in option ? `Selingan ${option.hint}` : option.label;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={active}
+                aria-label={label}
+                title={label}
+                onClick={() => toggleSlot(option.value)}
+                className={cn(
+                  "press rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                  active
+                    ? "border-brand-500 bg-brand-50 text-brand-800 dark:bg-brand-950/50 dark:text-brand-200"
+                    : "border-stone-300 text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800",
+                )}
+              >
+                {option.label}
+                {"hint" in option ? (
+                  <span className="ml-1 font-normal text-stone-400 dark:text-stone-500">
+                    {option.hint}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+        <FieldError>{errors.mealSlots}</FieldError>
+        <label className="flex items-center justify-between gap-3 border-t border-stone-200 pt-2.5 text-sm dark:border-stone-800">
+          <span>
+            <span className="block font-medium text-stone-700 dark:text-stone-200">Sertakan susu</span>
+            <span className="block text-xs text-stone-500 dark:text-stone-400">
+              Slot susu ikut dihitung dalam paket.
+            </span>
+          </span>
+          <Switch checked={includeSusu} onCheckedChange={setIncludeSusu} aria-label="Sertakan susu" />
+        </label>
+      </fieldset>
+
+      <section aria-labelledby="anggota-heading" className="space-y-3 border-t border-stone-200 pt-4 dark:border-stone-800">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 id="anggota-heading" className="text-sm font-semibold text-stone-800 dark:text-stone-100">
+            Anggota keluarga
+          </h3>
+          <p className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
+            {members.length > 0
+              ? Object.entries(groups).map(([key, value]) => `${AGE_GROUP_LABELS[key as keyof typeof AGE_GROUP_LABELS]} ${value}`).join(" · ")
+              : "Belum diisi"}
+          </p>
+        </div>
+
         {members.length > 0 ? (
-          <div className="mt-3 space-y-2">
+          <ul className="space-y-2">
             {members.map((member, index) => (
-              <div key={`${member.name}-${index}`} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/70 px-3 py-2 text-sm dark:bg-stone-900/40">
+              <li key={`${member.name}-${index}`} className="flex items-start justify-between gap-2 rounded-xl border border-stone-200 px-3 py-2 dark:border-stone-800">
                 <div className="min-w-0">
-                  <p className="font-medium text-stone-800 dark:text-stone-100">
+                  <p className="text-sm font-medium text-stone-800 dark:text-stone-100">
                     {member.name} · {member.age} th · {member.gender === "laki-laki" ? "L" : "P"}
                   </p>
-                  <p className="text-xs text-stone-500">
-                    {member.weightKg} kg / {member.heightCm} cm · aktivitas {member.activityLevel}
-                    {member.allergies.length > 0 ? ` · alergi: ${member.allergies.join(", ")}` : ""}
+                  <p className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
+                    {member.weightKg} kg · {member.heightCm} cm · aktivitas {member.activityLevel}
                   </p>
+                  {member.allergies.length > 0 ? (
+                    <p className="text-xs text-red-600 dark:text-red-400">
+                      Menghindari {member.allergies.join(", ")}
+                    </p>
+                  ) : null}
                 </div>
-                <div className="flex gap-1">
-                  <Button type="button" intent="ghost" size="sm" aria-label={`Ubah ${member.name}`} onClick={() => setDialog({ index, draft: toDraft(member) })}>
-                    <Pencil className="size-4" />
+                <div className="flex shrink-0 gap-1">
+                  <Button type="button" intent="ghost" size="icon" className="size-8" aria-label={`Ubah ${member.name}`} onClick={() => setDialog({ index, draft: toDraft(member) })}>
+                    <Pencil className="size-3.5" aria-hidden="true" />
                   </Button>
                   <Button
                     type="button"
                     intent="ghost"
-                    size="sm"
+                    size="icon"
+                    className="size-8"
                     aria-label={`Hapus ${member.name}`}
                     onClick={() => setMembers((current) => current.filter((_, pos) => pos !== index))}
                   >
-                    <Trash2 className="size-4 text-red-600" />
+                    <Trash2 className="size-3.5 text-red-600" aria-hidden="true" />
                   </Button>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
+        ) : null}
+
+        <div className="space-y-2">
+          <Button
+            type="button"
+            intent="outline"
+            fullWidth
+            className="border-brand-300 text-brand-700 hover:bg-brand-50 dark:border-brand-800 dark:text-brand-300 dark:hover:bg-brand-950/40"
+            onClick={() => (members.length > 0 ? setKonfirmasiPakai(true) : pakaiKeluarga())}
+            disabled={!profile || profileQuery.isPending}
+          >
+            <Sparkles className="size-4" aria-hidden="true" /> Pakai data keluarga
+          </Button>
+          <Button
+            type="button"
+            intent="outline"
+            fullWidth
+            onClick={() => setDialog({ index: null, draft: emptyMember() })}
+          >
+            <UserPlus className="size-4" aria-hidden="true" /> Tambah anggota
+          </Button>
+        </div>
+        {!profile && !profileQuery.isPending ? (
+          <p className="text-xs text-stone-500 dark:text-stone-400">
+            Belum ada profil keluarga. Lengkapi onboarding atau tambah anggota manual.
+          </p>
         ) : null}
         <FieldError>{errors.members}</FieldError>
+      </section>
+
+      <details className="group border-t border-stone-200 pt-3 dark:border-stone-800">
+        <summary className="flex cursor-pointer items-center justify-between gap-2">
+          <span className="text-sm font-semibold text-stone-800 dark:text-stone-100">
+            Dietary preferences
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
+              Disukai {preferences.length} · Dihindari {allergies.length}
+            </span>
+            <ChevronDown
+              className="size-3.5 shrink-0 text-stone-400 transition group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </span>
+        </summary>
+        <div className="pt-3">
+          <DietaryPreferences
+            preferences={preferences}
+            allergies={allergies}
+            hideHeading
+            onChange={({ preferences: nextPreferences, allergies: nextAllergies }) => {
+              setPreferences(nextPreferences);
+              setAllergies(nextAllergies);
+            }}
+          />
+        </div>
+      </details>
+
+      <div className="space-y-2 border-t border-stone-200 pt-4 dark:border-stone-800">
+        <Button type="submit" size="lg" fullWidth loading={isLoading} disabled={members.length === 0}>
+          <Sparkles className="size-4" aria-hidden="true" /> Buat rekomendasi menu
+        </Button>
+        <p className="text-center text-xs tabular-nums text-stone-500 dark:text-stone-400">
+          {totalMembers(members)} anggota · {mealSlots.length} waktu makan · {formatRupiah(Number(budgetInput || 0))}
+        </p>
+        <p className="text-center text-[11px] text-stone-500 dark:text-stone-400">
+          {members.length === 0
+            ? "Tambahkan minimal satu anggota keluarga untuk mulai."
+            : "Maksimal 5 kali per jam. Hasil yang sama tidak dihitung ulang."}
+        </p>
       </div>
 
-      <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="budget">Anggaran harian keluarga (Rp)</Label>
-          <Input id="budget" type="number" min={1000} step={1000} value={budgetInput} invalid={Boolean(errors.dailyBudget)} onChange={(event) => setBudgetInput(event.target.value)} />
-          <FieldError>{errors.dailyBudget}</FieldError>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="goal">Tujuan / kebutuhan gizi</Label>
-          <Select id="goal" value={goal} onChange={(event) => setGoal(event.target.value as ExploreFormData["goal"])}>
-            {Object.entries(GOAL_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </Select>
-          <p className="text-xs text-stone-500">{GOAL_DESCRIPTIONS[goal]}</p>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label>Waktu makan (pilih 1–5)</Label>
-          <div className="flex flex-wrap gap-2">
-            {MEAL_SLOT_OPTIONS.map((option) => {
-              const active = mealSlots.includes(option.value);
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() =>
-                    setMealSlots((current) =>
-                      current.includes(option.value)
-                        ? current.filter((item) => item !== option.value)
-                        : current.length >= 5
-                          ? current
-                          : [...current, option.value],
-                    )
-                  }
-                  className={cn(
-                    "rounded-full border px-3 py-1.5 text-xs font-medium",
-                    active
-                      ? "border-brand-500 bg-brand-50 text-brand-800 dark:bg-brand-950/40 dark:text-brand-200"
-                      : "border-stone-300 text-stone-600 hover:border-brand-400 dark:border-stone-700",
-                  )}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
-          <FieldError>{errors.mealSlots}</FieldError>
-          <p className="text-xs text-stone-500">
-            Anggaran &amp; target gizi dibagi rata: 100% &divide; jumlah waktu makan terpilih.
-          </p>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="location">Wilayah</Label>
-          <Input id="location" value={location} onChange={(event) => setLocation(event.target.value)} />
-        </div>
-        <label className="flex items-center gap-2 self-end pb-2 text-sm">
-          <input type="checkbox" className="size-4 accent-brand-600" checked={includeSusu} onChange={(event) => setIncludeSusu(event.target.checked)} />
-          Sertakan susu
-        </label>
-      </div>
-
-      <div className="space-y-2">
-        <span className="text-sm font-medium">Preferensi makanan</span>
-        <div className="flex flex-wrap gap-2">
-          {PREFERENCE_OPTIONS.map((option) => {
-            const active = preferences.includes(option);
-            return (
-              <button key={option} type="button" aria-pressed={active} onClick={() => setPreferences(toggleItem(preferences, option))} className={cn("rounded-full border px-3 py-1.5 text-xs", active ? "border-brand-400 bg-brand-50 text-brand-800 dark:bg-brand-950/40" : "border-stone-300 text-stone-600 dark:border-stone-700")}>
-                {option}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <span className="text-sm font-medium">Alergi / pantangan keluarga</span>
-        <div className="flex flex-wrap gap-2">
-          {ALLERGY_OPTIONS.map((option) => {
-            const active = allergies.includes(option);
-            return (
-              <button key={option} type="button" aria-pressed={active} onClick={() => setAllergies(toggleItem(allergies, option))} className={cn("rounded-full border px-3 py-1.5 text-xs", active ? "border-red-400 bg-red-50 text-red-700 dark:bg-red-950/40" : "border-stone-300 text-stone-600 dark:border-stone-700")}>
-                {option}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <Button type="submit" size="lg" fullWidth loading={isLoading} disabled={members.length === 0}>
-        <Sparkles className="size-4" /> Generate Rekomendasi
-      </Button>
-          <p className="text-center text-xs text-stone-500">{totalMembers(members)} anggota &middot; {mealSlots.length} waktu makan/hari</p>
+      <details className="rounded-xl border border-stone-200 px-3 py-2 text-xs dark:border-stone-800">
+        <summary className="cursor-pointer font-medium text-stone-700 dark:text-stone-200">
+          Cara sistem memilih menu
+        </summary>
+        <ul className="mt-2 list-disc space-y-1 pl-4 text-stone-600 dark:text-stone-300">
+          <li>Menu diberi skor empat kriteria dengan bobot sesuai tujuan gizi di atas.</li>
+          <li>Bahan yang Anda tandai dihindari dibuang sebelum penilaian.</li>
+          <li>Slot selingan hanya diisi menu berlabel camilan atau minuman.</li>
+        </ul>
+      </details>
 
       {dialog ? <MemberDialog draft={dialog.draft} onSave={simpanAnggota} onClose={() => setDialog(null)} /> : null}
+
+      <ConfirmDialog
+        open={konfirmasiPakai}
+        onOpenChange={setKonfirmasiPakai}
+        danger={false}
+        title="Ganti isian dengan data keluarga?"
+        description="Daftar anggota, anggaran, preferensi, dan waktu makan akan diganti dengan data profil keluarga."
+        confirmLabel="Ganti isian"
+        onConfirm={() => {
+          setKonfirmasiPakai(false);
+          pakaiKeluarga();
+        }}
+      />
     </form>
   );
 }

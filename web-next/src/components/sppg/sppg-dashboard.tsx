@@ -1,19 +1,11 @@
 "use client";
 
-import {
-  AlertTriangle,
-  ArrowRight,
-  Calendar,
-  Compass,
-  School as SchoolIcon,
-  ShoppingCart,
-  Users,
-} from "lucide-react";
+import { AlertTriangle, School as SchoolIcon, Users } from "lucide-react";
 import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
 import { ErrorState } from "@/components/error-state";
 import { Reveal } from "@/components/motion/reveal";
-import { Badge, ButtonLink, GlassCard, Skeleton } from "@/components/ui";
+import { Badge, Button, ButtonLink, GlassCard, Skeleton } from "@/components/ui";
 import { useBudgetPolicies, useSchools } from "@/hooks/use-schools";
 import { useSession } from "@/hooks/use-session";
 import { BENEFICIARY_LEVEL_LABELS, totalStudents } from "@/schemas/school";
@@ -44,33 +36,6 @@ function StatCard({
     </GlassCard>
   );
 }
-
-const QUICK_ACTIONS = [
-  {
-    title: "Kelola Data Sekolah",
-    description: "Tambah sekolah & jumlah siswa per kelompok",
-    href: "/sppg/schools",
-    icon: SchoolIcon,
-  },
-  {
-    title: "Explore Menu Massal",
-    description: "Rekomendasi menu sesuai porsi & anggaran",
-    href: "/sppg/explore",
-    icon: Compass,
-  },
-  {
-    title: "Meal Planner",
-    description: "Susun rencana menu beberapa hari",
-    href: "/sppg/meal-planner",
-    icon: Calendar,
-  },
-  {
-    title: "Daftar Belanja",
-    description: "Kebutuhan bahan pangan dari rencana menu",
-    href: "/sppg/shopping-list",
-    icon: ShoppingCart,
-  },
-] as const;
 
 /** Dashboard khusus Petugas SPPG (bukan dashboard masyarakat umum). */
 export function SppgDashboard() {
@@ -106,43 +71,64 @@ export function SppgDashboard() {
             </p>
           </div>
           <Badge tone="brand" className="px-2.5 py-1 text-xs">
-            SPPG MBG
+            SPPG
           </Badge>
         </div>
       </Reveal>
 
-      {schoolsQuery.isPending ? (
-        <div className="grid gap-4 sm:grid-cols-3">
-          {[0, 1, 2].map((index) => (
-            <Skeleton key={index} className="h-28 w-full" />
-          ))}
-        </div>
-      ) : schoolsQuery.isError ? (
-        <ErrorState
-          title="Gagal memuat data sekolah"
-          message={
-            schoolsQuery.error instanceof Error
-              ? schoolsQuery.error.message
-              : "Terjadi kesalahan."
-          }
-        />
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-3">
-          <StatCard icon={SchoolIcon} label="Sekolah dikelola" value={String(schoolCount)} />
-          <StatCard
-            icon={Users}
-            label="Total siswa"
-            value={studentCount.toLocaleString("id-ID")}
-            hint={`${groupCount} kelompok penerima`}
+      <div aria-busy={schoolsQuery.isPending || undefined}>
+        {schoolsQuery.isPending ? (
+          <>
+            <p role="status" className="sr-only">
+              Memuat ringkasan sekolah…
+            </p>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {[0, 1, 2].map((index) => (
+                <Skeleton key={index} className="h-28 w-full" />
+              ))}
+            </div>
+          </>
+        ) : schoolsQuery.isError ? (
+          <ErrorState
+            title="Gagal memuat data sekolah"
+            message={
+              schoolsQuery.error instanceof Error
+                ? schoolsQuery.error.message
+                : "Terjadi kesalahan."
+            }
+            action={
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Button
+                  intent="secondary"
+                  onClick={() => schoolsQuery.refetch()}
+                  loading={schoolsQuery.isFetching}
+                >
+                  Muat ulang
+                </Button>
+                <ButtonLink intent="ghost" href="/sppg/settings">
+                  Buka Pengaturan
+                </ButtonLink>
+              </div>
+            }
           />
-          <StatCard
-            icon={AlertTriangle}
-            label="Status anggaran"
-            value={configured.length > 0 ? `${configured.length} terverifikasi` : "Belum diatur"}
-            hint="Batas anggaran bahan pangan per porsi"
-          />
-        </div>
-      )}
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-3">
+            <StatCard icon={SchoolIcon} label="Sekolah dikelola" value={String(schoolCount)} />
+            <StatCard
+              icon={Users}
+              label="Total siswa"
+              value={studentCount.toLocaleString("id-ID")}
+              hint={`${groupCount} kelompok penerima`}
+            />
+            <StatCard
+              icon={AlertTriangle}
+              label="Status anggaran"
+              value={configured.length > 0 ? `${configured.length} terverifikasi` : "Belum diatur"}
+              hint="Batas anggaran bahan pangan per porsi"
+            />
+          </div>
+        )}
+      </div>
 
       {/* Budget policy notice */}
       {!budgetQuery.isPending && !budgetQuery.isError && configured.length === 0 ? (
@@ -161,85 +147,63 @@ export function SppgDashboard() {
         </GlassCard>
       ) : null}
 
-      {/* Quick actions */}
-      <section>
-        <h2 className="mb-4 text-lg font-bold text-stone-900">Akses Cepat</h2>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {QUICK_ACTIONS.map(({ title, description, href, icon: Icon }, index) => (
-            <Reveal key={href} delay={index * 70} className="h-full">
-              <Link
-                href={href}
-                className="glass-subtle lift flex h-full flex-col gap-3 rounded-2xl p-4"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
-                  <Icon className="size-[19px]" aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-stone-800">{title}</span>
-                  <span className="mt-0.5 block text-[11px] text-stone-400">{description}</span>
-                </span>
-                <ArrowRight className="mt-auto size-4 text-stone-300" aria-hidden="true" />
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* School list */}
-      <section>
-        <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-lg font-bold text-stone-900">Sekolah yang Dikelola</h2>
-          <Link href="/sppg/schools" className="text-xs font-semibold text-brand-700">
-            Kelola
-          </Link>
-        </div>
-
-        {schoolsQuery.isSuccess && schools.length === 0 ? (
-          <EmptyState
-            title="Belum ada sekolah"
-            description="Tambahkan sekolah dan jumlah siswa per kelompok penerima manfaat untuk mulai menyusun rencana menu."
-            action={<ButtonLink href="/sppg/schools">Tambah Sekolah</ButtonLink>}
-          />
-        ) : (
-          <div className="grid gap-4 lg:grid-cols-2">
-            {schools.map((school) => (
-              <GlassCard key={school.id} className="p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-stone-900">{school.name}</p>
-                    <p className="mt-0.5 text-xs text-stone-500">
-                      {school.region}
-                      {school.npsn ? ` • NPSN ${school.npsn}` : ""}
-                    </p>
-                  </div>
-                  <Badge tone={school.isActive ? "brand" : "neutral"}>
-                    {school.isActive ? "Aktif" : "Nonaktif"}
-                  </Badge>
-                </div>
-
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {school.groups.length === 0 ? (
-                    <span className="text-xs text-stone-400">Belum ada kelompok penerima.</span>
-                  ) : (
-                    school.groups.map((group) => (
-                      <Badge key={group.id} tone="neutral">
-                        {group.level === "lainnya" && group.label
-                          ? group.label
-                          : BENEFICIARY_LEVEL_LABELS[group.level]}
-                        : {group.studentCount}
-                      </Badge>
-                    ))
-                  )}
-                </div>
-
-                <p className="mt-3 text-xs text-stone-500">
-                  Total <strong className="text-stone-700">{totalStudents(school)}</strong> siswa
-                </p>
-              </GlassCard>
-            ))}
+      {schoolsQuery.isSuccess ? (
+        <section>
+          <div className="mb-4 flex items-end justify-between">
+            <h2 className="text-lg font-bold text-stone-900">Sekolah yang Dikelola</h2>
+            <Link href="/sppg/schools" className="text-xs font-semibold text-brand-700">
+              Kelola
+            </Link>
           </div>
-        )}
-      </section>
+
+          {schools.length === 0 ? (
+            <EmptyState
+              title="Belum ada sekolah"
+              description="Tambahkan sekolah dan jumlah siswa per kelompok penerima manfaat untuk mulai menyusun rencana menu."
+              action={<ButtonLink href="/sppg/schools">Tambah Sekolah</ButtonLink>}
+            />
+          ) : (
+            <div className="grid gap-4 lg:grid-cols-2">
+              {schools.map((school) => (
+                <GlassCard key={school.id} className="p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-stone-900">{school.name}</p>
+                      <p className="mt-0.5 text-xs text-stone-500">
+                        {school.region}
+                        {school.npsn ? ` • NPSN ${school.npsn}` : ""}
+                      </p>
+                    </div>
+                    <Badge tone={school.isActive ? "brand" : "neutral"}>
+                      {school.isActive ? "Aktif" : "Nonaktif"}
+                    </Badge>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {school.groups.length === 0 ? (
+                      <span className="text-xs text-stone-400">Belum ada kelompok penerima.</span>
+                    ) : (
+                      school.groups.map((group) => (
+                        <Badge key={group.id} tone="neutral">
+                          {group.level === "lainnya" && group.label
+                            ? group.label
+                            : BENEFICIARY_LEVEL_LABELS[group.level]}
+                          : {group.studentCount}
+                        </Badge>
+                      ))
+                    )}
+                  </div>
+
+                  <p className="mt-3 text-xs text-stone-500">
+                    Total <strong className="text-stone-700">{totalStudents(school)}</strong> siswa
+                  </p>
+                </GlassCard>
+              ))}
+            </div>
+          )}
+        </section>
+      ) : null}
     </div>
   );
 }

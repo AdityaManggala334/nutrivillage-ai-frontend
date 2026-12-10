@@ -1,10 +1,14 @@
 "use client";
 
 import { Pencil, Plus, Trash2 } from "lucide-react";
-import { type FormEvent, type ReactNode, useState } from "react";
+import { type FormEvent, type ReactNode, useMemo, useState } from "react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { AdminFoodSafetyActions } from "@/components/admin-food-safety-actions";
+import { AdminPagination } from "@/components/admin-pagination";
+import { useToast } from "@/components/toast";
 import { AdminPriceActions } from "@/components/admin-price-actions";
 import {
+  AdminActionCell,
   AdminCell,
   AdminPageHeader,
   AdminStatusBadge,
@@ -439,6 +443,10 @@ export function AdminMasterManager({
   const [editing, setEditing] = useState<MasterRow | null>(null);
   const [values, setValues] = useState<Record<string, unknown>>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [confirmRow, setConfirmRow] = useState<MasterRow | null>(null);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const toast = useToast();
 
   const ctx: Ctx = {
     ingredients: ingredientsQuery.data ?? [],
@@ -448,6 +456,20 @@ export function AdminMasterManager({
   };
 
   const config = FLAT_CONFIG[resource];
+
+  const semua = useMemo(() => listQuery.data ?? [], [listQuery.data]);
+  const q = search.trim().toLowerCase();
+  const terfilter = useMemo(
+    () =>
+      q.length === 0
+        ? semua
+        : semua.filter((row) => JSON.stringify(row).toLowerCase().includes(q)),
+    [semua, q],
+  );
+  const PAGE_SIZE = 15;
+  const pageCount = Math.max(1, Math.ceil(terfilter.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const paged = terfilter.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   function openCreate() {
     setEditing(null);
@@ -494,6 +516,7 @@ export function AdminMasterManager({
         await createMutation.mutateAsync(body);
       }
       setOpen(false);
+      toast.notify("success", editing ? "Perubahan tersimpan." : "Data baru tersimpan.");
     } catch (error) {
       setFormError(error instanceof Error ? error.message : "Gagal menyimpan.");
     }
@@ -501,11 +524,13 @@ export function AdminMasterManager({
 
   async function remove(row: MasterRow) {
     if (!config) return;
-    if (!window.confirm("Hapus data ini? Tindakan ini tidak dapat dibatalkan.")) return;
     try {
       await deleteMutation.mutateAsync(config.idOf(row));
+      toast.notify("success", "Data berhasil dihapus.");
     } catch (error) {
-      window.alert(error instanceof Error ? error.message : "Gagal menghapus.");
+      toast.notify("danger", error instanceof Error ? error.message : "Gagal menghapus.");
+    } finally {
+      setConfirmRow(null);
     }
   }
 
@@ -523,17 +548,35 @@ export function AdminMasterManager({
         }
       />
 
+      <div className="mb-4 flex justify-end">
+        <Input
+          type="search"
+          className="w-full sm:w-64"
+          value={search}
+          placeholder="Cari data…"
+          aria-label={`Cari ${config?.title ?? "data"}`}
+          onChange={(event) => { setSearch(event.target.value); setPage(1); }}
+        />
+      </div>
+
       {note}
 
       {listQuery.isLoading ? (
-        <p className="glass rounded-2xl px-4 py-6 text-center text-sm text-stone-500">Memuat data…</p>
+        <AdminTable
+          headers={[...(config?.columns.map((c) => c.header) ?? []), "Aksi"]}
+          aligns={[...(config?.columns.map((c) => c.align ?? "left") ?? []), "right"]}
+          minWidth={`${Math.max(720, ((config?.columns.length ?? 0) + 1) * 112)}px`}
+          loading
+        >
+          <tr aria-hidden="true" />
+        </AdminTable>
       ) : listQuery.isError ? (
-        <p className="glass rounded-2xl px-4 py-6 text-center text-sm text-red-600">
+        <p role="alert" className="rounded-2xl px-4 py-6 text-center text-sm text-red-600">
           {listQuery.error instanceof Error ? listQuery.error.message : "Gagal memuat data."}
         </p>
       ) : (listQuery.data ?? []).length === 0 ? (
         <p className="rounded-xl border border-dashed border-stone-300 px-4 py-8 text-center text-sm text-stone-500 dark:border-stone-700">
-          Belum ada data. Klik <b>Tambah</b> untuk membuat.
+          {search.trim() ? `Tidak ada data yang cocok dengan pencarian "${search}".` : <>Belum ada data. Klik <b>Tambah</b> untuk membuat.</>}
         </p>
       ) : (
         <AdminTable
@@ -541,28 +584,47 @@ export function AdminMasterManager({
           aligns={[...(config?.columns.map((c) => c.align ?? "left") ?? []), "right"]}
           minWidth={`${Math.max(720, ((config?.columns.length ?? 0) + 1) * 112)}px`}
         >
-          {(listQuery.data ?? []).map((row) => (
+          {paged.map((row) => (
             <tr key={String(config?.idOf(row))} className="transition hover:bg-stone-50 dark:hover:bg-stone-800/40">
               {config?.columns.map((col) => (
                 <AdminCell key={col.header} align={col.align}>
                   {col.render(row, ctx)}
                 </AdminCell>
               ))}
-              <AdminCell align="right">
-                <div className="flex flex-wrap items-center justify-end gap-1">
+              <AdminActionCell>
                   {config?.extraActions ? config.extraActions(row, ctx) : null}
                   <Button intent="ghost" size="sm" className="text-xs" onClick={() => openEdit(row)}>
                     <Pencil className="size-3.5" aria-hidden="true" /> Ubah
                   </Button>
-                  <Button intent="ghost" size="icon" className="size-8 text-red-600" aria-label="Hapus" onClick={() => remove(row)} disabled={busy}>
+                  <Button intent="ghost" size="icon" className="size-8 text-red-600" aria-label={`Hapus ${String(row.name ?? "data")}`} onClick={() => setConfirmRow(row)} disabled={busy}>
                     <Trash2 className="size-4" aria-hidden="true" />
                   </Button>
-                </div>
-              </AdminCell>
+              </AdminActionCell>
             </tr>
           ))}
         </AdminTable>
       )}
+      {terfilter.length > 0 ? (
+        <div className="overflow-hidden rounded-xl border border-stone-200 border-t-0 bg-white dark:border-stone-800 dark:bg-stone-900">
+          <AdminPagination
+            page={safePage}
+            pageCount={pageCount}
+            onPageChange={setPage}
+            total={terfilter.length}
+            shownFrom={(safePage - 1) * PAGE_SIZE + 1}
+            shownTo={Math.min(safePage * PAGE_SIZE, terfilter.length)}
+          />
+        </div>
+      ) : null}
+
+      <ConfirmDialog
+        open={confirmRow !== null}
+        onOpenChange={(b) => (b ? setConfirmRow(confirmRow) : setConfirmRow(null))}
+        title="Hapus data ini?"
+        description={`Data "${String(confirmRow?.name ?? "")}" akan dihapus permanen dan tidak dapat dibatalkan.`}
+        loading={deleteMutation.isPending}
+        onConfirm={() => confirmRow && void remove(confirmRow)}
+      />
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>

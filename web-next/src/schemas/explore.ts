@@ -22,7 +22,8 @@ export const ExploreFormSchema = z
   .object({
     dailyBudget: z.coerce
       .number({ message: "Anggaran harian wajib berupa angka" })
-      .positive("Anggaran harian harus lebih dari 0"),
+      .positive("Anggaran harian harus lebih dari 0")
+      .max(50_000_000, "Anggaran harian tidak wajar"),
     goal: RecommendationGoalSchema,
     members: z.array(ExploreMemberSchema).min(1, "Minimal satu anggota keluarga"),
     preferences: z.array(z.string().min(1)),
@@ -47,10 +48,10 @@ export const totalMembers = (members: readonly unknown[]): number => members.len
 /** FR-05 revisi: opsi slot waktu makan (urut waktu, label tampilan). */
 export const MEAL_SLOT_OPTIONS = [
   { value: "sarapan", label: "Sarapan" },
-  { value: "selingan_pagi", label: "Selingan Pagi" },
-  { value: "makan_siang", label: "Makan Siang" },
-  { value: "selingan_sore", label: "Selingan Sore" },
-  { value: "makan_malam", label: "Makan Malam" },
+  { value: "selingan_pagi", label: "Selingan", hint: "pagi" },
+  { value: "makan_siang", label: "Makan siang" },
+  { value: "selingan_sore", label: "Selingan", hint: "sore" },
+  { value: "makan_malam", label: "Makan malam" },
 ] as const;
 export type MealSlotValue = (typeof MEAL_SLOT_OPTIONS)[number]["value"];
 
@@ -74,5 +75,12 @@ export const ALLERGY_OPTIONS = [
   "Susu",
   "Kedelai",
 ] as const;
+
+const ALLERGY_SET = new Set<string>(ALLERGY_OPTIONS);
+
+/** Preferensi tanpa bahan yang juga masuk daftar pantangan (mis. Santan). */
+export const PREFERENCE_ONLY = PREFERENCE_OPTIONS.filter(
+  (option) => !ALLERGY_SET.has(option),
+);
 
 export const AGE_GROUPS = AgeGroupSchema.options;

@@ -126,10 +126,10 @@ export default async function AdminDashboardPage() {
               Lihat semua <ArrowRight className="size-3.5" aria-hidden="true" />
             </Link>
           </div>
-          <AdminTable headers={["Bahan", "Harga", "Sumber", "Tanggal", "Status"]}>
+          <AdminTable headers={["Bahan", "Harga", "Sumber", "Status"]} minWidth="480px">
             {pendingPrices.length === 0 ? (
               <tr>
-                <AdminCell className="text-stone-400">
+                <AdminCell colSpan={4} className="text-stone-400">
                   Tidak ada harga yang menunggu verifikasi.
                 </AdminCell>
               </tr>
@@ -141,7 +141,6 @@ export default async function AdminDashboardPage() {
                     {formatRupiah(price.price)} / {price.unit}
                   </AdminCell>
                   <AdminCell>{price.source}</AdminCell>
-                  <AdminCell>{formatDateId(price.recordedAt)}</AdminCell>
                   <AdminCell>
                     <AdminStatusBadge status={price.status} />
                   </AdminCell>

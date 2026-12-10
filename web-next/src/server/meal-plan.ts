@@ -81,6 +81,7 @@ function toMealPlan(plan: BackendMealPlan): MealPlan {
     },
     meals: plan.waktu_makan.map((meal) => ({
       label: meal.waktu,
+      slot: meal.slot,
       budgetPerPortion: meal.anggaran_per_porsi,
       items: meal.paket.map((item) => ({
         slot: item.slot,

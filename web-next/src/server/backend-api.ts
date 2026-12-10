@@ -31,6 +31,8 @@ interface BackendSppgOfficer {
   readonly sppg_unit: string;
   readonly region: string;
   readonly position: string | null;
+  readonly assignment_letter_file_id?: string | null;
+  readonly assignment_letter_name?: string | null;
 }
 
 interface BackendUser {
@@ -38,6 +40,7 @@ interface BackendUser {
   readonly name: string;
   readonly email: string;
   readonly role: string;
+  readonly is_active: boolean;
   readonly created_at: string;
   readonly sppg_officer?: BackendSppgOfficer | null;
 }
@@ -173,6 +176,7 @@ function toUser(payload: BackendUser): User {
     email: payload.email,
     role: payload.role,
     createdAt: payload.created_at,
+    isActive: payload.is_active,
     sppgOfficer: payload.sppg_officer
       ? {
           nip: payload.sppg_officer.nip,
@@ -196,12 +200,8 @@ export interface BackendRegisterInput {
   readonly email: string;
   readonly password: string;
   readonly role: "user" | "petugas_sppg";
-  /** Nomor HP opsional (10-15 digit). */
+  /** Nomor HP opsional untuk pengguna pribadi, wajib untuk petugas SPPG. */
   readonly phone?: string;
-  readonly nip?: string;
-  readonly sppgUnit?: string;
-  readonly region?: string;
-  readonly position?: string;
 }
 
 export async function backendRegister(
@@ -216,13 +216,61 @@ export async function backendRegister(
       confirm_password: input.password,
       role: input.role,
       phone: input.phone,
-      nip: input.nip,
-      sppg_unit: input.sppgUnit,
-      region: input.region,
-      position: input.position,
     }),
   });
   return toSession(payload);
+}
+
+export interface BackendSppgProfileInput {
+  readonly nip: string;
+  readonly sppgUnit: string;
+  readonly region: string;
+  readonly position?: string | null;
+}
+
+export async function backendSaveSppgProfile(
+  token: string,
+  input: BackendSppgProfileInput,
+): Promise<BackendSppgOfficer> {
+  return backendFetch<BackendSppgOfficer>(
+    "/account/sppg-profile",
+    {
+      method: "PUT",
+      body: JSON.stringify({
+        nip: input.nip,
+        sppg_unit: input.sppgUnit,
+        region: input.region,
+        position: input.position,
+      }),
+    },
+    token,
+  );
+}
+
+/** Unggah surat tugas SPPG (privat, disimpan di ImageKit oleh backend). */
+export async function backendUploadAssignmentLetter(
+  token: string,
+  file: File,
+): Promise<{ success: true; fileId: string }> {
+  const body = new FormData();
+  body.append("file", file);
+  return backendFetch<{ success: true; fileId: string }>(
+    "/sppg/upload-assignment",
+    { method: "POST", body },
+    token,
+  );
+}
+
+/** Signed URL surat tugas untuk admin (berlaku 1 jam). */
+export async function backendViewAssignmentLetter(
+  token: string,
+  userId: number,
+): Promise<{ url: string }> {
+  return backendFetch<{ url: string }>(
+    `/admin/sppg/${userId}/view-assignment`,
+    { method: "GET" },
+    token,
+  );
 }
 
 export async function backendLogin(input: {
@@ -258,6 +306,12 @@ export async function backendUserCount(token: string): Promise<number> {
     token,
   );
   return payload.count;
+}
+
+/** Profil sesi terkini (termasuk `sppgOfficer`) — JWT tidak memuat data itu. */
+export async function backendGetCurrentUser(token: string): Promise<User> {
+  const payload = await backendFetch<BackendUser>("/auth/me", { method: "GET" }, token);
+  return toUser(payload);
 }
 
 /* ------------------------------------------------------------------ */
@@ -608,6 +662,23 @@ export async function backendGetProfile(
   return backendFetch<BackendFamilyProfile | null>("/profile", { method: "GET" }, token);
 }
 
+export interface BackendPlanTargets {
+  readonly daily_energy: number;
+  readonly daily_protein: number;
+  readonly daily_budget: number;
+}
+
+/** Target gizi harian dari profil tersimpan (null bila profil belum lengkap). */
+export async function backendGetPlanTargets(
+  token: string,
+): Promise<BackendPlanTargets | null> {
+  return backendFetch<BackendPlanTargets | null>(
+    "/profile/targets",
+    { method: "GET" },
+    token,
+  );
+}
+
 export async function backendSaveProfile(
   token: string,
   input: BackendFamilyProfileInput,
@@ -934,14 +1005,30 @@ export interface BackendMealPlanEntry {
   readonly slot: string;
   readonly note: string;
   readonly recipe: BackendRecipe | null;
+  readonly school_id?: number | null;
+  readonly group_id?: number | null;
+  readonly mbg_slot?: string | null;
+}
+
+/** Cakupan paket MBG SPPG: satu sekolah + satu kelompok penerima. */
+export interface MealPlanScope {
+  readonly schoolId?: string | null;
+  readonly groupId?: string | null;
+}
+
+function scopeQuery(scope?: MealPlanScope): string {
+  if (!scope?.schoolId) return "";
+  const group = scope.groupId ? `&group_id=${scope.groupId}` : "";
+  return `&school_id=${scope.schoolId}${group}`;
 }
 
 export async function backendListMealPlans(
   token: string,
   weekId: string,
+  scope?: MealPlanScope,
 ): Promise<BackendMealPlanEntry[]> {
   return backendFetch<BackendMealPlanEntry[]>(
-    `/meal-plans?week_id=${encodeURIComponent(weekId)}`,
+    `/meal-plans?week_id=${encodeURIComponent(weekId)}${scopeQuery(scope)}`,
     { method: "GET" },
     token,
   );
@@ -955,10 +1042,30 @@ export async function backendAssignMealPlan(
     readonly slot: string;
     readonly recipe_id: number;
     readonly note: string;
+    readonly school_id?: number | null;
+    readonly group_id?: number | null;
+    readonly mbg_slot?: string | null;
   },
 ): Promise<BackendMealPlanEntry> {
   return backendFetch<BackendMealPlanEntry>(
     "/meal-plans",
+    { method: "POST", body: JSON.stringify(input) },
+    token,
+  );
+}
+
+export async function backendCopyMealPlanDay(
+  token: string,
+  input: {
+    readonly week_id: string;
+    readonly from_day: string;
+    readonly to_day: string;
+    readonly school_id?: number | null;
+    readonly group_id?: number | null;
+  },
+): Promise<BackendMealPlanEntry[]> {
+  return backendFetch<BackendMealPlanEntry[]>(
+    "/meal-plans/copy",
     { method: "POST", body: JSON.stringify(input) },
     token,
   );
@@ -999,7 +1106,12 @@ export async function backendGetShoppingList(token: string): Promise<BackendShop
 
 export async function backendGenerateShoppingList(
   token: string,
-  input: { readonly week_id?: string; readonly recipe_id?: number },
+  input: {
+    readonly week_id?: string;
+    readonly recipe_id?: number;
+    readonly school_id?: number | null;
+    readonly group_id?: number | null;
+  },
 ): Promise<BackendShoppingList> {
   return backendFetch<BackendShoppingList>(
     "/shopping-list",
@@ -1124,6 +1236,7 @@ export interface BackendMealPlan {
   };
   readonly waktu_makan: ReadonlyArray<{
     readonly waktu: string;
+    readonly slot: string;
     readonly anggaran_per_porsi: number;
     readonly paket: BackendMealItem[];
     readonly ringkas: BackendMealSummary;

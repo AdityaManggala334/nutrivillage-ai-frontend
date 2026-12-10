@@ -2,9 +2,11 @@
 
 import { Check, ListChecks, Plus, RefreshCw, Save, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ConfirmButton } from "@/components/confirm-dialog";
 import { EmptyState } from "@/components/empty-state";
 import { ErrorState } from "@/components/error-state";
 import { Button, Input, Label, Skeleton, Textarea } from "@/components/ui";
+import { usePlanTargets } from "@/hooks/use-profile";
 import {
   useAddManualShoppingItemMutation,
   useDeleteShoppingItemMutation,
@@ -13,6 +15,7 @@ import {
   useToggleShoppingItemMutation,
   useUpdateShoppingNoteMutation,
 } from "@/hooks/use-shopping-list";
+import { useToast } from "@/components/toast";
 import { DEFAULT_WEEK_ID } from "@/lib/constants";
 import { cn, formatRupiah } from "@/lib/utils";
 
@@ -24,6 +27,7 @@ export function ShoppingListClient() {
   const noteMutation = useUpdateShoppingNoteMutation();
   const regenerateMutation = useRegenerateShoppingListMutation(DEFAULT_WEEK_ID);
   const tambahMutation = useAddManualShoppingItemMutation();
+  const planTargets = usePlanTargets();
 
   const [note, setNote] = useState("");
   const [actionError, setActionError] = useState<string | null>(null);
@@ -34,6 +38,7 @@ export function ShoppingListClient() {
   const [jumlahBaru, setJumlahBaru] = useState("1");
   const [satuanBaru, setSatuanBaru] = useState("kg");
   const [hargaBaru, setHargaBaru] = useState("");
+  const toast = useToast();
   useEffect(() => {
     if (listQuery.data) setNote(listQuery.data.note);
   }, [listQuery.data]);
@@ -64,6 +69,7 @@ export function ShoppingListClient() {
           setJumlahBaru("1");
           setHargaBaru("");
           setFormTerbuka(false);
+          toast.notify("success", `${nama} ditambahkan ke daftar belanja.`);
         },
         onError: (error) => setActionError(error.message),
       },
@@ -96,13 +102,23 @@ export function ShoppingListClient() {
 
   const list = listQuery.data;
   const checkedCount = list.items.filter((item) => item.checked).length;
+  const progress = list.items.length
+    ? Math.round((checkedCount / list.items.length) * 100)
+    : 0;
+  const weeklyBudget = planTargets.data ? planTargets.data.dailyBudget * 7 : null;
+  const remaining = weeklyBudget === null ? null : weeklyBudget - list.totalEstimatedCost;
+  const unpricedCount = list.items.filter((item) => item.estimatedPrice === 0).length;
+  const regenerate = () => {
+    setActionError(null);
+    regenerateMutation.mutate(undefined, {
+      onSuccess: () => toast.notify("success", "Daftar belanja diperbarui dari jadwal."),
+      onError: (error) => setActionError(error.message),
+    });
+  };
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-stone-500 dark:text-stone-400">
-          {list.items.length} bahan • {checkedCount} sudah dibeli
-        </p>
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <div className="flex flex-wrap gap-2">
           <Button
             intent="outline"
@@ -114,18 +130,16 @@ export function ShoppingListClient() {
           >
             <Plus className="size-4" aria-hidden="true" /> Tambah Manual
           </Button>
-          <Button
+          <ConfirmButton
             intent="harvest"
-            onClick={() => {
-              setActionError(null);
-              regenerateMutation.mutate(undefined, {
-                onError: (error) => setActionError(error.message),
-              });
-            }}
+            title="Perbarui daftar dari jadwal?"
+            description="Daftar disusun ulang dari jadwal. Centang bahan yang masih ada dan catatan tetap disimpan. Bahan manual yang tidak ada di jadwal akan dihapus."
+            confirmLabel="Perbarui"
             loading={regenerateMutation.isPending}
+            onConfirm={regenerate}
           >
-            <RefreshCw className="size-4" aria-hidden="true" /> Generate dari Jadwal
-          </Button>
+            <RefreshCw className="size-4" aria-hidden="true" /> Perbarui dari jadwal
+          </ConfirmButton>
         </div>
       </div>
 
@@ -133,7 +147,7 @@ export function ShoppingListClient() {
       {formTerbuka ? (
         <form
           onSubmit={tambahManual}
-          className="grid gap-3 rounded-2xl border border-stone-200 p-4 sm:grid-cols-[minmax(0,1fr)_90px_110px_140px_auto] dark:border-stone-800"
+          className="grid gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-card sm:grid-cols-[minmax(0,1fr)_90px_110px_140px_auto] dark:border-stone-800 dark:bg-stone-900"
         >
           <div className="space-y-1">
             <Label htmlFor="manual-nama">Nama bahan</Label>
@@ -205,78 +219,138 @@ export function ShoppingListClient() {
       {list.items.length === 0 ? (
         <EmptyState
           title="Daftar belanja masih kosong"
-          description="Jadwalkan menu di Meal Planner, lalu tekan Generate dari Jadwal untuk mengisi daftar belanja."
+          description="Jadwalkan menu di Meal Planner, lalu tekan Perbarui dari jadwal untuk mengisi daftar belanja."
         />
       ) : (
-        <div className="glass rounded-2xl">
-          <ul className="divide-y divide-stone-100 dark:divide-stone-800">
-            {list.items.map((item) => (
-              <li key={item.id} className="flex items-center gap-3 px-4 py-3">
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked={item.checked}
-                  aria-label={`Tandai ${item.name}`}
-                  onClick={() => {
-                    setActionError(null);
-                    toggleMutation.mutate(
-                      { itemId: item.id, checked: !item.checked },
-                      { onError: (error) => setActionError(error.message) },
-                    );
-                  }}
-                  className={cn(
-                    "flex size-6 shrink-0 items-center justify-center rounded-md border transition",
-                    item.checked
-                      ? "border-brand-600 bg-brand-600 text-white"
-                      : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800",
-                  )}
-                >
-                  {item.checked ? <Check className="size-4" aria-hidden="true" /> : null}
-                </button>
-                <div className="min-w-0 flex-1">
-                  <p
-                    className={cn(
-                      "text-sm font-medium",
-                      item.checked
-                        ? "text-stone-400 line-through"
-                        : "text-stone-800 dark:text-stone-100",
-                    )}
+        <div className="space-y-3">
+          <div className="sticky top-16 z-20 rounded-xl border border-stone-200 bg-white px-4 py-2.5 shadow-card lg:top-[72px] dark:border-stone-800 dark:bg-stone-900">
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="font-medium text-stone-800 dark:text-stone-100">
+                {checkedCount} dari {list.items.length} bahan dibeli
+              </span>
+              <span
+                className={cn(
+                  "shrink-0 font-semibold tabular-nums",
+                  remaining !== null && remaining < 0
+                    ? "text-red-600 dark:text-red-400"
+                    : "text-stone-800 dark:text-stone-100",
+                )}
+              >
+                {remaining === null
+                  ? `Total ${formatRupiah(list.totalEstimatedCost)}`
+                  : remaining < 0
+                    ? `Lewat ${formatRupiah(Math.abs(remaining))}`
+                    : `Sisa ${formatRupiah(remaining)}`}
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label="Progres belanja"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress}
+              className="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800"
+            >
+              <div
+                className="h-full rounded-full bg-brand-600 transition-[width] dark:bg-brand-400"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            {weeklyBudget !== null ? (
+              <p className="mt-1 text-[11px] text-stone-500 dark:text-stone-400">
+                Anggaran pekan {formatRupiah(weeklyBudget)}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="rounded-2xl border border-stone-200 bg-white shadow-card dark:border-stone-800 dark:bg-stone-900">
+            <ul className="divide-y divide-stone-100 dark:divide-stone-800">
+              {list.items.map((item) => (
+                <li key={item.id} className="group flex items-center gap-1 py-1 pr-2 pl-1">
+                  <button
+                    type="button"
+                    role="checkbox"
+                    aria-checked={item.checked}
+                    aria-label={
+                      item.checked ? `Batal tandai ${item.name}` : `Tandai ${item.name}`
+                    }
+                    onClick={() => {
+                      setActionError(null);
+                      toggleMutation.mutate(
+                        { itemId: item.id, checked: !item.checked },
+                        { onError: (error) => setActionError(error.message) },
+                      );
+                    }}
+                    className="flex min-h-11 flex-1 items-center gap-3 rounded-lg px-3 py-2 text-left transition hover:bg-stone-50 dark:hover:bg-stone-800/50"
                   >
-                    {item.name}{" "}
-                    <span className="font-normal text-stone-400">
-                      {item.quantity} {item.unit}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "flex size-6 shrink-0 items-center justify-center rounded-md border transition",
+                        item.checked
+                          ? "border-brand-600 bg-brand-600 text-white"
+                          : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800",
+                      )}
+                    >
+                      {item.checked ? <Check className="size-4" aria-hidden="true" /> : null}
                     </span>
-                  </p>
-                </div>
-                <span className="text-sm text-stone-600 dark:text-stone-300">
-                  {formatRupiah(item.estimatedPrice)}
-                </span>
-                <Button
-                  intent="ghost"
-                  size="icon"
-                  className="size-8 text-red-500"
-                  aria-label={`Hapus ${item.name}`}
-                  loading={deleteMutation.isPending && deleteMutation.variables === item.id}
-                  onClick={() => {
-                    setActionError(null);
-                    deleteMutation.mutate(item.id, {
-                      onError: (error) => setActionError(error.message),
-                    });
-                  }}
-                >
-                  <Trash2 className="size-4" aria-hidden="true" />
-                </Button>
-              </li>
-            ))}
-          </ul>
-          <p className="flex items-center justify-between border-t border-stone-200 px-4 py-3 text-sm font-semibold text-stone-900 dark:border-stone-800 dark:text-stone-50">
-            <span>Total estimasi</span>
-            <span>{formatRupiah(list.totalEstimatedCost)}</span>
-          </p>
+                    <span
+                      className={cn(
+                        "min-w-0 flex-1 text-sm font-medium",
+                        item.checked
+                          ? "text-stone-500 line-through dark:text-stone-400"
+                          : "text-stone-800 dark:text-stone-100",
+                      )}
+                    >
+                      {item.name}{" "}
+                      <span className="ml-0.5 whitespace-nowrap font-normal text-stone-500 dark:text-stone-400">
+                        {item.quantity} {item.unit}
+                      </span>
+                    </span>
+                  </button>
+                  <span className="shrink-0 text-right text-xs tabular-nums text-stone-600 sm:text-sm dark:text-stone-300">
+                    {item.estimatedPrice > 0
+                      ? formatRupiah(item.estimatedPrice)
+                      : "Harga belum tersedia"}
+                  </span>
+                  <ConfirmButton
+                    intent="ghost"
+                    size="icon"
+                    className="size-8 shrink-0 text-stone-400 hover:text-red-600 focus-visible:text-red-600 dark:text-stone-500 dark:hover:text-red-400"
+                    title="Hapus bahan ini?"
+                    description={`${item.name} akan dihapus dari daftar belanja.`}
+                    confirmLabel="Hapus"
+                    aria-label={`Hapus ${item.name}`}
+                    loading={deleteMutation.isPending && deleteMutation.variables === item.id}
+                    onConfirm={() => {
+                      setActionError(null);
+                      deleteMutation.mutate(item.id, {
+                        onSuccess: () => toast.notify("success", `${item.name} dihapus.`),
+                        onError: (error) => setActionError(error.message),
+                      });
+                    }}
+                  >
+                    <Trash2 className="size-4" aria-hidden="true" />
+                  </ConfirmButton>
+                </li>
+              ))}
+            </ul>
+            <div className="border-t border-stone-200 px-4 py-3 dark:border-stone-800">
+              <p className="flex items-center justify-between text-sm font-semibold text-stone-900 dark:text-stone-50">
+                <span>Total estimasi</span>
+                <span className="tabular-nums">{formatRupiah(list.totalEstimatedCost)}</span>
+              </p>
+              {unpricedCount > 0 ? (
+                <p className="mt-0.5 text-right text-xs text-stone-500 dark:text-stone-400">
+                  Belum termasuk {unpricedCount} bahan tanpa harga.
+                </p>
+              ) : null}
+            </div>
+          </div>
         </div>
       )}
 
-      <div className="glass rounded-2xl p-4">
+      <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-card dark:border-stone-800 dark:bg-stone-900">
         <label
           htmlFor="catatan-belanja"
           className="mb-2 flex items-center gap-2 text-sm font-medium text-stone-700 dark:text-stone-200"

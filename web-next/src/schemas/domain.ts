@@ -21,15 +21,31 @@ export const DayOfWeekSchema = z.enum([
   "sabtu",
   "minggu",
 ]);
+
+/**
+ * Komponen paket MBG (BGN): satu paket sekali makan = makanan pokok, lauk
+ * hewani, lauk nabati, sayur, buah, dan susu bila tersedia. Berbeda dari
+ * `MealSlot` yang mengikuti waktu makan keluarga.
+ */
+export const SppgComponentSchema = z.enum([
+  "pokok",
+  "hewani",
+  "nabati",
+  "sayur",
+  "buah",
+  "susu",
+]);
 export const RecommendationGoalSchema = z.enum([
   "hemat",
   "seimbang",
   "tinggi-protein",
   "rendah-lemak",
+  "pangan-lokal",
 ]);
 
 export type AgeGroup = z.infer<typeof AgeGroupSchema>;
 export type MealSlot = z.infer<typeof MealSlotSchema>;
+export type SppgComponent = z.infer<typeof SppgComponentSchema>;
 export type DayOfWeek = z.infer<typeof DayOfWeekSchema>;
 export type RecommendationGoal = z.infer<typeof RecommendationGoalSchema>;
 
@@ -80,6 +96,8 @@ export const RecipeSchema = z.object({
     .optional(),
   isLocal: z.boolean(),
   inSeason: z.boolean(),
+  /** Lauk nabati (tempe/tahu) vs hewani — dipakai memilih komponen paket MBG. */
+  isVegetarian: z.boolean().optional(),
   tags: z.array(z.string()),
   /** FR-33 / NFR-06: tanggal verifikasi harga oleh admin (ISO-8601). */
   priceUpdatedAt: z.string().min(1),
@@ -158,6 +176,10 @@ export const MealPlanEntrySchema = z.object({
   slot: MealSlotSchema,
   recipe: RecipeSchema,
   note: z.string(),
+  /** Komponen paket MBG (null = jadwal keluarga). */
+  component: SppgComponentSchema.nullable().optional(),
+  schoolId: z.string().nullable().optional(),
+  groupId: z.string().nullable().optional(),
 });
 
 export const MealPlanSchema = z.object({

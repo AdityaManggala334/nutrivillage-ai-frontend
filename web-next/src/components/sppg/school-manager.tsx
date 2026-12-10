@@ -273,7 +273,7 @@ export function SchoolManager() {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl glass">
+        <div className="overflow-x-auto rounded-2xl glass">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Daftar sekolah yang dikelola</caption>
             <thead className="bg-white/50 text-[11px] tracking-wider text-stone-500 uppercase dark:bg-stone-900/40">
@@ -292,7 +292,7 @@ export function SchoolManager() {
                       <SchoolIcon className="size-4 shrink-0 text-brand-600" aria-hidden="true" />
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-stone-800">{school.name}</p>
-                        <p className="truncate text-xs text-stone-400">
+                        <p className="truncate text-xs text-stone-500 dark:text-stone-400">
                           {school.region}
                           {school.npsn ? ` • NPSN ${school.npsn}` : ""}
                         </p>

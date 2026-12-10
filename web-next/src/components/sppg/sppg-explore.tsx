@@ -1,8 +1,9 @@
 "use client";
 
-import { Calculator, Plus, Sparkles, Trash2, Wand2 } from "lucide-react";
+import { Calculator, Lock, Plus, Sparkles, Trash2, Wand2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ErrorState } from "@/components/error-state";
+import { GoalWeightStrip } from "@/components/explore/goal-weight-strip";
 import { Reveal } from "@/components/motion/reveal";
 import {
   Badge,
@@ -17,27 +18,30 @@ import {
   GlassCard,
   Input,
   Label,
+  RupiahInput,
   Select,
   Skeleton,
 } from "@/components/ui";
 import { useSppgPlan } from "@/hooks/use-sppg-plan";
+import { useMealPlanEntryMutations } from "@/hooks/use-sppg-meal-plan";
 import { useSchools } from "@/hooks/use-schools";
 import {
   DAYS,
   DAY_LABELS,
-  GOAL_DESCRIPTIONS,
-  GOAL_LABELS,
-  MEAL_SLOTS,
-  MEAL_SLOT_ICONS,
-  MEAL_SLOT_LABELS,
+  DEFAULT_WEEK_ID,
+  MADIUN_REGION,
+  SPPG_BUDGET_PER_PORSI,
+  SPPG_COMPONENT_LABELS,
 } from "@/lib/constants";
 import { cn, formatRupiah } from "@/lib/utils";
-import type { DayOfWeek, MealSlot } from "@/schemas/domain";
+import type { DayOfWeek, SppgComponent } from "@/schemas/domain";
 import { ALLERGY_OPTIONS } from "@/schemas/explore";
 import type { SppgPlanInput } from "@/server/sppg-plan";
 import {
   BENEFICIARY_LEVEL_LABELS,
   BENEFICIARY_LEVEL_ORDER,
+  SERVING_TIME_LABELS,
+  servingTimeOf,
   type BeneficiaryLevel,
 } from "@/schemas/school";
 import { useSppgStore, type PorsiRow } from "@/stores/sppg-store";
@@ -46,11 +50,15 @@ interface RowInput {
   readonly id: number;
   level: BeneficiaryLevel;
   count: string;
+  /** Anggaran per porsi untuk jenjang ini, digit polos (mis. "8000"). */
+  budget: string;
 }
 
 interface AddTarget {
   readonly recipeId: string;
   readonly recipeName: string;
+  readonly component: SppgComponent;
+  readonly level: BeneficiaryLevel;
 }
 
 let rowSeq = 0;
@@ -58,26 +66,23 @@ const newRow = (level: BeneficiaryLevel = "sd_1_3"): RowInput => ({
   id: (rowSeq += 1),
   level,
   count: "",
+  budget: String(SPPG_BUDGET_PER_PORSI[level]),
 });
 
 /** Explore Menu SPPG — input manual atau template dari Data Sekolah. */
 export function SppgExplore() {
   const schoolsQuery = useSchools();
   const setContext = useSppgStore((state) => state.setContext);
-  const assignMeal = useSppgStore((state) => state.assignMeal);
+  const { assign } = useMealPlanEntryMutations(DEFAULT_WEEK_ID);
 
   const [rows, setRows] = useState<RowInput[]>([]);
   const [templateSchoolId, setTemplateSchoolId] = useState("");
   const [label, setLabel] = useState("Input manual");
-  const [budget, setBudget] = useState("");
-  const [goal, setGoal] = useState<keyof typeof GOAL_LABELS>("seimbang");
   const [allergies, setAllergies] = useState<string[]>([]);
-  const [location, setLocation] = useState("Kabupaten Madiun");
   const [payload, setPayload] = useState<SppgPlanInput | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [addTarget, setAddTarget] = useState<AddTarget | null>(null);
   const [addDay, setAddDay] = useState<DayOfWeek>("senin");
-  const [addSlot, setAddSlot] = useState<MealSlot>("makan-siang");
   const [assignedMsg, setAssignedMsg] = useState<string | null>(null);
 
   const planQuery = useSppgPlan(payload);
@@ -89,8 +94,25 @@ export function SppgExplore() {
         .filter((row) => row.studentCount > 0),
     [rows],
   );
+  /** Baris valid beserta anggarannya sendiri (bukan dicocokkan per jenjang). */
+  const porsiRows = useMemo(
+    () =>
+      rows
+        .map((row) => ({
+          level: row.level,
+          studentCount: Math.floor(Number(row.count) || 0),
+          budgetPerPortion: Number(row.budget) || 0,
+        }))
+        .filter((row) => row.studentCount > 0),
+    [rows],
+  );
   const total = numericRows.reduce((acc, row) => acc + row.studentCount, 0);
-  const budgetPerPortion = budget.trim() === "" ? null : Number(budget);
+
+  /** Anggaran total per hari = Σ(anggaran per porsi × siswa) tiap jenjang. */
+  const totalBudget = rows.reduce((acc, row) => {
+    const students = Math.floor(Number(row.count) || 0);
+    return acc + (Number(row.budget) || 0) * students;
+  }, 0);
 
   const addRow = () => setRows((current) => [...current, newRow()]);
   const removeRow = (id: number) => setRows((current) => current.filter((row) => row.id !== id));
@@ -113,10 +135,11 @@ export function SppgExplore() {
         id: (rowSeq += 1),
         level: group.level,
         count: String(group.studentCount),
+        // Batas tersimpan di Data Sekolah menang atas batas BGN.
+        budget: String(group.budgetPerPortion ?? SPPG_BUDGET_PER_PORSI[group.level]),
       })),
     );
     setLabel(school.name);
-    setLocation(school.region);
     setFormError(null);
   };
 
@@ -125,30 +148,64 @@ export function SppgExplore() {
       setFormError("Isi minimal satu jenjang dengan jumlah siswa, atau muat template dari Data Sekolah.");
       return;
     }
-    if (!budgetPerPortion || Number.isNaN(budgetPerPortion) || budgetPerPortion <= 0) {
-      setFormError("Masukkan anggaran bahan pangan per porsi. Gunakan batas yang telah diverifikasi.");
+    const tanpaAnggaran = rows.find(
+      (row) => Math.floor(Number(row.count) || 0) > 0 && !(Number(row.budget) > 0),
+    );
+    if (tanpaAnggaran) {
+      setFormError(
+        `Anggaran ${BENEFICIARY_LEVEL_LABELS[tanpaAnggaran.level]} belum diisi.`,
+      );
       return;
     }
     setFormError(null);
-    setContext({ rows: numericRows, label, budgetPerPortion });
+    setContext({
+      rows: numericRows,
+      label,
+      // Planner & Daftar Belanja bekerja per satu kelompok.
+      budgetPerPortion: porsiRows[0]?.budgetPerPortion || null,
+    });
     setPayload({
       name: label.trim().length >= 3 ? label.trim() : "SPPG Contoh",
-      region: location,
+      region: MADIUN_REGION,
       allergies,
-      groups: numericRows.map((row) => ({
+      groups: porsiRows.map((row) => ({
         level: row.level,
         studentCount: row.studentCount,
-        budgetPerPortion,
+        budgetPerPortion: row.budgetPerPortion || null,
       })),
     });
   };
 
   const confirmAdd = () => {
     if (!addTarget) return;
-    setContext({ rows: numericRows, label, budgetPerPortion });
-    assignMeal(addDay, addSlot, addTarget.recipeId);
+    const school = (schoolsQuery.data ?? []).find(
+      (item) => String(item.id) === templateSchoolId,
+    );
+    const group = school?.groups.find((item) => item.level === addTarget.level) ?? null;
+    if (!school || !group) {
+      setAssignedMsg("Muat template dari Data Sekolah dulu agar menu bisa disimpan ke paket kelompok.");
+      setAddTarget(null);
+      return;
+    }
+    setContext({
+      rows: numericRows,
+      label,
+      budgetPerPortion: group.budgetPerPortion ?? SPPG_BUDGET_PER_PORSI[group.level],
+      schoolId: String(school.id),
+      groupId: String(group.id),
+    });
+    assign.mutate({
+      weekId: DEFAULT_WEEK_ID,
+      day: addDay,
+      slot: group.level === "sd_1_3" ? "sarapan" : "makan-siang",
+      recipeId: addTarget.recipeId,
+      note: "",
+      schoolId: String(school.id),
+      groupId: String(group.id),
+      component: addTarget.component,
+    });
     setAssignedMsg(
-      `${addTarget.recipeName} ditambahkan ke ${DAY_LABELS[addDay]} · ${MEAL_SLOT_LABELS[addSlot]}.`,
+      `${addTarget.recipeName} (${SPPG_COMPONENT_LABELS[addTarget.component]}) ditambahkan ke ${DAY_LABELS[addDay]} — ${school.name}.`,
     );
     setAddTarget(null);
   };
@@ -191,6 +248,10 @@ export function SppgExplore() {
               </span>
               <span className="text-xs text-stone-400">{total} siswa</span>
             </div>
+            <p className="text-xs leading-relaxed text-stone-500">
+              Tiap baris = satu kelompok penerima. Isi jenjang, jumlah siswa, dan anggaran per
+              porsinya.
+            </p>
 
             {rows.length === 0 ? (
               <p className="rounded-xl border border-dashed border-stone-300 px-3 py-4 text-center text-xs text-stone-400 dark:border-stone-700">
@@ -199,40 +260,83 @@ export function SppgExplore() {
             ) : (
               <ul className="space-y-2">
                 {rows.map((row) => (
-                  <li key={row.id} className="flex items-center gap-2">
-                    <Select
-                      aria-label="Jenjang"
-                      value={row.level}
-                      className="flex-1"
-                      onChange={(event) =>
-                        updateRow(row.id, { level: event.target.value as BeneficiaryLevel })
-                      }
-                    >
-                      {BENEFICIARY_LEVEL_ORDER.map((level) => (
-                        <option key={level} value={level}>
-                          {BENEFICIARY_LEVEL_LABELS[level]}
-                        </option>
-                      ))}
-                    </Select>
-                    <Input
-                      aria-label="Jumlah siswa"
-                      type="number"
-                      min={0}
-                      className="w-24"
-                      placeholder="0"
-                      value={row.count}
-                      onChange={(event) => updateRow(row.id, { count: event.target.value })}
-                    />
-                    <Button
-                      type="button"
-                      intent="ghost"
-                      size="icon"
-                      className="size-9 text-red-500"
-                      aria-label="Hapus baris"
-                      onClick={() => removeRow(row.id)}
-                    >
-                      <Trash2 className="size-4" aria-hidden="true" />
-                    </Button>
+                  <li
+                    key={row.id}
+                    className="space-y-2 rounded-xl border border-stone-200 p-2.5 dark:border-stone-800"
+                  >
+                    <div className="grid grid-cols-[minmax(0,1fr)_4.75rem_auto] items-end gap-2 sm:grid-cols-[minmax(0,1fr)_6.5rem_auto]">
+                      <div className="min-w-0">
+                        <Label
+                          htmlFor={`sppg-level-${row.id}`}
+                          className="mb-1 block text-xs text-stone-500"
+                        >
+                          Jenjang
+                        </Label>
+                        <Select
+                          id={`sppg-level-${row.id}`}
+                          aria-label="Jenjang"
+                          value={row.level}
+                          onChange={(event) => {
+                            const level = event.target.value as BeneficiaryLevel;
+                            // Anggaran ikut default jenjang baru agar tidak ada angka nyasar.
+                            updateRow(row.id, {
+                              level,
+                              budget: String(SPPG_BUDGET_PER_PORSI[level]),
+                            });
+                          }}
+                        >
+                          {BENEFICIARY_LEVEL_ORDER.map((level) => (
+                            <option key={level} value={level}>
+                              {BENEFICIARY_LEVEL_LABELS[level]}
+                            </option>
+                          ))}
+                        </Select>
+                      </div>
+                      <div>
+                        <Label
+                          htmlFor={`sppg-count-${row.id}`}
+                          className="mb-1 block text-xs text-stone-500"
+                        >
+                          Jumlah siswa
+                        </Label>
+                        <Input
+                          id={`sppg-count-${row.id}`}
+                          aria-label={`Jumlah siswa ${BENEFICIARY_LEVEL_LABELS[row.level]}`}
+                          type="number"
+                          inputMode="numeric"
+                          min={0}
+                          step={1}
+                          className="tabular-nums"
+                          placeholder="0"
+                          value={row.count}
+                          onChange={(event) => updateRow(row.id, { count: event.target.value })}
+                        />
+                      </div>
+                      <Button
+                        type="button"
+                        intent="ghost"
+                        size="icon"
+                        className="size-10 text-red-500"
+                        aria-label={`Hapus baris ${BENEFICIARY_LEVEL_LABELS[row.level]}`}
+                        onClick={() => removeRow(row.id)}
+                      >
+                        <Trash2 className="size-4" aria-hidden="true" />
+                      </Button>
+                    </div>
+                    <div>
+                      <Label
+                        htmlFor={`sppg-budget-${row.id}`}
+                        className="mb-1 block text-xs text-stone-500"
+                      >
+                        Anggaran per porsi
+                      </Label>
+                      <RupiahInput
+                        id={`sppg-budget-${row.id}`}
+                        value={row.budget}
+                        onChange={(digits) => updateRow(row.id, { budget: digits })}
+                        placeholder={String(SPPG_BUDGET_PER_PORSI[row.level])}
+                      />
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -241,35 +345,20 @@ export function SppgExplore() {
             <Button type="button" intent="outline" size="sm" onClick={addRow}>
               <Plus className="size-4" aria-hidden="true" /> Tambah jenjang
             </Button>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="sppg-budget">Anggaran bahan pangan per porsi (Rp)</Label>
-            <Input
-              id="sppg-budget"
-              type="number"
-              min={0}
-              step={500}
-              value={budget}
-              placeholder="Belum dikonfigurasi — isi manual"
-              onChange={(event) => setBudget(event.target.value)}
-            />
             <p className="text-xs text-stone-500">
-              Bila batas resmi belum diverifikasi, isi manual untuk menghitung. Sistem tidak
-              mengarang angka.
+              Batas BGN: SD kelas 1–3 Rp 8.000, SD kelas 4–6 Rp 10.000 per porsi.
             </p>
           </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="sppg-goal">Tujuan / kebutuhan gizi</Label>
-            <Select id="sppg-goal" value={goal} onChange={(event) => setGoal(event.target.value as keyof typeof GOAL_LABELS)}>
-              {Object.entries(GOAL_LABELS).map(([value, optionLabel]) => (
-                <option key={value} value={value}>
-                  {optionLabel}
-                </option>
-              ))}
-            </Select>
-            <p className="text-xs text-stone-500">{GOAL_DESCRIPTIONS[goal]}</p>
+          <div className="space-y-1.5 border-t border-stone-200 pt-4 dark:border-stone-800">
+            <p className="text-sm font-medium text-stone-700 dark:text-stone-200">
+              Bobot penilaian menu
+            </p>
+            {/* Mesin SPPG memakai bobot SystemConfig, bukan tujuan gizi pengguna. */}
+            <GoalWeightStrip goal="seimbang" />
+            <p className="text-xs text-stone-500">
+              Bobot tetap untuk semua rencana massal; admin dapat menyetelnya.
+            </p>
           </div>
 
           <fieldset className="space-y-2">
@@ -299,22 +388,37 @@ export function SppgExplore() {
             </div>
           </fieldset>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="sppg-location">Wilayah</Label>
-            <Input
-              id="sppg-location"
-              value={location}
-              onChange={(event) => setLocation(event.target.value)}
-            />
-          </div>
+          <p className="flex items-center gap-1.5 text-xs text-stone-500">
+            <Lock className="size-3 shrink-0" aria-hidden="true" />
+            {MADIUN_REGION} · rekomendasi hanya untuk wilayah ini
+          </p>
 
           <div className="rounded-xl bg-brand-50/70 p-3 text-xs text-brand-900 dark:bg-brand-950/40 dark:text-brand-100">
             <p className="flex items-center gap-1.5 font-semibold">
               <Calculator className="size-3.5" aria-hidden="true" /> Ringkasan porsi
             </p>
-            <p className="mt-1">
-              {total} siswa × {formatRupiah(budgetPerPortion ?? 0)} ={" "}
-              <strong>{formatRupiah((budgetPerPortion ?? 0) * total)}</strong> anggaran total per hari.
+            <ul className="mt-1 space-y-0.5">
+              {rows
+                .filter((row) => Math.floor(Number(row.count) || 0) > 0)
+                .map((row) => (
+                  <li key={row.id} className="flex justify-between gap-3 tabular-nums">
+                    <span>
+                      {BENEFICIARY_LEVEL_LABELS[row.level]} · {Math.floor(Number(row.count))} siswa
+                    </span>
+                    <span>
+                      {formatRupiah(Number(row.budget) || 0)} ={" "}
+                      <strong>
+                        {formatRupiah(
+                          (Number(row.budget) || 0) * Math.floor(Number(row.count)),
+                        )}
+                      </strong>
+                    </span>
+                  </li>
+                ))}
+            </ul>
+            <p className="mt-1 border-t border-brand-200/60 pt-1 dark:border-brand-800/60">
+              {total} siswa • anggaran total per hari{" "}
+              <strong>{formatRupiah(totalBudget)}</strong>
             </p>
           </div>
 
@@ -338,7 +442,7 @@ export function SppgExplore() {
             <p className="text-sm font-semibold text-stone-800">Belum ada rekomendasi</p>
             <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500">
               Tambahkan jenjang & jumlah siswa (atau muat template dari Data Sekolah), tetapkan
-              anggaran per porsi, lalu tekan Hitung Rekomendasi.
+              anggaran per porsi untuk tiap jenjang, lalu tekan Hitung Rekomendasi.
             </p>
           </GlassCard>
         ) : planQuery.isPending ? (
@@ -382,21 +486,34 @@ export function SppgExplore() {
                       </h3>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <Badge tone={group.withinBudget ? "brand" : "danger"}>
-                        {formatRupiah(group.costPerPortion)} / porsi
-                      </Badge>
-                      <Badge tone="neutral">
-                        {formatRupiah(group.batchCost)} dari {formatRupiah(group.batchBudget)}
-                      </Badge>
-                      <Badge tone={group.energyPct < 80 ? "harvest" : "brand"}>
-                        Energi {Math.round(group.energyPct)}%
-                      </Badge>
-                      <Badge tone={group.proteinPct < 80 ? "harvest" : "brand"}>
-                        Protein {Math.round(group.proteinPct)}%
-                      </Badge>
+                      {group.items.length === 0 ? (
+                        <Badge tone="danger">Anggaran tidak cukup</Badge>
+                      ) : (
+                        <>
+                          <Badge tone={group.withinBudget ? "brand" : "danger"}>
+                            {formatRupiah(group.costPerPortion)} / porsi
+                          </Badge>
+                          <Badge tone="neutral">
+                            {formatRupiah(group.batchCost)} dari {formatRupiah(group.batchBudget)}
+                          </Badge>
+                          <Badge tone={group.energyPct < 80 ? "harvest" : "brand"}>
+                            Energi {Math.round(group.energyPct)}%
+                          </Badge>
+                          <Badge tone={group.proteinPct < 80 ? "harvest" : "brand"}>
+                            Protein {Math.round(group.proteinPct)}%
+                          </Badge>
+                        </>
+                      )}
                     </div>
                   </div>
 
+                  {group.items.length === 0 ? (
+                    <p className="mt-3 rounded-xl bg-red-50 px-3 py-2.5 text-xs leading-relaxed text-red-800 dark:bg-red-950/40 dark:text-red-200">
+                      Tidak ada paket yang muat di anggaran {formatRupiah(group.budgetPerPortion)}
+                      /porsi untuk kelompok ini. Naikkan anggaran, atau kurangi komponen wajib.
+                      Sistem tidak menurunkan standar gizi secara diam-diam.
+                    </p>
+                  ) : (
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                     {group.items.map((item) => (
                       <li key={`${group.level}-${item.recipeId}`} className="flex items-center gap-2">
@@ -417,6 +534,8 @@ export function SppgExplore() {
                             setAddTarget({
                               recipeId: String(item.recipeId),
                               recipeName: item.name,
+                              component: item.slot as SppgComponent,
+                              level: group.level as BeneficiaryLevel,
                             })
                           }
                         >
@@ -425,6 +544,7 @@ export function SppgExplore() {
                       </li>
                     ))}
                   </ul>
+                  )}
                 </GlassCard>
               </Reveal>
             ))}
@@ -436,30 +556,28 @@ export function SppgExplore() {
         <Dialog open onOpenChange={(open) => (open ? undefined : setAddTarget(null))}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Tambahkan ke Rencana</DialogTitle>
-              <DialogDescription>{addTarget.recipeName}</DialogDescription>
+              <DialogTitle>Tambahkan ke Paket</DialogTitle>
+              <DialogDescription>
+                {addTarget.recipeName} • {SPPG_COMPONENT_LABELS[addTarget.component]}
+              </DialogDescription>
             </DialogHeader>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <Label htmlFor="add-day">Hari</Label>
-                <Select id="add-day" value={addDay} onChange={(event) => setAddDay(event.target.value as DayOfWeek)}>
-                  {DAYS.map((day) => (
-                    <option key={day} value={day}>
-                      {DAY_LABELS[day]}
-                    </option>
-                  ))}
-                </Select>
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="add-slot">Waktu makan</Label>
-                <Select id="add-slot" value={addSlot} onChange={(event) => setAddSlot(event.target.value as MealSlot)}>
-                  {MEAL_SLOTS.map((slot) => (
-                    <option key={slot} value={slot}>
-                      {MEAL_SLOT_ICONS[slot]} {MEAL_SLOT_LABELS[slot]}
-                    </option>
-                  ))}
-                </Select>
-              </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="add-day">Hari distribusi</Label>
+              <Select
+                id="add-day"
+                value={addDay}
+                onChange={(event) => setAddDay(event.target.value as DayOfWeek)}
+              >
+                {DAYS.filter((day) => day !== "minggu").map((day) => (
+                  <option key={day} value={day}>
+                    {DAY_LABELS[day]}
+                  </option>
+                ))}
+              </Select>
+              <p className="text-xs text-stone-500">
+                Waktu sajian mengikuti jenjang ({SERVING_TIME_LABELS[servingTimeOf(addTarget.level)]}),
+                bukan dipilih manual.
+              </p>
             </div>
             <div className="mt-2 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <DialogClose asChild>
@@ -467,7 +585,9 @@ export function SppgExplore() {
                   Batal
                 </Button>
               </DialogClose>
-              <Button onClick={confirmAdd}>Tambahkan</Button>
+              <Button onClick={confirmAdd} loading={assign.isPending}>
+                Tambahkan
+              </Button>
             </div>
           </DialogContent>
         </Dialog>

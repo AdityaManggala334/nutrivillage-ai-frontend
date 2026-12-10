@@ -28,17 +28,19 @@ export interface PriceFreshnessBadgeProps {
  */
 export function PriceFreshnessBadge({ recipe }: PriceFreshnessBadgeProps) {
   const ageDays = priceAgeInDays(recipe.priceUpdatedAt);
+  const ageLabel =
+    ageDays === 0 ? "Data harga diperbarui hari ini" : `Data harga diperbarui ${ageDays} hari lalu`;
 
   if (isPriceStale(recipe.priceUpdatedAt)) {
     return (
-      <Badge tone="danger" title={`Data harga diperbarui ${ageDays} hari lalu`}>
+      <Badge tone="danger" title={ageLabel}>
         <AlertTriangle className="size-3" aria-hidden="true" /> Harga &gt; 7 hari
       </Badge>
     );
   }
 
   return (
-    <Badge tone="info" title={`Data harga diperbarui ${ageDays} hari lalu`}>
+    <Badge tone="info" title={ageLabel}>
       <BadgeCheck className="size-3" aria-hidden="true" /> Harga terverifikasi
     </Badge>
   );

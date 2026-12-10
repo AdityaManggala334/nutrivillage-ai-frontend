@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { DayOfWeekSchema, MealSlotSchema } from "@/schemas/domain";
+import { DayOfWeekSchema, MealSlotSchema, SppgComponentSchema } from "@/schemas/domain";
 import { BackendError } from "@/server/backend-api";
 import {
   DEFAULT_WEEK_ID,
@@ -19,17 +19,24 @@ const AssignMealBodySchema = z.object({
   slot: MealSlotSchema,
   recipeId: z.string().min(1),
   note: z.string(),
+  schoolId: z.string().min(1).nullish(),
+  groupId: z.string().min(1).nullish(),
+  component: SppgComponentSchema.nullish(),
 });
 
 /** Jadwal kosong untuk sesi tanpa data di database (mis. tamu). */
 const emptyPlan = (weekId: string) => ({ weekId, weekLabel: WEEK_LABEL, entries: [] });
 
-/** GET /api/meal-plans?week=... — FR-27, dari tabel `meal_plans`. */
+/** GET /api/meal-plans?week=...&school=...&group=... — FR-27, tabel `meal_plans`. */
 export async function GET(request: Request): Promise<NextResponse> {
   const { searchParams } = new URL(request.url);
   const weekId = searchParams.get("week") ?? DEFAULT_WEEK_ID;
+  const schoolId = searchParams.get("school");
+  const groupId = searchParams.get("group");
   try {
-    return NextResponse.json(await listMealPlansFromDb(weekId));
+    return NextResponse.json(
+      await listMealPlansFromDb(weekId, { schoolId, groupId }),
+    );
   } catch (error) {
     // Tamu / sesi tanpa akun → tampilkan jadwal kosong (tanpa error 500).
     if (error instanceof BackendError && error.status === 401) {

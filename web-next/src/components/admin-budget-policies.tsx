@@ -2,6 +2,7 @@
 
 import { Save } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useToast } from "@/components/toast";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input, Label } from "@/components/ui";
 import { useBudgetPolicies } from "@/hooks/use-schools";
 import type { BudgetPolicy } from "@/schemas/school";
@@ -13,6 +14,7 @@ export function AdminBudgetPolicies() {
   const [pesan, setPesan] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
+  const toast = useToast();
 
   useEffect(() => {
     if (!query.data) return;
@@ -49,9 +51,12 @@ export function AdminBudgetPolicies() {
       const data = (await response.json().catch(() => null)) as { message?: string } | null;
       if (!response.ok) throw new Error(data?.message ?? "Gagal menyimpan kebijakan.");
       setPesan(`${policy.label}: kebijakan disimpan.`);
+      toast.notify("success", `${policy.label}: kebijakan disimpan.`);
       await query.refetch();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal menyimpan kebijakan.");
+      const pesanError = err instanceof Error ? err.message : "Gagal menyimpan kebijakan.";
+      setError(pesanError);
+      toast.notify("danger", pesanError);
     } finally {
       setBusy(null);
     }
@@ -59,8 +64,8 @@ export function AdminBudgetPolicies() {
 
   return (
     <div className="space-y-4">
-      {pesan ? <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">{pesan}</p> : null}
-      {error ? <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p> : null}
+      {pesan ? <p role="status" className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800 dark:bg-brand-950/50 dark:text-brand-200">{pesan}</p> : null}
+      {error ? <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300">{error}</p> : null}
       {query.isLoading ? (
         <p className="text-sm text-stone-500">Memuat kebijakan…</p>
       ) : query.isError ? (

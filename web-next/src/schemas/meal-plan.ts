@@ -84,6 +84,7 @@ export const MealPlanSchema = z.object({
   meals: z.array(
     z.object({
       label: z.string(),
+      slot: z.string(),
       budgetPerPortion: z.number().nonnegative(),
       items: z.array(MealItemSchema),
       summary: MealSummarySchema,

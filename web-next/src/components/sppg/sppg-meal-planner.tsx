@@ -1,167 +1,477 @@
 "use client";
 
-import { CalendarCheck, Info, Plus, ShoppingCart, Trash2 } from "lucide-react";
-import Link from "next/link";
+import {
+  AlertTriangle,
+  CalendarCheck,
+  Check,
+  ClipboardCopy,
+  Info,
+  Search,
+  Sparkles,
+  Trash2,
+  Utensils,
+} from "lucide-react";
 import { useMemo, useState } from "react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { EmptyState } from "@/components/empty-state";
 import { ErrorState } from "@/components/error-state";
 import { SppgContextSelector } from "@/components/sppg/sppg-context-selector";
 import {
   Badge,
   Button,
+  ButtonLink,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
   GlassCard,
+  Input,
+  Label,
+  Select,
   Skeleton,
 } from "@/components/ui";
+import { useMealPlanEntryMutations, useSppgMealPlan } from "@/hooks/use-sppg-meal-plan";
 import { useRecipes } from "@/hooks/use-recipes";
-import { DAYS, DAY_LABELS, MEAL_SLOTS, MEAL_SLOT_ICONS, MEAL_SLOT_LABELS } from "@/lib/constants";
-import { formatRupiah } from "@/lib/utils";
-import type { DayOfWeek, MealSlot } from "@/schemas/domain";
-import { planKeyOf, scheduleKey, totalPorsi, useSppgStore } from "@/stores/sppg-store";
+import { useSppgPlan } from "@/hooks/use-sppg-plan";
+import { useSchools } from "@/hooks/use-schools";
+import {
+  DAY_LABELS,
+  SPPG_COMPONENT_LABELS,
+  SPPG_COMPONENTS,
+  SPPG_DAYS,
+  SPPG_REQUIRED_COMPONENTS,
+} from "@/lib/constants";
+import { DEFAULT_WEEK_ID } from "@/lib/constants";
+import { cn, formatRupiah } from "@/lib/utils";
+import type { DayOfWeek, Recipe, SppgComponent } from "@/schemas/domain";
+import { SERVING_TIME_LABELS, servingTimeOf, type BeneficiaryLevel } from "@/schemas/school";
+import { useSppgStore } from "@/stores/sppg-store";
 
-interface SlotTarget {
-  readonly day: DayOfWeek;
-  readonly slot: MealSlot;
+/** Kategori katalog yang mengisi tiap komponen paket MBG. */
+const COMPONENT_CATEGORIES: Readonly<Record<SppgComponent, readonly string[]>> = {
+  pokok: ["Makanan Utama"],
+  hewani: ["Lauk", "Berkuah"],
+  nabati: ["Lauk"],
+  sayur: ["Sayur"],
+  buah: ["Buah", "Camilan"],
+  susu: ["Minuman"],
+};
+
+/** Saring katalog agar hanya menampilkan bahan yang cocok untuk komponen ini. */
+function candidatesFor(recipes: readonly Recipe[], component: SppgComponent): Recipe[] {
+  const categories = COMPONENT_CATEGORIES[component];
+  return recipes.filter((recipe) => {
+    if (!categories.includes(recipe.category)) return false;
+    if (component === "nabati") return recipe.isVegetarian === true;
+    if (component === "hewani") return recipe.isVegetarian !== true;
+    return true;
+  });
 }
 
-/** Meal Planner Petugas SPPG — rencana per konteks (sekolah/kelompok atau manual). */
-export function SppgMealPlanner() {
-  const recipesQuery = useRecipes();
-  const rows = useSppgStore((state) => state.rows);
-  const label = useSppgStore((state) => state.label);
-  const plans = useSppgStore((state) => state.plans);
-  const assignMeal = useSppgStore((state) => state.assignMeal);
-  const removeMeal = useSppgStore((state) => state.removeMeal);
-  const clearPlan = useSppgStore((state) => state.clearPlan);
+const perPortionOf = (recipe: Recipe): number => recipe.estimatedCost / recipe.servings;
 
-  const [target, setTarget] = useState<SlotTarget | null>(null);
-
-  const studentCount = totalPorsi(rows);
-  const planKey = planKeyOf(rows, label);
-  const schedule = useMemo(() => plans[planKey] ?? {}, [plans, planKey]);
-  const recipeById = useMemo(
-    () => new Map((recipesQuery.data ?? []).map((recipe) => [recipe.id, recipe])),
-    [recipesQuery.data],
-  );
-
-  const perPortion = (recipeId: string): number => {
-    const recipe = recipeById.get(recipeId);
-    return recipe ? recipe.estimatedCost / recipe.servings : 0;
-  };
-  const plannedCount = Object.keys(schedule).length;
-  const totalBatch = Object.values(schedule).reduce(
-    (acc, recipeId) => acc + perPortion(recipeId) * studentCount,
+/** Satu hari paket MBG: 6 komponen, biaya, dan gizi dibanding target AKG. */
+function DayCard({
+  day,
+  servingTime,
+  entries,
+  studentCount,
+  budgetPerPortion,
+  targetKcal,
+  targetProtein,
+  busy,
+  onPick,
+  onClear,
+  onFillFromPlan,
+  canFillFromPlan,
+}: {
+  day: DayOfWeek;
+  servingTime: "pagi" | "siang";
+  entries: Partial<Record<SppgComponent, { recipe: Recipe; entryId: string }>>;
+  studentCount: number;
+  budgetPerPortion: number | null;
+  targetKcal: number;
+  targetProtein: number;
+  busy: boolean;
+  onPick: (day: DayOfWeek, component: SppgComponent) => void;
+  onClear: (day: DayOfWeek) => void;
+  onFillFromPlan: (day: DayOfWeek) => void;
+  canFillFromPlan: boolean;
+}) {
+  const filled = SPPG_COMPONENTS.filter((component) => entries[component]);
+  const missing = SPPG_REQUIRED_COMPONENTS.filter((component) => !entries[component]);
+  const costPerPortion = filled.reduce(
+    (total, component) => total + perPortionOf(entries[component]!.recipe),
     0,
   );
+  const kcal = filled.reduce((total, component) => total + entries[component]!.recipe.nutrition.calories, 0);
+  const protein = filled.reduce(
+    (total, component) => total + entries[component]!.recipe.nutrition.protein,
+    0,
+  );
+  const overBudget = budgetPerPortion !== null && costPerPortion > budgetPerPortion;
+  const complete = missing.length === 0;
+
+  return (
+    <GlassCard radius="2xl" className="flex flex-col p-4">
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h3 className="flex items-center gap-2 text-sm font-bold text-stone-900 dark:text-stone-50">
+            <CalendarCheck className="size-4 text-brand-600" aria-hidden="true" />
+            {DAY_LABELS[day]}
+          </h3>
+          <p className="mt-0.5 text-[11px] text-stone-500">
+            {SERVING_TIME_LABELS[servingTime]} • {studentCount} porsi
+          </p>
+        </div>
+        <Badge tone={complete ? "brand" : "harvest"}>
+          {filled.length}/{SPPG_COMPONENTS.length}
+        </Badge>
+      </div>
+
+      <ul className="mt-3 flex-1 space-y-1.5">
+        {SPPG_COMPONENTS.map((component) => {
+          const entry = entries[component];
+          const required = SPPG_REQUIRED_COMPONENTS.includes(component);
+          return (
+            <li key={component}>
+              {entry ? (
+                <div className="rounded-xl border border-white/50 bg-white/50 p-2 dark:border-white/10 dark:bg-stone-900/40">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-semibold tracking-wide text-stone-400 uppercase">
+                        {SPPG_COMPONENT_LABELS[component]}
+                      </p>
+                      <p className="truncate text-xs font-semibold text-stone-800 dark:text-stone-100">
+                        {entry.recipe.name}
+                      </p>
+                      <p className="text-[11px] text-stone-500 tabular-nums">
+                        {formatRupiah(Math.round(perPortionOf(entry.recipe) * studentCount))}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center">
+                      <Button
+                        intent="ghost"
+                        size="icon"
+                        className="size-9 text-stone-500"
+                        aria-label={`Ganti ${SPPG_COMPONENT_LABELS[component]} hari ${DAY_LABELS[day]}`}
+                        onClick={() => onPick(day, component)}
+                        disabled={busy}
+                      >
+                        <Search className="size-3.5" aria-hidden="true" />
+                      </Button>
+                      <Button
+                        intent="ghost"
+                        size="icon"
+                        className="size-9 text-red-500"
+                        aria-label={`Hapus ${SPPG_COMPONENT_LABELS[component]} hari ${DAY_LABELS[day]}`}
+                        onClick={() => onClear(day)}
+                        disabled={busy}
+                      >
+                        <Trash2 className="size-3.5" aria-hidden="true" />
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <Button
+                  intent="outline"
+                  size="sm"
+                  fullWidth
+                  className="h-10 justify-between text-xs"
+                  aria-label={`Pilih ${SPPG_COMPONENT_LABELS[component]} hari ${DAY_LABELS[day]}`}
+                  onClick={() => onPick(day, component)}
+                  disabled={busy}
+                >
+                  <span className="flex items-center gap-1.5">
+                    <Utensils className="size-3.5" aria-hidden="true" />
+                    {SPPG_COMPONENT_LABELS[component]}
+                  </span>
+                  <span className="text-[10px] text-stone-400">
+                    {required ? "wajib" : "opsional"}
+                  </span>
+                </Button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-3 space-y-1 border-t border-white/50 pt-2 text-[11px] dark:border-white/10">
+        <p className={cn("flex justify-between tabular-nums", overBudget && "text-red-600 dark:text-red-400")}>
+          <span>Biaya/porsi</span>
+          <span className="font-semibold">
+            {formatRupiah(Math.round(costPerPortion))}
+            {budgetPerPortion !== null ? ` / ${formatRupiah(budgetPerPortion)}` : ""}
+          </span>
+        </p>
+        <p className="flex justify-between text-stone-500 tabular-nums">
+          <span>Gizi</span>
+          <span>
+            {Math.round(kcal)}/{Math.round(targetKcal)} kkal • {protein.toFixed(1)}/
+            {targetProtein.toFixed(1)} g
+          </span>
+        </p>
+        {canFillFromPlan ? (
+          <Button
+            intent="ghost"
+            size="sm"
+            className="mt-1 h-9 w-full justify-start px-2 text-[11px]"
+            onClick={() => onFillFromPlan(day)}
+            disabled={busy}
+          >
+            <Sparkles className="size-3.5" aria-hidden="true" /> Isi dari rekomendasi
+          </Button>
+        ) : null}
+      </div>
+    </GlassCard>
+  );
+}
+
+/** Meal Planner SPPG — paket MBG sekali makan per hari, Senin–Sabtu. */
+export function SppgMealPlanner() {
+  const rows = useSppgStore((state) => state.rows);
+  const label = useSppgStore((state) => state.label);
+  const schoolId = useSppgStore((state) => state.schoolId);
+  const groupId = useSppgStore((state) => state.groupId);
+  const budgetPerPortion = useSppgStore((state) => state.budgetPerPortion);
+
+  const recipesQuery = useRecipes();
+  const schoolsQuery = useSchools();
+  const planQuery = useSppgMealPlan(DEFAULT_WEEK_ID, schoolId, groupId);
+  const { assign, remove, copy, isBusy } = useMealPlanEntryMutations(DEFAULT_WEEK_ID);
+
+  const group = rows[0] ?? null;
+  const studentCount = group?.studentCount ?? 0;
+  const level: BeneficiaryLevel = group?.level ?? "sd_1_3";
+  const servingTime = servingTimeOf(level);
+
+  const recommendation = useSppgPlan(
+    schoolId && group
+      ? {
+          name: label.split(" • ")[0] ?? "SPPG",
+          region: "Kabupaten Madiun",
+          allergies: [],
+          groups: [
+            {
+              level,
+              studentCount,
+              budgetPerPortion,
+            },
+          ],
+        }
+      : null,
+  );
+  const recommended = recommendation.data?.groups[0] ?? null;
+
+  const [target, setTarget] = useState<{ day: DayOfWeek; component: SppgComponent } | null>(null);
+  const [search, setSearch] = useState("");
+  const [salin, setSalin] = useState(false);
+  const [salinFrom, setSalinFrom] = useState<DayOfWeek>("senin");
+  const [salinTo, setSalinTo] = useState<DayOfWeek>("selasa");
+  const [konfirmasi, setKonfirmasi] = useState<{ day: DayOfWeek } | null>(null);
+
+  const byDay = useMemo(() => {
+    const map = {} as Record<
+      DayOfWeek,
+      Partial<Record<SppgComponent, { recipe: Recipe; entryId: string }>>
+    >;
+    for (const day of SPPG_DAYS) map[day] = {};
+    for (const entry of planQuery.data?.entries ?? []) {
+      if (!entry.component) continue;
+      map[entry.day][entry.component] = { recipe: entry.recipe, entryId: entry.id };
+    }
+    return map;
+  }, [planQuery.data]);
+
+  const plannedDays = SPPG_DAYS.filter(
+    (day) => Object.keys(byDay[day]).length > 0,
+  ).length;
+  const totalCost = SPPG_DAYS.reduce(
+    (total, day) =>
+      total +
+      Object.values(byDay[day]).reduce(
+        (sum, item) => sum + (item ? perPortionOf(item.recipe) * studentCount : 0),
+        0,
+      ),
+    0,
+  );
+
+  const candidates = useMemo(() => {
+    if (!target) return [];
+    const list = candidatesFor(recipesQuery.data ?? [], target.component);
+    const query = search.trim().toLowerCase();
+    return query ? list.filter((recipe) => recipe.name.toLowerCase().includes(query)) : list;
+  }, [recipesQuery.data, target, search]);
+
+  const assignComponent = (
+    day: DayOfWeek,
+    component: SppgComponent,
+    recipeId: string,
+    note = "",
+  ) =>
+    assign.mutateAsync({
+      weekId: DEFAULT_WEEK_ID,
+      day,
+      slot: servingTime === "pagi" ? "sarapan" : "makan-siang",
+      recipeId,
+      note,
+      schoolId,
+      groupId,
+      component,
+    });
+
+  const fillDayFromPlan = async (day: DayOfWeek) => {
+    if (!recommended) return;
+    for (const item of recommended.items) {
+      const component = SPPG_COMPONENTS.find((value) => value === item.slot);
+      if (!component) continue;
+      await assignComponent(day, component, String(item.recipeId));
+    }
+  };
+
+  const clearDay = async (day: DayOfWeek) => {
+    const entries = byDay[day];
+    for (const item of Object.values(entries)) {
+      if (item) await remove.mutateAsync(item.entryId);
+    }
+  };
 
   return (
     <div className="space-y-6">
       <GlassCard className="p-5">
-        <h2 className="mb-4 text-sm font-bold text-stone-800">Konteks Rencana</h2>
+        <h2 className="mb-4 text-sm font-bold text-stone-800 dark:text-stone-100">
+          Konteks Rencana
+        </h2>
         <SppgContextSelector />
-        {rows.length > 0 ? (
-          <p className="mt-3 flex items-center gap-1.5 text-xs text-stone-500">
+        {group ? (
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500">
             <Info className="size-3.5" aria-hidden="true" />
-            {label} • {studentCount} siswa ({rows.length} jenjang)
+            <span>{label}</span>
+            <Badge tone="brand">{SERVING_TIME_LABELS[servingTime]}</Badge>
+            <span>{studentCount} porsi per hari distribusi</span>
           </p>
         ) : null}
       </GlassCard>
 
-      {rows.length === 0 ? (
-        <EmptyState
-          title="Belum ada konteks rencana"
-          description="Pilih sekolah & kelompok di atas, atau susun porsi manual lewat halaman Explore SPPG."
+      {!schoolId || !group ? (
+        schoolsQuery.isPending ? (
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
+            <p role="status" className="sr-only">
+              Memuat konteks sekolah…
+            </p>
+            {SPPG_DAYS.map((day) => (
+              <Skeleton key={day} className="h-80 w-full" />
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            title="Belum ada konteks rencana"
+            description="Pilih sekolah dan kelompok penerima di atas. Rencana selalu terikat pada satu kelompok agar porsi, anggaran, dan gizi tidak tercampur."
+          />
+        )
+      ) : planQuery.isPending ? (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
+          <p role="status" className="sr-only">
+            Memuat rencana menu…
+          </p>
+          {SPPG_DAYS.map((day) => (
+            <Skeleton key={day} className="h-80 w-full" />
+          ))}
+        </div>
+      ) : planQuery.isError ? (
+        <ErrorState
+          title="Gagal memuat rencana menu"
+          message={
+            planQuery.error instanceof Error ? planQuery.error.message : "Terjadi kesalahan."
+          }
+          action={
+            <Button intent="secondary" onClick={() => void planQuery.refetch()}>
+              Muat ulang
+            </Button>
+          }
         />
       ) : (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-sm text-stone-500">
-                {studentCount} siswa • {plannedCount} menu terjadwal
+                {plannedDays}/{SPPG_DAYS.length} hari terisi • {SPPG_DAYS.length} hari distribusi
+                (Senin–Sabtu)
               </p>
-              <p className="text-sm font-semibold text-stone-800">
-                Estimasi total: {formatRupiah(Math.round(totalBatch))}
+              <p className="text-sm font-semibold text-stone-800 dark:text-stone-100">
+                Estimasi biaya pekan: {formatRupiah(Math.round(totalCost))}
               </p>
             </div>
-            <div className="flex gap-2">
-              {plannedCount > 0 ? (
-                <Button
-                  intent="outline"
-                  onClick={() => {
-                    if (window.confirm("Kosongkan seluruh rencana pada konteks ini?")) clearPlan();
-                  }}
-                >
-                  Kosongkan
-                </Button>
-              ) : null}
-              <Link href="/sppg/shopping-list">
-                <Button intent="harvest">
-                  <ShoppingCart className="size-4" aria-hidden="true" /> Daftar Belanja
-                </Button>
-              </Link>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                intent="outline"
+                onClick={() => {
+                  setSalinFrom(SPPG_DAYS.find((day) => Object.keys(byDay[day]).length > 0) ?? "senin");
+                  setSalin(true);
+                }}
+              >
+                <ClipboardCopy className="size-4" aria-hidden="true" /> Salin hari
+              </Button>
+              <ButtonLink intent="harvest" href="/sppg/shopping-list">
+                Daftar Belanja
+              </ButtonLink>
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {DAYS.map((day) => (
-              <GlassCard key={day} radius="2xl" className="p-3">
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-stone-800">
-                  <CalendarCheck className="size-4 text-brand-600" aria-hidden="true" />
-                  {DAY_LABELS[day]}
-                </h3>
-                <div className="space-y-2">
-                  {MEAL_SLOTS.map((slot) => {
-                    const recipeId = schedule[scheduleKey(day, slot)];
-                    const recipe = recipeId ? recipeById.get(recipeId) : undefined;
-                    return (
-                      <div
-                        key={slot}
-                        className="rounded-xl border border-white/50 bg-white/40 p-2.5 dark:border-white/10 dark:bg-stone-900/30"
-                      >
-                        <p className="mb-1.5 flex items-center gap-1 text-xs font-medium text-stone-500">
-                          <span aria-hidden="true">{MEAL_SLOT_ICONS[slot]}</span>
-                          {MEAL_SLOT_LABELS[slot]}
-                        </p>
-                        {recipe ? (
-                          <div className="space-y-1.5">
-                            <p className="text-sm font-semibold text-stone-800">{recipe.name}</p>
-                            <div className="flex items-center justify-between">
-                              <Badge tone="neutral">
-                                {formatRupiah(Math.round(perPortion(recipe.id) * studentCount))}
-                              </Badge>
-                              <Button
-                                intent="ghost"
-                                size="icon"
-                                className="size-7 text-red-500"
-                                aria-label={`Hapus ${recipe.name}`}
-                                onClick={() => removeMeal(day, slot)}
-                              >
-                                <Trash2 className="size-3.5" aria-hidden="true" />
-                              </Button>
-                            </div>
-                          </div>
-                        ) : (
-                          <Button
-                            intent="outline"
-                            size="sm"
-                            fullWidth
-                            className="h-8 text-xs"
-                            onClick={() => setTarget({ day, slot })}
-                          >
-                            <Plus className="size-3.5" aria-hidden="true" /> Tambah menu
-                          </Button>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </GlassCard>
+          {recommendation.data && recommendation.data.status !== "ok" ? (
+            <GlassCard tone="subtle" className="border-harvest-300/60 p-4">
+              <p className="flex items-start gap-2 text-xs text-harvest-900 dark:text-harvest-100">
+                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-harvest-600" aria-hidden="true" />
+                <span>
+                  Rekomendasi otomatis belum bisa disusun untuk kelompok ini.
+                  {recommendation.data.reason ? ` ${recommendation.data.reason}.` : ""}{" "}
+                  {recommendation.data.warnings.join(" ")} Atur batas anggaran kelompok di halaman
+                  Data Sekolah, atau pilih komponen secara manual di bawah.
+                </span>
+              </p>
+            </GlassCard>
+          ) : recommended && !recommended.withinBudget ? (
+            <GlassCard tone="subtle" className="border-harvest-300/60 p-4">
+              <p className="flex items-start gap-2 text-xs text-harvest-900 dark:text-harvest-100">
+                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-harvest-600" aria-hidden="true" />
+                Rekomendasi mesin melebihi batas anggaran kelompok ini (
+                {formatRupiah(Math.round(recommended.costPerPortion))} dari{" "}
+                {formatRupiah(recommended.budgetPerPortion)} per porsi). Ganti komponen yang mahal
+                sebelum menyalin ke pekan.
+              </p>
+            </GlassCard>
+          ) : null}
+
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {SPPG_DAYS.map((day) => (
+              <DayCard
+                key={day}
+                day={day}
+                servingTime={servingTime}
+                entries={byDay[day]}
+                studentCount={studentCount}
+                budgetPerPortion={budgetPerPortion}
+                targetKcal={recommended?.targetKcal ?? 0}
+                targetProtein={recommended?.targetProtein ?? 0}
+                busy={isBusy}
+                onPick={(value, component) => {
+                  setSearch("");
+                  setTarget({ day: value, component });
+                }}
+                onClear={(value) => setKonfirmasi({ day: value })}
+                onFillFromPlan={(value) => void fillDayFromPlan(value)}
+                canFillFromPlan={Boolean(recommended?.items.length)}
+              />
             ))}
           </div>
+
+          <p className="text-xs leading-relaxed text-stone-500">
+            Minggu bukan hari distribusi: dipakai untuk penerimaan bahan dan pemeriksaan mutu
+            (Juknis BGN 401.1/2025). Rencana tersimpan otomatis dan tetap ada setelah halaman
+            dimuat ulang.
+          </p>
         </>
       )}
 
@@ -169,54 +479,64 @@ export function SppgMealPlanner() {
         <Dialog open onOpenChange={(open) => (open ? undefined : setTarget(null))}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Pilih Menu</DialogTitle>
+              <DialogTitle>{SPPG_COMPONENT_LABELS[target.component]}</DialogTitle>
               <DialogDescription>
-                {DAY_LABELS[target.day]} • {MEAL_SLOT_LABELS[target.slot]}
+                {DAY_LABELS[target.day]} • {SERVING_TIME_LABELS[servingTime]} • {studentCount}{" "}
+                porsi
               </DialogDescription>
             </DialogHeader>
 
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-stone-400"
+                aria-hidden="true"
+              />
+              <Input
+                className="pl-9"
+                placeholder="Cari menu…"
+                aria-label="Cari menu"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+            </div>
+
             {recipesQuery.isPending ? (
-              <div className="space-y-2">
+              <div className="space-y-2" aria-busy="true">
                 {[0, 1, 2].map((index) => (
                   <Skeleton key={index} className="h-12 w-full" />
                 ))}
               </div>
-            ) : recipesQuery.isError ? (
-              <ErrorState
-                title="Gagal memuat katalog resep"
-                message={
-                  recipesQuery.error instanceof Error ? recipesQuery.error.message : "Terjadi kesalahan."
-                }
-                action={
-                  <Button intent="danger" onClick={() => void recipesQuery.refetch()}>
-                    Coba Lagi
-                  </Button>
-                }
-              />
+            ) : candidates.length === 0 ? (
+              <p className="rounded-xl bg-stone-50 px-3 py-4 text-center text-xs text-stone-500 dark:bg-stone-900/40">
+                Belum ada menu untuk komponen ini. Tambahkan lewat halaman admin katalog.
+              </p>
             ) : (
               <ul className="max-h-80 space-y-2 overflow-y-auto">
-                {(recipesQuery.data ?? []).map((recipe) => {
-                  const pp = recipe.estimatedCost / recipe.servings;
+                {candidates.map((recipe) => {
+                  const perPortion = perPortionOf(recipe);
+                  const over =
+                    budgetPerPortion !== null && perPortion > budgetPerPortion;
                   return (
                     <li key={recipe.id}>
                       <button
                         type="button"
                         onClick={() => {
-                          assignMeal(target.day, target.slot, recipe.id);
+                          void assignComponent(target.day, target.component, recipe.id);
                           setTarget(null);
                         }}
-                        className="lift flex w-full items-center justify-between gap-3 rounded-xl border border-white/50 bg-white/40 px-3 py-2.5 text-left hover:border-brand-400 dark:border-white/10 dark:bg-stone-900/30"
+                        className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/50 bg-white/40 px-3 py-2.5 text-left hover:border-brand-400 dark:border-white/10 dark:bg-stone-900/30"
                       >
-                        <span>
-                          <span className="block text-sm font-semibold text-stone-800">
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-semibold text-stone-800 dark:text-stone-100">
                             {recipe.name}
                           </span>
                           <span className="block text-xs text-stone-500">
-                            {formatRupiah(Math.round(pp))}/porsi • {recipe.nutrition.protein} g protein
+                            {formatRupiah(Math.round(perPortion))}/porsi •{" "}
+                            {recipe.nutrition.protein} g protein
                           </span>
                         </span>
-                        <Badge tone="brand">
-                          {formatRupiah(Math.round(pp * studentCount))} /{studentCount}
+                        <Badge tone={over ? "danger" : "brand"}>
+                          {formatRupiah(Math.round(perPortion * studentCount))}
                         </Badge>
                       </button>
                     </li>
@@ -227,6 +547,82 @@ export function SppgMealPlanner() {
           </DialogContent>
         </Dialog>
       ) : null}
+
+      <Dialog open={salin} onOpenChange={setSalin}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Salin paket satu hari</DialogTitle>
+            <DialogDescription>
+              Menu hari tujuan akan diganti seluruhnya. Hanya berlaku untuk kelompok ini.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="salin-dari">Dari hari</Label>
+              <Select
+                id="salin-dari"
+                value={salinFrom}
+                onChange={(event) => setSalinFrom(event.target.value as DayOfWeek)}
+              >
+                {SPPG_DAYS.map((day) => (
+                  <option key={day} value={day}>
+                    {DAY_LABELS[day]}
+                  </option>
+                ))}
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="salin-ke">Ke hari</Label>
+              <Select
+                id="salin-ke"
+                value={salinTo}
+                onChange={(event) => setSalinTo(event.target.value as DayOfWeek)}
+              >
+                {SPPG_DAYS.map((day) => (
+                  <option key={day} value={day}>
+                    {DAY_LABELS[day]}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          </div>
+          <div className="mt-2 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+            <Button intent="outline" onClick={() => setSalin(false)}>
+              Batal
+            </Button>
+            <Button
+              loading={copy.isPending}
+              disabled={salinFrom === salinTo}
+              onClick={() => {
+                copy.mutate(
+                  {
+                    weekId: DEFAULT_WEEK_ID,
+                    fromDay: salinFrom,
+                    toDay: salinTo,
+                    schoolId,
+                    groupId,
+                  },
+                  { onSuccess: () => setSalin(false) },
+                );
+              }}
+            >
+              <Check className="size-4" aria-hidden="true" /> Salin
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmDialog
+        open={konfirmasi !== null}
+        onOpenChange={(open) => (open ? undefined : setKonfirmasi(null))}
+        title={`Kosongkan paket hari ${konfirmasi ? DAY_LABELS[konfirmasi.day] : ""}?`}
+        description="Seluruh komponen pada hari itu dihapus. Daftar belanja tidak ikut terhapus sampai dibuat ulang."
+        confirmLabel="Kosongkan"
+        onConfirm={() => {
+          if (konfirmasi) void clearDay(konfirmasi.day);
+          setKonfirmasi(null);
+        }}
+      />
     </div>
   );
 }

@@ -122,7 +122,7 @@ export function PlanExplanation({ plan }: { readonly plan: MealPlan }) {
           <Bar label="Energi (rata per waktu makan)" pct={energiRata} />
           <Bar label="Protein (rata per waktu makan)" pct={proteinRata} />
           {plan.meals.map((meal) => (
-            <div key={meal.label} className="rounded-lg bg-stone-50 p-3 dark:bg-stone-900/50">
+            <div key={meal.slot || meal.label} className="rounded-lg bg-stone-50 p-3 dark:bg-stone-900/50">
               <p className="mb-2 text-xs font-semibold text-stone-700 dark:text-stone-200">
                 {meal.label}
               </p>
