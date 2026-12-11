@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, ChevronRight, Loader2 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SppgPlanExplanation } from "@/components/sppg/sppg-plan-explanation";
-import { Badge, ButtonLink, GlassCard } from "@/components/ui";
+import { Badge, Button, ButtonLink, GlassCard } from "@/components/ui";
 import { SPPG_BUDGET_PER_PORSI, SPPG_COMPONENT_LABELS } from "@/lib/constants";
 import { formatRupiah } from "@/lib/utils";
 import type { SppgComponent } from "@/schemas/domain";
@@ -32,6 +33,7 @@ interface Props {
  * dihitung ulang: satu klik tidak boleh memakan kuota generate 5x/jam.
  */
 export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
+  const router = useRouter();
   const [plan, setPlan] = useState<SppgPlan | null>(null);
   const [dimuat, setDimuat] = useState(false);
 
@@ -149,31 +151,40 @@ export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
             ))}
           </div>
         ) : (
-          <ul className="mt-3 divide-y divide-stone-200 dark:divide-stone-800">
+          <ul className="-mx-2 mt-3 divide-y divide-stone-200 dark:divide-stone-800">
             {group.items.map((item) => (
-              <li key={`${item.recipeId}-${item.slot}`} className="py-3">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-stone-800 dark:text-stone-100">
-                      {item.name}
-                    </p>
-                    <p className="text-[11px] text-stone-400">
-                      {SPPG_COMPONENT_LABELS[item.slot as SppgComponent] ?? item.slot}
-                      {item.allergens.length ? ` · alergen: ${item.allergens.join(", ")}` : ""}
-                    </p>
+              <li key={`${item.recipeId}-${item.slot}`}>
+                <Link
+                  href={`/sppg/explore/${encodeURIComponent(level)}/${item.recipeId}?h=${planHash}&g=${groupIndex}`}
+                  className="group flex flex-col gap-2 rounded-xl px-2 py-3 transition-colors hover:bg-stone-50 focus-visible:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:hover:bg-stone-900/60"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-1 text-sm font-medium text-stone-800 dark:text-stone-100">
+                        {item.name}
+                        <ChevronRight
+                          className="size-3.5 text-stone-300 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-stone-500"
+                          aria-hidden="true"
+                        />
+                      </p>
+                      <p className="text-[11px] text-stone-400">
+                        {SPPG_COMPONENT_LABELS[item.slot as SppgComponent] ?? item.slot}
+                        {item.allergens.length ? ` · alergen: ${item.allergens.join(", ")}` : ""}
+                      </p>
+                    </div>
+                    <span className="text-xs text-stone-500 tabular-nums">
+                      {formatRupiah(item.cost)}
+                    </span>
                   </div>
-                  <span className="text-xs text-stone-500 tabular-nums">
-                    {formatRupiah(item.cost)}
-                  </span>
-                </div>
-                <dl className="mt-2 grid grid-cols-3 gap-2 text-[11px] sm:grid-cols-6">
-                  <Stat label="Energi" value={`${Math.round(item.calories)} kkal`} kecil />
-                  <Stat label="Protein" value={`${item.protein.toFixed(1)} g`} kecil />
-                  <Stat label="Kalsium" value={`${Math.round(item.calciumMg)} mg`} kecil />
-                  <Stat label="Besi" value={`${item.ironMg.toFixed(1)} mg`} kecil />
-                  <Stat label="Vit. A" value={`${Math.round(item.vitaminAMcg)} mcg`} kecil />
-                  <Stat label="Vit. C" value={`${Math.round(item.vitaminCMcg)} mg`} kecil />
-                </dl>
+                  <dl className="grid grid-cols-3 gap-2 text-[11px] sm:grid-cols-6">
+                    <Stat label="Energi" value={`${Math.round(item.calories)} kkal`} kecil />
+                    <Stat label="Protein" value={`${item.protein.toFixed(1)} g`} kecil />
+                    <Stat label="Kalsium" value={`${Math.round(item.calciumMg)} mg`} kecil />
+                    <Stat label="Besi" value={`${item.ironMg.toFixed(1)} mg`} kecil />
+                    <Stat label="Vit. A" value={`${Math.round(item.vitaminAMcg)} mcg`} kecil />
+                    <Stat label="Vit. C" value={`${Math.round(item.vitaminCMcg)} mg`} kecil />
+                  </dl>
+                </Link>
               </li>
             ))}
           </ul>
@@ -181,9 +192,17 @@ export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
       </GlassCard>
 
       <div className="flex flex-wrap gap-2">
-        <ButtonLink href="/sppg/explore" intent="secondary">
+        <Button
+          intent="secondary"
+          onClick={() => {
+            // Kembali ke halaman sebelumnya bila memang dari Explore; kalau
+            // halaman ini dibuka langsung, arahkan ke Explore.
+            if (window.history.length > 1) router.back();
+            else router.push("/sppg/explore");
+          }}
+        >
           <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke Explore
-        </ButtonLink>
+        </Button>
         <ButtonLink href="/sppg/meal-planner" intent="ghost">
           Buka Meal Planner
         </ButtonLink>

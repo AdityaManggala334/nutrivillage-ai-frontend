@@ -1,6 +1,6 @@
 "use client";
 
-import { Calculator, Lock, Plus, Sparkles, Trash2, Wand2 } from "lucide-react";
+import { Calculator, ChevronRight, Lock, Plus, Sparkles, Trash2, Wand2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ErrorState } from "@/components/error-state";
@@ -39,6 +39,7 @@ import { cn, formatRupiah, hashObject } from "@/lib/utils";
 import type { DayOfWeek, SppgComponent } from "@/schemas/domain";
 import { ALLERGY_OPTIONS } from "@/schemas/explore";
 import type { SppgPlanInput } from "@/server/sppg-plan";
+import { SppgPlanSchema, type SppgPlan } from "@/schemas/sppg-plan";
 import {
   BENEFICIARY_LEVEL_LABELS,
   BENEFICIARY_LEVEL_ORDER,
@@ -46,7 +47,14 @@ import {
   servingTimeOf,
   type BeneficiaryLevel,
 } from "@/schemas/school";
-import { useSppgStore, saveSppgPlan, type PorsiRow } from "@/stores/sppg-store";
+import {
+  useSppgStore,
+  loadSppgInput,
+  loadSppgPlan,
+  saveSppgInput,
+  saveSppgPlan,
+  type PorsiRow,
+} from "@/stores/sppg-store";
 
 interface RowInput {
   readonly id: number;
@@ -71,6 +79,18 @@ const newRow = (level: BeneficiaryLevel = "sd_1_3"): RowInput => ({
   budget: String(SPPG_BUDGET_PER_PORSI[level]),
 });
 
+/** Payload input + tampilan form yang dipulihkan saat kembali dari detail. */
+interface SavedInput {
+  readonly payload: SppgPlanInput;
+  readonly rows: ReadonlyArray<{
+    readonly level: BeneficiaryLevel;
+    readonly count: string;
+    readonly budget: string;
+  }>;
+  readonly label: string;
+  readonly schoolId: string;
+}
+
 /** Explore Menu SPPG — input manual atau template dari Data Sekolah. */
 export function SppgExplore() {
   const schoolsQuery = useSchools();
@@ -82,19 +102,42 @@ export function SppgExplore() {
   const [label, setLabel] = useState("Input manual");
   const [allergies, setAllergies] = useState<string[]>([]);
   const [payload, setPayload] = useState<SppgPlanInput | null>(null);
+  /** Rencana dari sessionStorage; dipakai agar Back tidak perlu memanggil mesin. */
+  const [initialPlan, setInitialPlan] = useState<SppgPlan | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [addTarget, setAddTarget] = useState<AddTarget | null>(null);
   const [addDay, setAddDay] = useState<DayOfWeek>("senin");
   const [assignedMsg, setAssignedMsg] = useState<string | null>(null);
 
-  const planQuery = useSppgPlan(payload);
+  // Pulihkan input & hasil terakhir (dari halaman detail, atau reload tab).
+  useEffect(() => {
+    const tersimpan = loadSppgInput<SavedInput>();
+    if (tersimpan?.payload) {
+      setPayload(tersimpan.payload);
+      setRows(
+        tersimpan.rows.map((row) => ({
+          id: (rowSeq += 1),
+          level: row.level,
+          count: row.count,
+          budget: row.budget,
+        })),
+      );
+      setLabel(tersimpan.label);
+      setTemplateSchoolId(tersimpan.schoolId ?? "");
+      const parsed = SppgPlanSchema.safeParse(
+        loadSppgPlan<unknown>(hashObject(tersimpan.payload)),
+      );
+      setInitialPlan(parsed.success ? parsed.data : null);
+    }
+  }, []);
+
+  const planQuery = useSppgPlan(payload, initialPlan);
 
   // Simpan rencana ke sessionStorage agar halaman detail tidak perlu memanggil
   // mesin lagi (1 panggilan mesin = 1 kuota 5x/jam).
   useEffect(() => {
     if (payload && planQuery.data) saveSppgPlan(hashObject(payload), planQuery.data);
   }, [payload, planQuery.data]);
-
 
   const numericRows: PorsiRow[] = useMemo(
     () =>
@@ -173,7 +216,7 @@ export function SppgExplore() {
       // Planner & Daftar Belanja bekerja per satu kelompok.
       budgetPerPortion: porsiRows[0]?.budgetPerPortion || null,
     });
-    setPayload({
+    const payloadBaru: SppgPlanInput = {
       name: label.trim().length >= 3 ? label.trim() : "SPPG Contoh",
       region: MADIUN_REGION,
       allergies,
@@ -182,7 +225,19 @@ export function SppgExplore() {
         studentCount: row.studentCount,
         budgetPerPortion: row.budgetPerPortion || null,
       })),
+    };
+    setPayload(payloadBaru);
+    saveSppgInput({
+      payload: payloadBaru,
+      rows: porsiRows.map((row) => ({
+        level: row.level,
+        count: String(row.studentCount),
+        budget: String(row.budgetPerPortion),
+      })),
+      label,
+      schoolId: templateSchoolId,
     });
+    setInitialPlan(null);
   };
 
   const confirmAdd = () => {
@@ -486,20 +541,26 @@ export function SppgExplore() {
 
             {planQuery.data!.groups.map((group, index) => (
               <Reveal key={`${group.level}-${index}`} delay={index * 70}>
-                <GlassCard className="p-5">
+                <GlassCard className="group relative p-5 transition-shadow duration-150 hover:shadow-lg focus-within:shadow-lg focus-within:ring-2 focus-within:ring-brand-500">
+                  {/* Stretched link: seluruh kartu jadi target klik tanpa membungkus
+                      tombol `+` di dalam anchor (nested interactive). */}
+                  <Link
+                    href={`/sppg/explore/${encodeURIComponent(group.level)}?h=${hashObject(payload)}&g=${index}`}
+                    aria-label={`Buka rincian ${group.label}`}
+                    className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none"
+                  />
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="text-xs text-stone-400">{group.students} siswa</p>
                       <h3 className="text-base font-bold text-stone-900 dark:text-stone-50">
-                        <Link
-                          href={`/sppg/explore/${encodeURIComponent(group.level)}?h=${hashObject(payload)}&g=${index}`}
-                          className="underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
-                        >
-                          {group.label}
-                        </Link>
+                        {group.label}
                       </h3>
-                      <p className="mt-0.5 text-[11px] text-stone-400">
-                        Klik jenjang untuk melihat rincian gizi &amp; penjelasan.
+                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-stone-400">
+                        Rincian gizi &amp; penjelasan
+                        <ChevronRight
+                          className="size-3 transition-transform duration-150 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -546,6 +607,7 @@ export function SppgExplore() {
                         <Button
                           size="sm"
                           intent="ghost"
+                          className="relative z-20 shrink-0"
                           aria-label={`Rencanakan ${item.name}`}
                           onClick={() =>
                             setAddTarget({

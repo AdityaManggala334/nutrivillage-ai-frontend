@@ -34,6 +34,31 @@ export interface SppgState {
 }
 
 const PLAN_STORAGE_PREFIX = "sppg:plan:";
+const INPUT_STORAGE_KEY = "sppg:input";
+
+/**
+ * Simpan payload input terakhir agar Explore bisa memulihkan hasil saat
+ * pengguna menekan Back dari halaman detail — tanpa memanggil mesin lagi.
+ * Rencana hasilnya sendiri dibaca dari cache React Query (kunci = hash payload).
+ */
+export function saveSppgInput(input: unknown): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(INPUT_STORAGE_KEY, JSON.stringify(input));
+  } catch {
+    // Mode privat / kuota penuh: Explore kembali ke keadaan kosong.
+  }
+}
+
+export function loadSppgInput<T>(): T | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(INPUT_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Simpan hasil rencana agar halaman detail bisa membacanya tanpa memanggil

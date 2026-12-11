@@ -53,3 +53,34 @@ export function LimitBar({
     </div>
   );
 }
+
+/**
+ * Bar komposisi: bagian terhadap keseluruhan (mis. 214 dari 554 kkal).
+ * Tidak memakai ambang gizi — warna seragam agar tidak terbaca sebagai
+ * "buruk" padahal hanya menunjukkan porsi kontribusi.
+ */
+export function ShareBar({
+  label,
+  value,
+  total,
+}: {
+  readonly label: string;
+  readonly value: number;
+  readonly total: number;
+}) {
+  const pct = total > 0 ? (value / total) * 100 : 0;
+  return (
+    <div>
+      <div className="flex items-center justify-between text-xs">
+        <span className="font-medium text-stone-700 dark:text-stone-200">{label}</span>
+        <span className="tabular-nums text-stone-500">{Math.round(pct)}%</span>
+      </div>
+      <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800">
+        <div
+          className="h-full rounded-full bg-brand-600"
+          style={{ width: `${Math.max(0, Math.min(pct, 100))}%` }}
+        />
+      </div>
+    </div>
+  );
+}
