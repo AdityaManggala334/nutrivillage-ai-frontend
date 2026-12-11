@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Pencil, Plus, School as SchoolIcon, Trash2 } from "lucide-react";
+import { Pencil, Plus, School as SchoolIcon, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { EmptyState } from "@/components/empty-state";
@@ -316,7 +316,6 @@ export function SchoolManager() {
                         className="rounded-lg px-2 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-50"
                       >
                         Kelola kelompok
-                        <ArrowRight className="ml-1 inline size-3.5" aria-hidden="true" />
                       </Link>
                       <Button
                         intent="ghost"

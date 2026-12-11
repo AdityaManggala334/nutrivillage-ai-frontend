@@ -111,12 +111,27 @@ export function useRemoveMealMutation(weekId: string) {
   });
 }
 
-/** FR-29: generate shopping list dari jadwal, lalu simpan ke cache. */
-export function useGenerateShoppingListMutation(weekId: string) {
+/**
+ * FR-29: generate shopping list dari jadwal, lalu simpan ke cache.
+ *
+ * `scope` opsional membatasi jadwal ke satu paket SPPG (sekolah + kelompok).
+ * Tanpa scope, perilaku lama (jadwal keluarga) tidak berubah.
+ */
+export function useGenerateShoppingListMutation(
+  weekId: string,
+  scope?: { readonly schoolId?: string | null; readonly groupId?: string | null },
+) {
   const queryClient = useQueryClient();
+  const schoolId = scope?.schoolId ?? null;
+  const groupId = scope?.groupId ?? null;
   return useMutation({
     mutationFn: () =>
-      apiSend("/api/shopping-list", "POST", { weekId }, ShoppingListSchema),
+      apiSend(
+        "/api/shopping-list",
+        "POST",
+        { weekId, ...(schoolId ? { schoolId } : {}), ...(groupId ? { groupId } : {}) },
+        ShoppingListSchema,
+      ),
     onSuccess: (data) => {
       queryClient.setQueryData(queryKeys.shoppingList.byWeek(weekId), data);
     },

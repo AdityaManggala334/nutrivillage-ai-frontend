@@ -1,11 +1,10 @@
 "use client";
 
-import { ArrowLeft, ChevronRight, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SppgPlanExplanation } from "@/components/sppg/sppg-plan-explanation";
-import { Badge, Button, ButtonLink, GlassCard } from "@/components/ui";
+import { Badge, ButtonLink, GlassCard } from "@/components/ui";
 import { SPPG_BUDGET_PER_PORSI, SPPG_COMPONENT_LABELS } from "@/lib/constants";
 import { formatRupiah } from "@/lib/utils";
 import type { SppgComponent } from "@/schemas/domain";
@@ -33,7 +32,6 @@ interface Props {
  * dihitung ulang: satu klik tidak boleh memakan kuota generate 5x/jam.
  */
 export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
-  const router = useRouter();
   const [plan, setPlan] = useState<SppgPlan | null>(null);
   const [dimuat, setDimuat] = useState(false);
 
@@ -67,7 +65,7 @@ export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
           memakai kuota perhitungan. Buka lagi dari Explore dan klik jenjangnya.
         </p>
         <ButtonLink href="/sppg/explore" intent="secondary" className="mt-4">
-          <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke Explore
+          Kembali ke Explore
         </ButtonLink>
       </GlassCard>
     );
@@ -84,13 +82,27 @@ export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
+      <div className="flex flex-wrap items-center gap-2">
+        <ButtonLink href="/sppg/explore" intent="secondary">
+          Kembali ke Explore
+        </ButtonLink>
+        <ButtonLink href="/sppg/meal-planner" intent="outline">
+          Buka Meal Planner
+        </ButtonLink>
+      </div>
+
+      <nav
+        aria-label="Breadcrumb"
+        className="flex flex-wrap items-center gap-2 text-xs text-stone-500"
+      >
         <Link href="/sppg/explore" className="hover:underline">
           Explore
         </Link>
         <span aria-hidden="true">/</span>
-        <span className="font-medium text-stone-700 dark:text-stone-200">{label}</span>
-      </div>
+        <span aria-current="page" className="font-medium text-stone-700 dark:text-stone-200">
+          {label}
+        </span>
+      </nav>
 
       <GlassCard className="p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -160,12 +172,8 @@ export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="flex items-center gap-1 text-sm font-medium text-stone-800 dark:text-stone-100">
+                      <p className="text-sm font-medium text-stone-800 dark:text-stone-100">
                         {item.name}
-                        <ChevronRight
-                          className="size-3.5 text-stone-300 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-stone-500"
-                          aria-hidden="true"
-                        />
                       </p>
                       <p className="text-[11px] text-stone-400">
                         {SPPG_COMPONENT_LABELS[item.slot as SppgComponent] ?? item.slot}
@@ -190,23 +198,6 @@ export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
           </ul>
         )}
       </GlassCard>
-
-      <div className="flex flex-wrap gap-2">
-        <Button
-          intent="secondary"
-          onClick={() => {
-            // Kembali ke halaman sebelumnya bila memang dari Explore; kalau
-            // halaman ini dibuka langsung, arahkan ke Explore.
-            if (window.history.length > 1) router.back();
-            else router.push("/sppg/explore");
-          }}
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke Explore
-        </Button>
-        <ButtonLink href="/sppg/meal-planner" intent="ghost">
-          Buka Meal Planner
-        </ButtonLink>
-      </div>
 
       <p className="text-[11px] leading-relaxed text-stone-400">
         Anggaran acuan BGN untuk jenjang ini {formatRupiah(SPPG_BUDGET_PER_PORSI[group.level as BeneficiaryLevel] ?? 0)}

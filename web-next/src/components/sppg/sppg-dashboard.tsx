@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, ArrowRight, CheckCircle2, School as SchoolIcon, Users } from "lucide-react";
+import { AlertTriangle, CheckCircle2, School as SchoolIcon, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
@@ -422,7 +422,6 @@ export function SppgDashboard() {
                                 aria-label={`${stat?.isReady ? "Buka" : "Lengkapi"} rencana ${school.name} ${groupLabel(group)}`}
                               >
                                 {stat?.isReady ? "Buka" : "Lengkapi"}
-                                <ArrowRight className="size-3.5" aria-hidden="true" />
                               </Button>
                             </div>
                           </div>

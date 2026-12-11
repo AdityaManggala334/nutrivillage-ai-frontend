@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, ArrowRight, BadgeCheck, Building2, IdCard, MapPin } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Building2, IdCard, MapPin } from "lucide-react";
 import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
 import { Badge, ButtonLink, GlassCard } from "@/components/ui";
@@ -69,9 +69,7 @@ export function SppgSettings() {
               setelahnya.
             </p>
           </div>
-          <ButtonLink href="/sppg/schools">
-            Kelola Sekolah <ArrowRight className="size-4" aria-hidden="true" />
-          </ButtonLink>
+          <ButtonLink href="/sppg/schools">Kelola Sekolah</ButtonLink>
         </div>
 
         {schools.length > 0 ? (

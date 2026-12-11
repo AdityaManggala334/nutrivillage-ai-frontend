@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Pencil, Plus, Trash2, Users } from "lucide-react";
+import { Pencil, Plus, Trash2, Users } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { EmptyState } from "@/components/empty-state";
@@ -286,7 +286,7 @@ export function SchoolDetail({ schoolId }: { schoolId: number }) {
         href="/sppg/schools"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-500 hover:text-brand-700"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" /> Data Sekolah
+        Data Sekolah
       </Link>
 
       <div className="glass rounded-2xl p-5">

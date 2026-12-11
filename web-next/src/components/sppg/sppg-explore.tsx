@@ -1,6 +1,6 @@
 "use client";
 
-import { Calculator, ChevronRight, Lock, Plus, Sparkles, Trash2, Wand2 } from "lucide-react";
+import { Calculator, Lock, Plus, Sparkles, Trash2, Wand2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ErrorState } from "@/components/error-state";
@@ -555,12 +555,8 @@ export function SppgExplore() {
                       <h3 className="text-base font-bold text-stone-900 dark:text-stone-50">
                         {group.label}
                       </h3>
-                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-stone-400">
+                      <p className="mt-0.5 text-[11px] text-stone-400">
                         Rincian gizi &amp; penjelasan
-                        <ChevronRight
-                          className="size-3 transition-transform duration-150 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
