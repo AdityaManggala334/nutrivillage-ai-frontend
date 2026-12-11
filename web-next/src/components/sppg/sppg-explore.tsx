@@ -1,9 +1,11 @@
 "use client";
 
 import { Calculator, Lock, Plus, Sparkles, Trash2, Wand2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import { ErrorState } from "@/components/error-state";
 import { GoalWeightStrip } from "@/components/explore/goal-weight-strip";
+import { SppgPlanExplanation } from "@/components/sppg/sppg-plan-explanation";
 import { Reveal } from "@/components/motion/reveal";
 import {
   Badge,
@@ -33,7 +35,7 @@ import {
   SPPG_BUDGET_PER_PORSI,
   SPPG_COMPONENT_LABELS,
 } from "@/lib/constants";
-import { cn, formatRupiah } from "@/lib/utils";
+import { cn, formatRupiah, hashObject } from "@/lib/utils";
 import type { DayOfWeek, SppgComponent } from "@/schemas/domain";
 import { ALLERGY_OPTIONS } from "@/schemas/explore";
 import type { SppgPlanInput } from "@/server/sppg-plan";
@@ -44,7 +46,7 @@ import {
   servingTimeOf,
   type BeneficiaryLevel,
 } from "@/schemas/school";
-import { useSppgStore, type PorsiRow } from "@/stores/sppg-store";
+import { useSppgStore, saveSppgPlan, type PorsiRow } from "@/stores/sppg-store";
 
 interface RowInput {
   readonly id: number;
@@ -86,6 +88,13 @@ export function SppgExplore() {
   const [assignedMsg, setAssignedMsg] = useState<string | null>(null);
 
   const planQuery = useSppgPlan(payload);
+
+  // Simpan rencana ke sessionStorage agar halaman detail tidak perlu memanggil
+  // mesin lagi (1 panggilan mesin = 1 kuota 5x/jam).
+  useEffect(() => {
+    if (payload && planQuery.data) saveSppgPlan(hashObject(payload), planQuery.data);
+  }, [payload, planQuery.data]);
+
 
   const numericRows: PorsiRow[] = useMemo(
     () =>
@@ -482,8 +491,16 @@ export function SppgExplore() {
                     <div>
                       <p className="text-xs text-stone-400">{group.students} siswa</p>
                       <h3 className="text-base font-bold text-stone-900 dark:text-stone-50">
-                        {group.label}
+                        <Link
+                          href={`/sppg/explore/${encodeURIComponent(group.level)}?h=${hashObject(payload)}&g=${index}`}
+                          className="underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
+                        >
+                          {group.label}
+                        </Link>
                       </h3>
+                      <p className="mt-0.5 text-[11px] text-stone-400">
+                        Klik jenjang untuk melihat rincian gizi &amp; penjelasan.
+                      </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {group.items.length === 0 ? (
@@ -548,6 +565,8 @@ export function SppgExplore() {
                 </GlassCard>
               </Reveal>
             ))}
+
+            <SppgPlanExplanation plan={planQuery.data!} />
           </div>
         )}
       </div>

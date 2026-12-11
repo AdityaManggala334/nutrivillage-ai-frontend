@@ -2,6 +2,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { Loader2, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Bar } from "@/components/explore/gizi-bar";
 import type { MealPlan } from "@/schemas/meal-plan";
 
 import { z as zod } from "zod";
@@ -18,27 +19,6 @@ const LABEL_SUMBER: Record<Sumber, string> = {
   cache: "Penjelasan tersimpan",
   fallback: "Ringkasan otomatis",
 };
-
-function Bar({ label, pct }: { readonly label: string; readonly pct: number }) {
-  const clamp = Math.max(0, Math.min(pct, 200));
-  const warna =
-    pct < 80
-      ? "bg-red-500"
-      : pct > 160
-        ? "bg-amber-500"
-        : "bg-brand-600";
-  return (
-    <div>
-      <div className="flex items-center justify-between text-xs">
-        <span className="font-medium text-stone-700 dark:text-stone-200">{label}</span>
-        <span className="tabular-nums text-stone-500">{Math.round(pct)}%</span>
-      </div>
-      <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800">
-        <div className={`h-full rounded-full ${warna}`} style={{ width: `${(clamp / 200) * 100}%` }} />
-      </div>
-    </div>
-  );
-}
 
 /** FR-03: narasi AI + diagram pemenuhan nutrisi di bawah hasil generate. */
 export function PlanExplanation({ plan }: { readonly plan: MealPlan }) {

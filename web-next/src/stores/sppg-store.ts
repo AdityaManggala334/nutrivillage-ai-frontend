@@ -33,6 +33,35 @@ export interface SppgState {
   }) => void;
 }
 
+const PLAN_STORAGE_PREFIX = "sppg:plan:";
+
+/**
+ * Simpan hasil rencana agar halaman detail bisa membacanya tanpa memanggil
+ * mesin lagi (satu panggilan mesin = satu kuota 5x/jam).
+ *
+ * `sessionStorage`, bukan state memori: survive reload, tetap per-tab, nol
+ * perubahan backend. Kalau tab ditutup, data hilang — dan itu wajar, karena
+ * rencana belum pernah disimpan permanen di DB.
+ */
+export function saveSppgPlan(hash: string, plan: unknown): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(PLAN_STORAGE_PREFIX + hash, JSON.stringify(plan));
+  } catch {
+    // Kuota storage penuh / mode privat: halaman detail jatuh ke empty state.
+  }
+}
+
+export function loadSppgPlan<T>(hash: string): T | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(PLAN_STORAGE_PREFIX + hash);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
 export const totalPorsi = (rows: readonly PorsiRow[]): number =>
   rows.reduce((total, row) => total + row.studentCount, 0);
 

@@ -1198,6 +1198,8 @@ export interface BackendMealItem {
 export interface BackendMealSummary {
   readonly jumlah_komponen: number;
   readonly total_biaya: number;
+  readonly sisa_anggaran?: number;
+  readonly pemakaian_anggaran?: number;
   readonly pct_kcal: number;
   readonly pct_protein: number;
   readonly gula_g: number;

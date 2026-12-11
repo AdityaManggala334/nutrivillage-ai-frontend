@@ -28,6 +28,12 @@ export const SppgPlanSchema = z.object({
       withinBudget: z.boolean(),
       batchCost: z.number().nonnegative(),
       batchBudget: z.number().nonnegative(),
+      // Dihitung backend di `ringkas_paket`; sebelumnya dibuang di mapping.
+      sugarG: z.number().nonnegative().default(0),
+      sodiumMg: z.number().nonnegative().default(0),
+      gglaCompliant: z.boolean().default(true),
+      remainingBudget: z.number().default(0),
+      budgetUsagePct: z.number().default(0),
     }),
   ),
 });

@@ -6,6 +6,9 @@ import { z } from "zod";
 export const dynamic = "force-dynamic";
 const BodySchema = z.object({
   n_waktu_makan: z.number().int().min(1).max(5),
+  // Konteks SPPG (opsional): satu porsi MBG untuk satu kelompok penerima.
+  kelompok: z.string().max(80).optional(),
+  jumlah_penerima: z.number().int().min(1).max(100000).optional(),
   energi_pct: z.number().min(0).max(500).optional(),
   protein_pct: z.number().min(0).max(500).optional(),
   total_biaya: z.number().min(0).optional(),

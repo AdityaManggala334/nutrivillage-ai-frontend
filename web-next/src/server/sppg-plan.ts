@@ -75,6 +75,11 @@ function toPlan(plan: BackendSppgPlan): SppgPlan {
       withinBudget: group.ringkas?.patuh_anggaran ?? false,
       batchCost: group.biaya_batch,
       batchBudget: group.anggaran_batch,
+      sugarG: group.ringkas?.gula_g ?? 0,
+      sodiumMg: group.ringkas?.natrium_mg ?? 0,
+      gglaCompliant: group.ringkas?.patuh_ggl ?? true,
+      remainingBudget: group.ringkas?.sisa_anggaran ?? 0,
+      budgetUsagePct: group.ringkas?.pemakaian_anggaran ?? 0,
     })),
   });
 }
