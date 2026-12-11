@@ -1,14 +1,92 @@
 "use client";
 
-import { AlertTriangle, School as SchoolIcon, Users } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, School as SchoolIcon, Users } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { ErrorState } from "@/components/error-state";
 import { Reveal } from "@/components/motion/reveal";
 import { Badge, Button, ButtonLink, GlassCard, Skeleton } from "@/components/ui";
+import { useMealPlan } from "@/hooks/use-meal-planner";
 import { useBudgetPolicies, useSchools } from "@/hooks/use-schools";
 import { useSession } from "@/hooks/use-session";
-import { BENEFICIARY_LEVEL_LABELS, totalStudents } from "@/schemas/school";
+import { DEFAULT_WEEK_ID, SPPG_DAYS, SPPG_REQUIRED_COMPONENTS } from "@/lib/constants";
+import { formatRupiah } from "@/lib/utils";
+import type { MealPlanEntry } from "@/schemas/domain";
+import {
+  BENEFICIARY_LEVEL_LABELS,
+  SERVING_TIME_LABELS,
+  servingTimeOf,
+  totalStudents,
+} from "@/schemas/school";
+import type { BeneficiaryGroup, School } from "@/schemas/school";
+import { useSppgStore } from "@/stores/sppg-store";
+
+const REQUIRED_TOTAL = SPPG_DAYS.length * SPPG_REQUIRED_COMPONENTS.length;
+
+type GroupReadiness = {
+  /** Komponen wajib yang sudah terisi (maks. 6 hari x 5 komponen). */
+  readonly filled: number;
+  /** Hari yang kelima komponen wajibnya sudah lengkap. */
+  readonly completeDays: number;
+  /** Rata-rata biaya bahan per porsi pada hari yang sudah terisi. */
+  readonly costPerDay: number | null;
+  /** Hari yang biayanya melewati pagu kelompok. */
+  readonly overDays: number;
+  readonly isReady: boolean;
+};
+
+function groupLabel(group: BeneficiaryGroup): string {
+  return group.level === "lainnya" && group.label
+    ? group.label
+    : BENEFICIARY_LEVEL_LABELS[group.level];
+}
+
+/** Ringkas rencana satu kelompok menjadi angka yang bisa ditindaklanjuti. */
+function readinessOf(
+  group: BeneficiaryGroup,
+  entries: readonly MealPlanEntry[],
+): GroupReadiness {
+  const byDay = new Map<string, { components: Set<string>; cost: number }>();
+  for (const day of SPPG_DAYS) byDay.set(day, { components: new Set(), cost: 0 });
+
+  for (const entry of entries) {
+    if (String(entry.groupId) !== String(group.id)) continue;
+    const day = byDay.get(entry.day);
+    if (!day) continue;
+    if (entry.component) day.components.add(entry.component);
+    // Sama dengan planner: estimatedCost adalah harga satu resep utuh.
+    day.cost += entry.recipe.estimatedCost / entry.recipe.servings;
+  }
+
+  let filled = 0;
+  let completeDays = 0;
+  const costs: number[] = [];
+
+  for (const day of byDay.values()) {
+    if (day.components.size === 0) continue;
+    filled += SPPG_REQUIRED_COMPONENTS.filter((component) =>
+      day.components.has(component),
+    ).length;
+    if (SPPG_REQUIRED_COMPONENTS.every((component) => day.components.has(component))) {
+      completeDays += 1;
+    }
+    costs.push(day.cost);
+  }
+
+  const budget = group.budgetPerPortion;
+  return {
+    filled,
+    completeDays,
+    costPerDay:
+      costs.length > 0
+        ? costs.reduce((total, cost) => total + cost, 0) / costs.length
+        : null,
+    overDays: budget === null ? 0 : costs.filter((cost) => cost > budget).length,
+    isReady: completeDays === SPPG_DAYS.length,
+  };
+}
 
 function StatCard({
   icon: Icon,
@@ -39,14 +117,47 @@ function StatCard({
 
 /** Dashboard khusus Petugas SPPG (bukan dashboard masyarakat umum). */
 export function SppgDashboard() {
+  const router = useRouter();
   const { data: user } = useSession();
   const schoolsQuery = useSchools();
   const budgetQuery = useBudgetPolicies();
+  // Semua paket MBG milik petugas: satu permintaan, bukan satu per kelompok.
+  const planQuery = useMealPlan(DEFAULT_WEEK_ID, {
+    schoolId: null,
+    groupId: null,
+    sppgAll: true,
+  });
+  const setContext = useSppgStore((state) => state.setContext);
 
-  const schools = schoolsQuery.data ?? [];
+  const schools = useMemo(() => schoolsQuery.data ?? [], [schoolsQuery.data]);
+  const groups = useMemo(
+    () =>
+      schools.flatMap((school) =>
+        school.groups.map((group) => ({ school, group })),
+      ),
+    [schools],
+  );
+
   const schoolCount = schools.length;
   const studentCount = schools.reduce((total, school) => total + totalStudents(school), 0);
-  const groupCount = schools.reduce((total, school) => total + school.groups.length, 0);
+  const groupCount = groups.length;
+
+  const readiness = useMemo(() => {
+    const map = new Map<number, GroupReadiness>();
+    if (!planQuery.data) return map;
+    for (const { group } of groups) {
+      map.set(group.id, readinessOf(group, planQuery.data.entries));
+    }
+    return map;
+  }, [groups, planQuery.data]);
+
+  const readyCount = planQuery.isSuccess
+    ? groups.filter(({ group }) => readiness.get(group.id)?.isReady).length
+    : null;
+  const notReadyCount = readyCount === null ? null : groupCount - readyCount;
+  const overBudgetCount = planQuery.isSuccess
+    ? groups.filter(({ group }) => (readiness.get(group.id)?.overDays ?? 0) > 0).length
+    : 0;
 
   const policies = budgetQuery.data ?? [];
   const configured = policies.filter(
@@ -54,6 +165,17 @@ export function SppgDashboard() {
   );
 
   const officer = user?.sppgOfficer ?? null;
+
+  const openPlanner = (school: School, group: BeneficiaryGroup) => {
+    setContext({
+      rows: [{ level: group.level, studentCount: group.studentCount }],
+      label: `${school.name} • ${groupLabel(group)}`,
+      budgetPerPortion: group.budgetPerPortion,
+      schoolId: String(school.id),
+      groupId: String(group.id),
+    });
+    router.push("/sppg/meal-planner");
+  };
 
   return (
     <div className="space-y-7">
@@ -76,7 +198,7 @@ export function SppgDashboard() {
         </div>
       </Reveal>
 
-      <div aria-busy={schoolsQuery.isPending || undefined}>
+      <div aria-busy={schoolsQuery.isPending || planQuery.isPending || undefined}>
         {schoolsQuery.isPending ? (
           <>
             <p role="status" className="sr-only">
@@ -116,15 +238,25 @@ export function SppgDashboard() {
             <StatCard icon={SchoolIcon} label="Sekolah dikelola" value={String(schoolCount)} />
             <StatCard
               icon={Users}
-              label="Total siswa"
+              label="Penerima manfaat"
               value={studentCount.toLocaleString("id-ID")}
               hint={`${groupCount} kelompok penerima`}
             />
             <StatCard
-              icon={AlertTriangle}
-              label="Status anggaran"
-              value={configured.length > 0 ? `${configured.length} terverifikasi` : "Belum diatur"}
-              hint="Batas anggaran bahan pangan per porsi"
+              icon={CheckCircle2}
+              label="Rencana pekan ini"
+              value={readyCount === null || groupCount === 0 ? "—" : `${readyCount}/${groupCount}`}
+              hint={
+                groupCount === 0
+                  ? "Belum ada kelompok"
+                  : planQuery.isPending
+                    ? "Memuat rencana…"
+                    : planQuery.isError
+                      ? "Rencana gagal dimuat"
+                      : notReadyCount === 0
+                        ? "Semua kelompok lengkap"
+                        : `${notReadyCount} kelompok belum lengkap`
+              }
             />
           </div>
         )}
@@ -150,11 +282,34 @@ export function SppgDashboard() {
       {/* School list */}
       {schoolsQuery.isSuccess ? (
         <section>
-          <div className="mb-4 flex items-end justify-between">
-            <h2 className="text-lg font-bold text-stone-900">Sekolah yang Dikelola</h2>
-            <Link href="/sppg/schools" className="text-xs font-semibold text-brand-700">
-              Kelola
-            </Link>
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold text-stone-900">Sekolah yang Dikelola</h2>
+              <p className="mt-1 text-xs text-stone-500">
+                {planQuery.isPending
+                  ? "Memuat rencana pekan ini…"
+                  : planQuery.isError
+                    ? "Rencana pekan ini gagal dimuat."
+                    : overBudgetCount > 0
+                      ? `${notReadyCount} kelompok belum lengkap • ${overBudgetCount} melebihi pagu`
+                      : `${notReadyCount} kelompok belum lengkap`}
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              {planQuery.isError ? (
+                <Button
+                  size="sm"
+                  intent="ghost"
+                  onClick={() => void planQuery.refetch()}
+                  loading={planQuery.isFetching}
+                >
+                  Muat ulang
+                </Button>
+              ) : null}
+              <Link href="/sppg/schools" className="text-xs font-semibold text-brand-700">
+                Kelola
+              </Link>
+            </div>
           </div>
 
           {schools.length === 0 ? (
@@ -180,20 +335,101 @@ export function SppgDashboard() {
                     </Badge>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {school.groups.length === 0 ? (
-                      <span className="text-xs text-stone-400">Belum ada kelompok penerima.</span>
-                    ) : (
-                      school.groups.map((group) => (
-                        <Badge key={group.id} tone="neutral">
-                          {group.level === "lainnya" && group.label
-                            ? group.label
-                            : BENEFICIARY_LEVEL_LABELS[group.level]}
-                          : {group.studentCount}
-                        </Badge>
-                      ))
-                    )}
-                  </div>
+                  {school.groups.length === 0 ? (
+                    <p className="mt-3 text-xs text-stone-400">
+                      Belum ada kelompok penerima.
+                    </p>
+                  ) : (
+                    <div className="mt-3 space-y-2">
+                      {school.groups.map((group) => {
+                        const stat = readiness.get(group.id);
+                        const budget = group.budgetPerPortion;
+                        const progress = stat
+                          ? Math.round((stat.filled / REQUIRED_TOTAL) * 100)
+                          : 0;
+                        const overBudget = (stat?.overDays ?? 0) > 0;
+                        const tone = !stat
+                          ? "neutral"
+                          : overBudget
+                            ? "danger"
+                            : budget === null
+                              ? "neutral"
+                              : stat.isReady
+                                ? "brand"
+                                : "harvest";
+                        const badgeText = !stat
+                          ? planQuery.isPending
+                            ? "Memuat"
+                            : "Belum tersedia"
+                          : overBudget
+                            ? "Melebihi pagu"
+                            : budget === null
+                              ? "Pagu belum diatur"
+                              : stat.isReady
+                                ? "Siap"
+                                : "Belum lengkap";
+
+                        return (
+                          <div
+                            key={group.id}
+                            className="rounded-xl border border-stone-200/70 p-3 dark:border-stone-800"
+                          >
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <div className="min-w-0">
+                                <p className="text-xs font-semibold text-stone-800 dark:text-stone-100">
+                                  {groupLabel(group)} • {group.studentCount} porsi •{" "}
+                                  {SERVING_TIME_LABELS[servingTimeOf(group.level)]}
+                                </p>
+                                <p className="mt-0.5 text-[11px] text-stone-500">
+                                  {stat
+                                    ? `${stat.filled}/${REQUIRED_TOTAL} komponen • ${stat.completeDays}/${SPPG_DAYS.length} hari lengkap`
+                                    : planQuery.isPending
+                                      ? "Memuat rencana…"
+                                      : "Rencana belum tersedia"}
+                                </p>
+                              </div>
+                              <Badge tone={tone}>{badgeText}</Badge>
+                            </div>
+
+                            <div
+                              className="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800"
+                              role="progressbar"
+                              aria-valuemin={0}
+                              aria-valuemax={REQUIRED_TOTAL}
+                              aria-valuenow={stat?.filled ?? 0}
+                              aria-label={`Kelengkapan rencana ${groupLabel(group)}: ${stat?.filled ?? 0} dari ${REQUIRED_TOTAL} komponen`}
+                            >
+                              <div
+                                className="h-full rounded-full bg-brand-600"
+                                style={{ width: `${progress}%` }}
+                              />
+                            </div>
+
+                            <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                              <p className="text-[11px] text-stone-500">
+                                {stat?.costPerDay != null
+                                  ? `${formatRupiah(Math.round(stat.costPerDay))} / ${
+                                      budget === null
+                                        ? "pagu belum diatur"
+                                        : formatRupiah(budget)
+                                    } per porsi${overBudget ? ` • ${stat.overDays} hari melebihi` : ""}`
+                                  : "Belum ada komponen"}
+                              </p>
+                              <Button
+                                size="sm"
+                                intent="ghost"
+                                onClick={() => openPlanner(school, group)}
+                                aria-label={`${stat?.isReady ? "Buka" : "Lengkapi"} rencana ${school.name} ${groupLabel(group)}`}
+                              >
+                                {stat?.isReady ? "Buka" : "Lengkapi"}
+                                <ArrowRight className="size-3.5" aria-hidden="true" />
+                              </Button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   <p className="mt-3 text-xs text-stone-500">
                     Total <strong className="text-stone-700">{totalStudents(school)}</strong> siswa

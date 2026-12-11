@@ -42,20 +42,23 @@ export type CopyMealDayInput = z.infer<typeof CopyMealDayInputSchema>;
 /** Modul 7: Server State jadwal mingguan. */
 export function useMealPlan(
   weekId: string,
-  scope?: { schoolId: string | null; groupId: string | null },
+  scope?: { schoolId: string | null; groupId: string | null; sppgAll?: boolean },
 ) {
   const schoolId = scope?.schoolId ?? null;
   const groupId = scope?.groupId ?? null;
+  const sppgAll = Boolean(scope?.sppgAll);
   const scoped = Boolean(schoolId);
   return useQuery({
-    queryKey: scoped
-      ? queryKeys.mealPlans.scoped(weekId, schoolId ?? "", groupId ?? "")
-      : queryKeys.mealPlans.detail(weekId),
+    queryKey: sppgAll
+      ? queryKeys.mealPlans.sppg(weekId)
+      : scoped
+        ? queryKeys.mealPlans.scoped(weekId, schoolId ?? "", groupId ?? "")
+        : queryKeys.mealPlans.detail(weekId),
     queryFn: ({ signal }) =>
       apiGet(
-        `/api/meal-plans?week=${weekId}${scoped ? `&school=${schoolId}` : ""}${
-          groupId ? `&group=${groupId}` : ""
-        }`,
+        `/api/meal-plans?week=${weekId}${sppgAll ? "&scope=sppg" : ""}${
+          scoped ? `&school=${schoolId}` : ""
+        }${groupId ? `&group=${groupId}` : ""}`,
         MealPlanSchema,
         signal,
       ),

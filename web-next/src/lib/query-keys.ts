@@ -33,6 +33,8 @@ export const queryKeys = {
     /** Paket MBG satu kelompok (sekolah + kelompok) pada satu pekan. */
     scoped: (weekId: string, schoolId: string, groupId: string) =>
       ["meal-plans", weekId, schoolId, groupId] as const,
+    /** Semua paket MBG milik pengguna pada satu pekan (ringkasan SPPG). */
+    sppg: (weekId: string) => ["meal-plans", weekId, "sppg"] as const,
   },
   shoppingList: {
     all: ["shopping-list"] as const,

@@ -1014,9 +1014,12 @@ export interface BackendMealPlanEntry {
 export interface MealPlanScope {
   readonly schoolId?: string | null;
   readonly groupId?: string | null;
+  /** Semua paket MBG milik pengguna, tanpa jadwal keluarga. */
+  readonly sppgAll?: boolean;
 }
 
 function scopeQuery(scope?: MealPlanScope): string {
+  if (scope?.sppgAll) return "&scope=sppg";
   if (!scope?.schoolId) return "";
   const group = scope.groupId ? `&group_id=${scope.groupId}` : "";
   return `&school_id=${scope.schoolId}${group}`;

@@ -27,15 +27,16 @@ const AssignMealBodySchema = z.object({
 /** Jadwal kosong untuk sesi tanpa data di database (mis. tamu). */
 const emptyPlan = (weekId: string) => ({ weekId, weekLabel: WEEK_LABEL, entries: [] });
 
-/** GET /api/meal-plans?week=...&school=...&group=... — FR-27, tabel `meal_plans`. */
+/** GET /api/meal-plans?week=...&school=...&group=...&scope=sppg — FR-27, tabel `meal_plans`. */
 export async function GET(request: Request): Promise<NextResponse> {
   const { searchParams } = new URL(request.url);
   const weekId = searchParams.get("week") ?? DEFAULT_WEEK_ID;
   const schoolId = searchParams.get("school");
   const groupId = searchParams.get("group");
+  const sppgAll = searchParams.get("scope") === "sppg";
   try {
     return NextResponse.json(
-      await listMealPlansFromDb(weekId, { schoolId, groupId }),
+      await listMealPlansFromDb(weekId, { schoolId, groupId, sppgAll }),
     );
   } catch (error) {
     // Tamu / sesi tanpa akun → tampilkan jadwal kosong (tanpa error 500).
