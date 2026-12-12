@@ -8,12 +8,15 @@ export const buttonVariants = cva(
   {
     variants: {
       intent: {
-        primary: "bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800",
+        primary: "bg-brand-700 text-white shadow-sm hover:bg-brand-800 active:bg-brand-900",
         secondary:
           "bg-white text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50 active:bg-brand-100 dark:bg-stone-900 dark:text-brand-300 dark:ring-brand-800",
         ghost:
           "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800",
-        harvest: "bg-harvest-400 text-harvest-900 hover:bg-harvest-300 active:bg-harvest-500",
+        harvest:
+          // Warna teks literal: pemetaan tema gelap mengubah `text-harvest-900`
+          // menjadi kuning terang di atas latar kuning, sehingga tak terbaca.
+          "bg-harvest-400 text-[#78350f] hover:bg-harvest-300 active:bg-harvest-500",
         danger: "bg-red-600 text-white hover:bg-red-700 active:bg-red-800",
         outline:
           "border border-stone-300 text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800",

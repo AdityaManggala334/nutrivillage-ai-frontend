@@ -20,10 +20,12 @@ const MACROS: readonly Macro[] = [
 export interface NutritionFactsProps {
   readonly nutrition: NutritionInfo;
   readonly servings: number;
+  /** Ganti label bawaan (mis. "per porsi sajian" di paket SPPG). */
+  readonly servingsLabel?: string;
 }
 
 /** FR-11: informasi gizi detail. RSC presentational. */
-export function NutritionFacts({ nutrition, servings }: NutritionFactsProps) {
+export function NutritionFacts({ nutrition, servings, servingsLabel }: NutritionFactsProps) {
   return (
     <section aria-labelledby="gizi-heading" className="space-y-4">
       <div className="flex items-baseline justify-between">
@@ -31,7 +33,7 @@ export function NutritionFacts({ nutrition, servings }: NutritionFactsProps) {
           Informasi Gizi
         </h2>
         <span className="text-xs text-stone-500 dark:text-stone-400">
-          per {servings} porsi keluarga
+          {servingsLabel ?? `per ${servings} porsi keluarga`}
         </span>
       </div>
 

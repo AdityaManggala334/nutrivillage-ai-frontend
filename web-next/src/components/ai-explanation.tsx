@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
@@ -27,7 +27,18 @@ const LABEL_SUMBER: Record<Sumber, string> = {
  * dari database dan membaca cache, sehingga angka di penjelasan dijamin sama
  * dengan angka di layar.
  */
-export function AiExplanation({ recipeId }: { readonly recipeId: string }) {
+export function AiExplanation({
+  recipeId,
+  audience,
+}: {
+  readonly recipeId: string;
+  /**
+   * Konteks sasaran (mis. "petugas SPPG, satu porsi untuk siswa SD kelas 4–6").
+   * Backend memakai ini untuk mengubah sudut penjelasan; tanpa nilai ini
+   * perilakunya sama seperti halaman resep umum.
+   */
+  readonly audience?: string;
+}) {
   const [teks, setTeks] = useState<string | null>(null);
   const [sumber, setSumber] = useState<Sumber | null>(null);
   const [model, setModel] = useState<string | null>(null);
@@ -37,7 +48,10 @@ export function AiExplanation({ recipeId }: { readonly recipeId: string }) {
       const response = await fetch("/api/ai/explain-by-id", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ recipe_id: Number(recipeId) }),
+        body: JSON.stringify({
+          recipe_id: Number(recipeId),
+          ...(audience ? { audience } : {}),
+        }),
       });
       const data: unknown = await response.json().catch(() => null);
       if (!response.ok) {
@@ -65,7 +79,7 @@ export function AiExplanation({ recipeId }: { readonly recipeId: string }) {
         {sumber ? (
           <span className="text-[11px] text-stone-400">
             {LABEL_SUMBER[sumber]}
-            {model && model !== "cache" ? ` Â· ${model}` : ""}
+            {model && model !== "cache" ? ` · ${model}` : ""}
           </span>
         ) : null}
       </div>
@@ -76,7 +90,7 @@ export function AiExplanation({ recipeId }: { readonly recipeId: string }) {
         </p>
       ) : (
         <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
-          Minta AI menjelaskan kenapa menu ini cocok untuk keluargamu â€” angkanya
+          Minta AI menjelaskan menu ini — angkanya
           diambil dari data gizi dan harga yang terverifikasi.
         </p>
       )}
@@ -90,7 +104,7 @@ export function AiExplanation({ recipeId }: { readonly recipeId: string }) {
         >
           {mutasi.isPending ? (
             <>
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" /> Menyusun penjelasanâ€¦
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" /> Menyusun penjelasan…
             </>
           ) : teks ? (
             "Segarkan penjelasan"

@@ -142,7 +142,7 @@ function NavItem({ item }: { item: NavLink }) {
       className={cn(
         "group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition",
         isActive
-          ? "bg-brand-600 text-white shadow-sm"
+          ? "bg-brand-700 text-white shadow-sm"
           : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-50",
       )}
     >

@@ -33,7 +33,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         <div className="animate-mesh absolute bottom-0 -right-24 h-96 w-96 rounded-full bg-harvest-200/40 blur-3xl [animation-delay:-9s] dark:bg-harvest-900/20" />
       </div>
       <div className="flex w-full">
-        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-stone-900 p-4 lg:flex">
+        <aside className="dark-surface sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-stone-900 p-4 lg:flex">
           <Link href="/" className="mb-6 flex items-center gap-2.5 px-2">
             <span className="flex size-10 items-center justify-center rounded-xl bg-brand-600 text-white">
               <Leaf className="size-5" aria-hidden="true" />

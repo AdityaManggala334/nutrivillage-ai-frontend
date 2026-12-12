@@ -288,7 +288,7 @@ export function ShoppingListClient() {
                       className={cn(
                         "flex size-6 shrink-0 items-center justify-center rounded-md border transition",
                         item.checked
-                          ? "border-brand-600 bg-brand-600 text-white"
+                          ? "border-brand-700 bg-brand-700 text-white"
                           : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800",
                       )}
                     >

@@ -163,7 +163,18 @@
     background-color: color-mix(in srgb, var(--color-harvest-800) 55%, transparent);
   }
 
-  /* Teks */
+  /* Latar gelap permanen (sidebar admin) tidak ikut pemetaan teks terang. */
+  .dark-surface .text-stone-400,
+  .dark-surface .text-stone-500 {
+    color: var(--color-stone-400);
+  }
+
+  /* Teks. `stone-400` di latar terang hanya 2,5:1 — terlalu samar untuk teks
+     kecil, jadi dinaikkan satu tingkat. Di mode gelap justru dibiarkan
+     stone-400 (7,7:1); memetakannya ke stone-500 membuatnya makin redup. */
+  .text-stone-400 {
+    color: var(--color-stone-500);
+  }
   .dark .text-stone-900 {
     color: var(--color-stone-50);
   }
@@ -180,10 +191,10 @@
     color: var(--color-stone-400);
   }
   .dark .text-stone-400 {
-    color: var(--color-stone-500);
+    color: var(--color-stone-400);
   }
   .dark .text-stone-300 {
-    color: var(--color-stone-600);
+    color: var(--color-stone-300);
   }
   .dark .text-brand-800 {
     color: var(--color-brand-200);

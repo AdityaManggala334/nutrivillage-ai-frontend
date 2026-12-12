@@ -411,7 +411,7 @@ export function AdminUsersManager() {
             className={cn(
               "press min-w-[7.5rem] rounded-full px-3 py-1.5 text-xs font-semibold transition tabular-nums",
               filter === item.value
-                ? "bg-brand-600 text-white"
+                ? "bg-brand-700 text-white"
                 : "border border-stone-300 bg-white text-stone-600 hover:border-brand-400 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-brand-600",
             )}
           >

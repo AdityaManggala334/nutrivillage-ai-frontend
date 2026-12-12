@@ -129,7 +129,7 @@ export function AdminNav({ orientation = "vertical" }: AdminNavProps) {
                   className={cn(
                     "relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium whitespace-nowrap transition",
                     isActive
-                      ? "bg-brand-600 text-white shadow-sm shadow-brand-900/30"
+                      ? "bg-brand-700 text-white shadow-sm shadow-brand-900/30"
                       : "text-stone-400 hover:bg-stone-800 hover:text-white",
                   )}
                 >
