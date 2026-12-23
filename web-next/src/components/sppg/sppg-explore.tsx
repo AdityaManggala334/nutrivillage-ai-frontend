@@ -176,6 +176,20 @@ export function SppgExplore() {
       current.includes(value) ? current.filter((item) => item !== value) : [...current, value],
     );
 
+  const pakaiAnggaranMinimum = (level: BeneficiaryLevel, minimum: number) => {
+    const nilai = String(Math.ceil(minimum));
+    setRows((current) => {
+      let sudah = false;
+      return current.map((row) => {
+        if (!sudah && row.level === level && Math.floor(Number(row.count) || 0) > 0) {
+          sudah = true;
+          return { ...row, budget: nilai };
+        }
+        return row;
+      });
+    });
+  };
+
   const loadTemplate = () => {
     const school = (schoolsQuery.data ?? []).find((item) => String(item.id) === templateSchoolId);
     if (!school) {
@@ -410,7 +424,9 @@ export function SppgExplore() {
               <Plus className="size-4" aria-hidden="true" /> Tambah jenjang
             </Button>
             <p className="text-xs text-stone-500">
-              Batas BGN: SD kelas 1–3 Rp 8.000, SD kelas 4–6 Rp 10.000 per porsi.
+              Batas BGN: SD kelas 1–3 Rp 8.000, SD kelas 4–6 Rp 10.000 per porsi. Jika harga bahan
+              saat ini membuat paket minimum lebih mahal, naikkan angka anggaran di atas sebelum
+              menghitung ulang.
             </p>
           </div>
 
@@ -582,11 +598,29 @@ export function SppgExplore() {
                   </div>
 
                   {group.items.length === 0 ? (
-                    <p className="mt-3 rounded-xl bg-red-50 px-3 py-2.5 text-xs leading-relaxed text-red-800 dark:bg-red-950/40 dark:text-red-200">
-                      Tidak ada paket yang muat di anggaran {formatRupiah(group.budgetPerPortion)}
-                      /porsi untuk kelompok ini. Naikkan anggaran, atau kurangi komponen wajib.
-                      Sistem tidak menurunkan standar gizi secara diam-diam.
-                    </p>
+                    <div className="mt-3 space-y-2 rounded-xl bg-red-50 px-3 py-2.5 text-xs leading-relaxed text-red-800 dark:bg-red-950/40 dark:text-red-200">
+                      <p>
+                        Tidak ada paket yang muat di anggaran {formatRupiah(group.budgetPerPortion)}
+                        /porsi untuk kelompok ini. Naikkan anggaran, atau kurangi komponen wajib.
+                        Sistem tidak menurunkan standar gizi secara diam-diam.
+                      </p>
+                      {group.minimumBudget ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          intent="secondary"
+                          className="relative z-20"
+                          onClick={() =>
+                            pakaiAnggaranMinimum(
+                              group.level as BeneficiaryLevel,
+                              group.minimumBudget ?? group.budgetPerPortion,
+                            )
+                          }
+                        >
+                          Isi anggaran minimum {formatRupiah(Math.ceil(group.minimumBudget))}
+                        </Button>
+                      ) : null}
+                    </div>
                   ) : (
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                     {group.items.map((item) => (

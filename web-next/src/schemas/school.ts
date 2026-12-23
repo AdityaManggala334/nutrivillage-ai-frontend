@@ -116,7 +116,7 @@ export const BeneficiaryGroupFormSchema = z
     studentCount: z.coerce
       .number({ message: "Jumlah siswa wajib berupa angka" })
       .int("Jumlah siswa harus bilangan bulat")
-      .min(0, "Jumlah siswa tidak boleh negatif")
+      .min(1, "Jumlah siswa minimal 1")
       .max(100_000, "Jumlah siswa tidak wajar"),
     budgetPerPortion: z
       .union([z.literal(""), z.coerce.number().min(0, "Anggaran tidak boleh negatif")])
@@ -142,7 +142,7 @@ export type BeneficiaryGroupFormData = z.output<typeof BeneficiaryGroupFormSchem
 export const GroupApiBodySchema = z.object({
   level: BeneficiaryLevelSchema,
   label: z.string().max(100).nullable().optional(),
-  studentCount: z.coerce.number().int().min(0).max(100_000),
+  studentCount: z.coerce.number().int().min(1).max(100_000),
   budgetPerPortion: z.number().min(0).nullable().optional(),
 });
 

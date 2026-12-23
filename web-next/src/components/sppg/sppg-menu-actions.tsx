@@ -28,6 +28,8 @@ interface Props {
   readonly level: BeneficiaryLevel;
   /** Biaya menu ini per porsi, untuk konteks pagu. */
   readonly costPerPortion: number;
+  /** Pagu dari rencana yang sedang dibuka (bisa berbeda dari pagu tersimpan). */
+  readonly budgetPerPortion?: number | null;
 }
 
 interface SavedInput {
@@ -46,6 +48,7 @@ export function SppgMenuActions({
   component,
   level,
   costPerPortion,
+  budgetPerPortion,
 }: Props) {
   const schoolsQuery = useSchools();
 
@@ -162,8 +165,12 @@ export function SppgMenuActions({
       </div>
 
       <p className="text-xs text-stone-500">
-        Biaya menu ini {formatRupiah(costPerPortion)} dari pagu{" "}
-        {group ? formatRupiah(group.budgetPerPortion ?? 0) : "—"} per porsi
+        Biaya menu ini {formatRupiah(costPerPortion)}{" "}
+        {budgetPerPortion != null
+          ? `dari pagu ${formatRupiah(budgetPerPortion)} per porsi`
+          : group?.budgetPerPortion != null
+            ? `dari pagu ${formatRupiah(group.budgetPerPortion)} per porsi`
+            : "— pagu kelompok belum diatur"}
         {component ? ` · ${SPPG_COMPONENT_LABELS[component]}` : ""}.
       </p>
 

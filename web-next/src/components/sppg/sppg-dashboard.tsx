@@ -874,7 +874,7 @@ export function SppgDashboard() {
         )}
       </div>
 
-      {!budgetQuery.isPending && !budgetQuery.isError && configured.length === 0 ? (
+      {!budgetQuery.isPending && !budgetQuery.isError && configured.length === 0 && budgetMissingCount > 0 ? (
         <GlassCard tone="subtle" radius="2xl" className="border-harvest-300/60 p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex items-start gap-3">
@@ -884,11 +884,11 @@ export function SppgDashboard() {
               />
               <div>
                 <p className="text-sm font-semibold text-harvest-900 dark:text-harvest-100">
-                  Pagu anggaran belum dikonfigurasi admin
+                  Sebagian kelompok belum memiliki pagu anggaran
                 </p>
                 <p className="mt-1 max-w-2xl text-xs leading-relaxed text-harvest-900/80 dark:text-harvest-100/80">
-                  Sistem tidak menetapkan angka default. Perencanaan tetap bisa dibuat, dan
-                  peringatan anggaran akan muncul setelah admin memverifikasi kebijakan resmi.
+                  Lengkapi batas anggaran per porsi pada kelompok tersebut. Perencanaan tetap bisa
+                  dibuat, dan peringatan anggaran muncul setelah pagu diisi.
                 </p>
               </div>
             </div>

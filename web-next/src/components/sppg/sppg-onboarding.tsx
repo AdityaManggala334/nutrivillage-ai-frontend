@@ -71,6 +71,7 @@ export function SppgOnboarding() {
   const [counts, setCounts] = useState<LevelCounts>(emptyLevelCounts);
   const [errors, setErrors] = useState<FormErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
+  const [cekSelesai, setCekSelesai] = useState(false);
 
   // Sudah onboarding / sudah punya sekolah → langsung ke dashboard SPPG.
   useEffect(() => {
@@ -81,8 +82,24 @@ export function SppgOnboarding() {
     if (schoolsQuery.data && schoolsQuery.data.length > 0) {
       setOnboardedCookie();
       router.replace("/sppg");
+      return;
     }
-  }, [schoolsQuery.data, router]);
+    if (!schoolsQuery.isPending) setCekSelesai(true);
+  }, [schoolsQuery.data, schoolsQuery.isPending, router]);
+
+  if (schoolsQuery.isPending || !cekSelesai) {
+    return (
+      <section aria-labelledby="sppg-onboarding-title" className="mx-auto w-full max-w-2xl py-10">
+        <h1 id="sppg-onboarding-title" className="sr-only">
+          Onboarding Petugas SPPG
+        </h1>
+        <GlassCard tone="strong" className="mt-6 flex items-center justify-center gap-2 p-8 text-sm text-stone-500">
+          <span className="size-4 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" aria-hidden="true" />
+          Memeriksa data sekolah…
+        </GlassCard>
+      </section>
+    );
+  }
 
   const MAX_STEP = SLIDES.length;
   const isForm = step >= MAX_STEP;

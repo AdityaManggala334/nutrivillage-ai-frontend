@@ -68,7 +68,7 @@ function GroupDialog({ open, onOpenChange, schoolId, group }: GroupDialogProps) 
   const [level, setLevel] = useState<BeneficiaryLevel>(group?.level ?? "sd_1_3");
   const [label, setLabel] = useState(group?.label ?? "");
   const [studentCount, setStudentCount] = useState(
-    group ? String(group.studentCount) : "0",
+    group ? String(group.studentCount) : "1",
   );
   const [budget, setBudget] = useState(
     group?.budgetPerPortion !== null && group?.budgetPerPortion !== undefined

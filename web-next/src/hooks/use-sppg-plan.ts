@@ -27,6 +27,7 @@ export function useSppgPlan(
     initialData: initialPlan ?? undefined,
     enabled: payload !== null,
     staleTime: 1000 * 60 * 5,
-    retry: 1,
+    // 4xx (mis. kuota 429) harus segera terlihat pengguna, bukan diulang diam-diam.
+    retry: 0,
   });
 }

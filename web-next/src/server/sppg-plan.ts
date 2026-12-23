@@ -85,6 +85,7 @@ function toPlan(plan: BackendSppgPlan): SppgPlan {
       gglaCompliant: group.ringkas?.patuh_ggl ?? true,
       remainingBudget: group.ringkas?.sisa_anggaran ?? 0,
       budgetUsagePct: group.ringkas?.pemakaian_anggaran ?? 0,
+      minimumBudget: group.minimum_dibutuhkan ?? null,
       ...(group.ringkas?.gizi_meta ? { nutritionQuality: group.ringkas.gizi_meta } : {}),
     })),
   });

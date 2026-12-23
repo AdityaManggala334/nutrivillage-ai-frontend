@@ -302,6 +302,7 @@ export function SppgMenuDetail({
               component={item.slot as SppgComponent}
               level={group.level as BeneficiaryLevel}
               costPerPortion={item.cost}
+              budgetPerPortion={group.budgetPerPortion}
             />
           </GlassCard>
         </aside>

@@ -35,6 +35,7 @@ export const SppgPlanSchema = z.object({
       gglaCompliant: z.boolean().default(true),
       remainingBudget: z.number().default(0),
       budgetUsagePct: z.number().default(0),
+      minimumBudget: z.number().nullable().optional(),
       nutritionQuality: QualityMapSchema.optional(),
     }),
   ),

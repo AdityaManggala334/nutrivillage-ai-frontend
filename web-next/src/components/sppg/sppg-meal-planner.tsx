@@ -11,7 +11,7 @@ import {
   Trash2,
   Utensils,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { EmptyState } from "@/components/empty-state";
 import { ErrorState } from "@/components/error-state";
@@ -28,6 +28,7 @@ import {
   GlassCard,
   Input,
   Label,
+  RupiahInput,
   Select,
   Skeleton,
 } from "@/components/ui";
@@ -37,6 +38,7 @@ import { useSppgPlan } from "@/hooks/use-sppg-plan";
 import { useSchools } from "@/hooks/use-schools";
 import {
   DAY_LABELS,
+  SPPG_BUDGET_PER_PORSI,
   SPPG_COMPONENT_LABELS,
   SPPG_COMPONENTS,
   SPPG_DAYS,
@@ -126,6 +128,7 @@ function DayCard({
     : null;
   const overBudget = budgetPerPortion !== null && costPerPortion > budgetPerPortion;
   const complete = missing.length === 0;
+  const requiredFilled = SPPG_REQUIRED_COMPONENTS.filter((component) => entries[component]).length;
 
   return (
     <GlassCard radius="2xl" className="flex flex-col p-4">
@@ -140,7 +143,7 @@ function DayCard({
           </p>
         </div>
         <Badge tone={complete ? "brand" : "harvest"}>
-          {filled.length}/{SPPG_COMPONENTS.length}
+          {requiredFilled}/{SPPG_REQUIRED_COMPONENTS.length}
         </Badge>
       </div>
 
@@ -255,6 +258,7 @@ export function SppgMealPlanner() {
   const schoolId = useSppgStore((state) => state.schoolId);
   const groupId = useSppgStore((state) => state.groupId);
   const budgetPerPortion = useSppgStore((state) => state.budgetPerPortion);
+  const setContext = useSppgStore((state) => state.setContext);
 
   const recipesQuery = useRecipes();
   const schoolsQuery = useSchools();
@@ -265,6 +269,26 @@ export function SppgMealPlanner() {
   const studentCount = group?.studentCount ?? 0;
   const level: BeneficiaryLevel = group?.level ?? "sd_1_3";
   const servingTime = servingTimeOf(level);
+  const defaultBudget = SPPG_BUDGET_PER_PORSI[level];
+  const [budgetDraft, setBudgetDraft] = useState(String(defaultBudget));
+  const [appliedBudget, setAppliedBudget] = useState<number>(defaultBudget);
+  const activeBudget = appliedBudget > 0 ? appliedBudget : defaultBudget;
+
+  useEffect(() => {
+    const initial = budgetPerPortion ?? SPPG_BUDGET_PER_PORSI[level];
+    setBudgetDraft(String(Math.round(initial)));
+    setAppliedBudget(initial);
+  }, [budgetPerPortion, level, schoolId, groupId]);
+
+  const terapkanBudget = (value: number) => {
+    const bulat = Math.round(value);
+    if (!Number.isFinite(bulat) || bulat <= 0) return;
+    setBudgetDraft(String(bulat));
+    setAppliedBudget(bulat);
+    if (schoolId) {
+      setContext({ rows, label, budgetPerPortion: bulat, schoolId, groupId });
+    }
+  };
 
   const recommendation = useSppgPlan(
     schoolId && group
@@ -276,7 +300,7 @@ export function SppgMealPlanner() {
             {
               level,
               studentCount,
-              budgetPerPortion,
+              budgetPerPortion: activeBudget,
             },
           ],
         }
@@ -372,6 +396,41 @@ export function SppgMealPlanner() {
             <span>{studentCount} porsi per hari distribusi</span>
           </p>
         ) : null}
+        {group ? (
+          <div className="mt-4 rounded-xl border border-stone-200/70 p-3 dark:border-stone-800">
+            <div className="grid gap-3 sm:grid-cols-[minmax(0,18rem)_auto] sm:items-end">
+              <div className="space-y-1.5">
+                <Label htmlFor="sppg-planner-budget">Batas anggaran per porsi</Label>
+                <RupiahInput
+                  id="sppg-planner-budget"
+                  value={budgetDraft}
+                  onChange={setBudgetDraft}
+                  placeholder={String(defaultBudget)}
+                />
+              </div>
+              <Button
+                intent="secondary"
+                onClick={() => terapkanBudget(Number(budgetDraft))}
+                disabled={!budgetDraft || Number(budgetDraft) <= 0 || Number(budgetDraft) === activeBudget}
+              >
+                Terapkan anggaran
+              </Button>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-stone-500">
+              Dipakai untuk menghitung rekomendasi dan membandingkan biaya paket.{" "}
+              {schoolId ? (
+                <ButtonLink
+                  href={`/sppg/schools/${schoolId}`}
+                  intent="ghost"
+                  size="sm"
+                  className="h-auto min-h-0 px-1 py-0 align-baseline text-xs font-semibold text-brand-700"
+                >
+                  Ubah permanen di Data Sekolah
+                </ButtonLink>
+              ) : null}
+            </p>
+          </div>
+        ) : null}
       </GlassCard>
 
       {!schoolId || !group ? (
@@ -446,10 +505,32 @@ export function SppgMealPlanner() {
                 <span>
                   Rekomendasi otomatis belum bisa disusun untuk kelompok ini.
                   {recommendation.data.reason ? ` ${recommendation.data.reason}.` : ""}{" "}
-                  {recommendation.data.warnings.join(" ")} Atur batas anggaran kelompok di halaman
-                  Data Sekolah, atau pilih komponen secara manual di bawah.
+                  {recommendation.data.warnings.join(" ")} Atur batas anggaran per porsi di atas,
+                  atau pilih komponen secara manual di bawah.
                 </span>
               </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {recommended?.minimumBudget ? (
+                  <Button
+                    size="sm"
+                    intent="secondary"
+                    className="min-h-10"
+                    onClick={() => terapkanBudget(recommended.minimumBudget ?? activeBudget)}
+                  >
+                    Pakai anggaran minimum {formatRupiah(Math.ceil(recommended.minimumBudget))}
+                  </Button>
+                ) : null}
+                {schoolId ? (
+                  <ButtonLink
+                    href={`/sppg/schools/${schoolId}`}
+                    size="sm"
+                    intent="outline"
+                    className="min-h-10"
+                  >
+                    Atur Pagu di Data Sekolah
+                  </ButtonLink>
+                ) : null}
+              </div>
             </GlassCard>
           ) : recommended && !recommended.withinBudget ? (
             <GlassCard tone="subtle" className="border-harvest-300/60 p-4">
@@ -471,7 +552,7 @@ export function SppgMealPlanner() {
                 servingTime={servingTime}
                 entries={byDay[day]}
                 studentCount={studentCount}
-                budgetPerPortion={budgetPerPortion}
+                budgetPerPortion={activeBudget}
                 targetKcal={recommended?.targetKcal ?? 0}
                 targetProtein={recommended?.targetProtein ?? 0}
                 busy={isBusy}

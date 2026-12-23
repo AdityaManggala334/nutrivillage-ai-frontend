@@ -104,10 +104,10 @@ async function fetchWithRetry(
     }
 
     if (response && !RETRYABLE_STATUS.has(response.status)) return response;
-    // 429 dari pembatas laju login/registrasi adalah pesan yang harus dibaca
-    // pengguna sekarang; mengulanginya diam-diam hanya menyembunyikan penyebab
-    // dan menambah beban saat server sedang membatasi permintaan.
-    if (response?.status === 429 && /\/auth\/(login|register)$/.test(url)) return response;
+    // 429 dari pembatas laju login/registrasi atau kuota generate adalah pesan
+    // yang harus dibaca pengguna sekarang; mengulanginya diam-diam hanya
+    // menyembunyikan penyebab dan menambah beban saat server membatasi akses.
+    if (response?.status === 429 && (/\/auth\/(login|register)$/.test(url) || /\/recommendations\//.test(url))) return response;
     if (response && attempt === FETCH_ATTEMPTS) return response;
 
     const wait =
@@ -1681,6 +1681,7 @@ export interface BackendSppgGroup {
   readonly ringkas: BackendMealSummary | null;
   readonly biaya_batch: number;
   readonly anggaran_batch: number;
+  readonly minimum_dibutuhkan?: number | null;
   readonly status?: string;
 }
 

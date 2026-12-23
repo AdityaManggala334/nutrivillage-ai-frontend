@@ -17,6 +17,7 @@ import { useSppgStore } from "@/stores/sppg-store";
 export function SppgContextSelector() {
   const { data: schools, isPending, isError, error } = useSchools();
   const setContext = useSppgStore((state) => state.setContext);
+  const budgetAktif = useSppgStore((state) => state.budgetPerPortion);
 
   const [schoolId, setSchoolId] = useState<number | null>(null);
   const [groupId, setGroupId] = useState<number | null>(null);
@@ -153,9 +154,11 @@ export function SppgContextSelector() {
         {selectedGroup ? (
           <p className="text-xs text-stone-500">
             {selectedGroup.studentCount} siswa
-            {selectedGroup.budgetPerPortion
-              ? ` • batas ${formatRupiah(selectedGroup.budgetPerPortion)} /porsi`
-              : " • batas anggaran per kelompok belum diatur"}
+            {budgetAktif != null
+              ? ` • batas ${formatRupiah(budgetAktif)} /porsi`
+              : selectedGroup.budgetPerPortion
+                ? ` • batas ${formatRupiah(selectedGroup.budgetPerPortion)} /porsi`
+                : " • batas anggaran per kelompok belum diatur"}
           </p>
         ) : null}
       </div>
