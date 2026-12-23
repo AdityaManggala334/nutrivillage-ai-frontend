@@ -34,5 +34,8 @@ venv/
 *.sqlite3
 !Dokument/GITHUB_RELEASE/database_backup/nv_demo_sanitized_*.db
 
+# Data mock katalog backend (tidak diikutsertakan)
+backend/app/db/seed_catalog.py
+
 # Log sementara
 *.log

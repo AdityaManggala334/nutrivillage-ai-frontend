@@ -37,3 +37,11 @@
 2. **Dataset:** README final menyebut `04c_katalog_hidangan_final.csv` tetapi file tidak ada di folder dataset; dataset tidak diubah tanpa persetujuan.
 3. **Snapshot skema:** `backend/db/schema.sql` berisi 35 `CREATE TABLE` sedangkan database SQLite aktif 51 tabel; snapshot tidak disinkronkan dalam rilis ini.
 4. **Repository backend terpisah:** remote `nutrivillage-ai-backend` tidak di-push dalam tugas ini karena target hanya `nutrivillage-ai-frontend`; kode backend terbaru sudah disertakan di folder `backend/` repository target.
+
+## Pembaruan lanjutan — penghapusan data mock
+
+- `seed_catalog.py` (katalog mock aplikasi web: resep/bahan/harga/contoh konten) dihapus dari folder `backend/` pada kedua repository.
+- Data acuan wajib (3 wilayah + 4 bobot SAW) dipindah ke `app/db/seed_reference.py` agar `scripts/init_db.py` tetap berfungsi tanpa katalog mock.
+- `SEED_CONTENT` dihapus dari konfigurasi/env contoh; data katalog diisi lewat script import dataset final.
+- Fixture test (`tests/fixtures/saw_baseline.json`, `saw_golden.json`) tetap disertakan karena merupakan bagian suite pengujian, bukan data runtime aplikasi.
+
