@@ -60,6 +60,7 @@ export function SppgMenuActions({
   const school = (schoolsQuery.data ?? []).find((item) => String(item.id) === schoolId);
   const group = school?.groups.find((item) => item.level === level) ?? null;
   const siapPaket = Boolean(school && group);
+  const effectiveBudget = budgetPerPortion ?? group?.budgetPerPortion ?? null;
 
   const assign = useAssignMealMutation(DEFAULT_WEEK_ID);
   const shopping = useGenerateShoppingListMutation(DEFAULT_WEEK_ID, {
@@ -131,29 +132,27 @@ export function SppgMenuActions({
         <ShoppingCart className="size-4" aria-hidden="true" /> Hitung Daftar Belanja Kelompok
       </Button>
 
-      <div className="space-y-4 rounded-xl border border-stone-200 bg-stone-50 p-5 dark:border-stone-800 dark:bg-stone-900/60">
+      <div className="space-y-4 rounded-xl border border-stone-200 bg-stone-200 p-4 shadow-sm dark:border-stone-700 dark:bg-stone-800">
         <p className="flex items-center gap-2 text-sm font-medium text-stone-700 dark:text-stone-200">
           <CalendarPlus className="size-4 text-brand-600" aria-hidden="true" />
           Tambahkan ke Paket Kelompok
         </p>
-        <div className="space-y-3">
-          <div className="flex items-center justify-between gap-4">
-            <Label htmlFor="sppg-assign-day" className="shrink-0">
-              Hari
-            </Label>
-            <Select
-              id="sppg-assign-day"
-              value={day}
-              onChange={(event) => setDay(event.target.value as DayOfWeek)}
-              className="h-10 w-36 shrink-0 sm:w-40"
-            >
-              {DAYS.filter((option) => option !== "minggu").map((option) => (
-                <option key={option} value={option}>
-                  {DAY_LABELS[option]}
-                </option>
-              ))}
-            </Select>
-          </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="sppg-assign-day" className="block">
+            Hari distribusi
+          </Label>
+          <Select
+            id="sppg-assign-day"
+            value={day}
+            onChange={(event) => setDay(event.target.value as DayOfWeek)}
+            className="h-10 w-full bg-white dark:bg-stone-900"
+          >
+            {DAYS.filter((option) => option !== "minggu").map((option) => (
+              <option key={option} value={option}>
+                {DAY_LABELS[option]}
+              </option>
+            ))}
+          </Select>
           <p className="text-xs text-stone-500">
             Waktu sajian mengikuti jenjang ({SERVING_TIME_LABELS[servingTimeOf(level)]}), bukan
             dipilih manual.
@@ -164,13 +163,14 @@ export function SppgMenuActions({
         </Button>
       </div>
 
-      <p className="text-xs text-stone-500">
-        Biaya menu ini {formatRupiah(costPerPortion)}{" "}
-        {budgetPerPortion != null
-          ? `dari pagu ${formatRupiah(budgetPerPortion)} per porsi`
-          : group?.budgetPerPortion != null
-            ? `dari pagu ${formatRupiah(group.budgetPerPortion)} per porsi`
-            : "— pagu kelompok belum diatur"}
+      <p className="border-t border-slate-100 pt-3 text-xs font-semibold text-slate-800 dark:border-slate-800 dark:text-slate-100">
+        Biaya menu:{" "}
+        <span className="text-emerald-600 dark:text-emerald-400">
+          {formatRupiah(costPerPortion)} / Porsi
+        </span>
+        {effectiveBudget != null
+          ? ` dari pagu ${formatRupiah(effectiveBudget)} / porsi`
+          : " — pagu kelompok belum diatur"}
         {component ? ` · ${SPPG_COMPONENT_LABELS[component]}` : ""}.
       </p>
 
