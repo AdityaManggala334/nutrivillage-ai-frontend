@@ -60,5 +60,5 @@ Status penting Stage 5B.3.23/5B.3.24 tetap ada:
 
 ## Catatan skema/migrasi
 
-- `backend/db/schema.sql` adalah snapshot DDL MySQL yang berisi 35 `CREATE TABLE`; database SQLite aktif berisi 51 tabel aplikasi. Perbedaan ini dicatat sebagai temuan audit (model/skema aktif lebih lengkap daripada snapshot dokumentasi), bukan diubah dalam rilis ini.
+- `backend/db/schema.sql` awalnya snapshot DDL MySQL 35 `CREATE TABLE`, sedangkan database SQLite aktif berisi 51 tabel aplikasi. Pada pembaruan lanjutan, `schema.sql` sudah diregenerasi dari model SQLAlchemy menjadi 51 tabel dan beberapa panjang kolom teks disesuaikan untuk MySQL/TiDB.
 - Tidak ada migrasi yang dijalankan terhadap database aktif selama rilis ini.

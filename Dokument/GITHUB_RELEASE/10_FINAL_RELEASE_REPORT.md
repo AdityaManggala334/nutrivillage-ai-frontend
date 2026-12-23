@@ -45,3 +45,9 @@
 - `SEED_CONTENT` dihapus dari konfigurasi/env contoh; data katalog diisi lewat script import dataset final.
 - Fixture test (`tests/fixtures/saw_baseline.json`, `saw_golden.json`) tetap disertakan karena merupakan bagian suite pengujian, bukan data runtime aplikasi.
 
+### Pembaruan TiDB Cloud & skema
+
+- `backend/db/schema.sql` diregenerasi dari model menjadi 51 tabel.
+- Tujuh kolom teks dataset diperlebar agar cocok dengan nilai CSV di MySQL/TiDB: `recipes.status_kualitas_resep_final`, `recipes.yield_status`, `final_ingredient_attributes.status_kondisi_kandidat`, `final_ingredient_attributes.status_satuan`, `final_ingredient_attributes.status_lokal`, `local_production_records.mapping_status`, `allergen_final_evidence.component_status`.
+- TiDB Cloud berhasil dimigrasikan additive ke 51 tabel + diimpor dataset final (73 bahan, 120 resep, 625 relasi resep, 1.314 status gizi, 73 harga, 79 bukti alergen, 74 bukti musim, 10 produksi lokal) dan data harga pasar (105 harga bahan, 7 vendor, 138 menu, 138 observasi). Data lama (24 user, 57 resep, 88 bahan, 29 meal plan, 68 rekomendasi) dipertahankan; backup pra-migrasi disimpan lokal dan tidak diunggah.
+- Status kelayakan resep final di TiDB mengikuti dataset asli (109 QUARANTINED, 8 DISPLAY_ONLY, 3 DEVELOPMENT_CALCULATION); mode `DEMO_FORCE_VERIFY_5B324` tidak dijalankan di TiDB Cloud.
