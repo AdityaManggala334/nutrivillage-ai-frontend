@@ -13,9 +13,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
-backend/.env
-backend/.env.*
-!backend/.env.example
 web-next/.env
 web-next/.env.*
 !web-next/.env.example
@@ -33,9 +30,6 @@ venv/
 *.sqlite
 *.sqlite3
 !Dokument/GITHUB_RELEASE/database_backup/nv_demo_sanitized_*.db
-
-# Data mock katalog backend (tidak diikutsertakan)
-backend/app/db/seed_catalog.py
 
 # Log sementara
 *.log
