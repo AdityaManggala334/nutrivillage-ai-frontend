@@ -57,6 +57,9 @@ export function SppgPlanExplanation({ plan, group }: Props) {
     mutationFn: async () => {
       if (!group && groups.length === 0) throw new Error("Tidak ada kelompok untuk dijelaskan.");
       const utama = groups[0]!;
+      const kualitas = group
+        ? utama.nutritionQuality
+        : groups.find((item) => item.nutritionQuality)?.nutritionQuality;
       const body = group
         ? {
             n_waktu_makan: 1,
@@ -69,6 +72,7 @@ export function SppgPlanExplanation({ plan, group }: Props) {
             daftar_menu: utama.items.map(
               (item) => `${SPPG_COMPONENT_LABELS[item.slot as SppgComponent] ?? item.slot}: ${item.name}`,
             ),
+            ...(kualitas ? { kualitas_gizi: kualitas } : {}),
           }
         : {
             n_waktu_makan: 1,
@@ -82,6 +86,7 @@ export function SppgPlanExplanation({ plan, group }: Props) {
                 ),
               ),
             ].slice(0, 6),
+            ...(kualitas ? { kualitas_gizi: kualitas } : {}),
           };
       const response = await fetch("/api/ai/explain-plan", {
         method: "POST",

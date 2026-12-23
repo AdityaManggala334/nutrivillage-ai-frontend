@@ -1,0 +1,13 @@
+komponen,dampak_desain,perlu_perubahan_kode_sekarang,status_tahap_ini,risiko,catatan
+Dataset FINAL/FINAL_UJI,Tidak diubah; tidak memuat harga siap santap,TIDAK,TIDAK BERUBAH,Rendah,"Data harga siap santap adalah domain runtime baru, bukan bagian dataset bahan"
+Database aktif,Tidak ada migration/INSERT/UPDATE/DELETE di stage ini,TIDAK,TIDAK BERUBAH,Rendah,Implementasi butuh approval migration aditif
+Backend FastAPI,Router/service/skema baru terpisah (market) pada tahap implementasi,TIDAK,DESAIN SAJA,Sedang,"Tidak menyentuh recipe_quality.py, recipe cost, recommender"
+Frontend Next.js,Section/komponen baru terpisah; opsi halaman terpisah,TIDAK,DESAIN SAJA,Rendah,meal-plan-results.tsx dilindungi; tidak disentuh
+API existing,Tidak berubah; endpoint market baru aditif,TIDAK,DESAIN SAJA,Rendah,Tidak mengubah kontrak recipes/recommendations
+Mesin SAW,Tidak memakai harga siap santap,TIDAK,TIDAK BERUBAH,Tinggi bila dilanggar,DISPLAY_ONLY; dilarang jadi input bobot/skor/kelayakan
+Perhitungan biaya resep,Tetap dari harga bahan + komposisi resep,TIDAK,TIDAK BERUBAH,Tinggi bila dicampur,Dua konsep terpisah: biaya masak sendiri vs harga beli
+Meal Planner,Tidak memakai harga siap santap,TIDAK,TIDAK BERUBAH,Rendah,Anggaran porsi tetap berbasis biaya resep
+Shopping List,Tetap daftar bahan; tidak menambah item harga siap santap,TIDAK,TIDAK BERUBAH,Rendah,Tidak ada perubahan alur belanja
+Data Quality UI,Panel kualitas bahan tidak diubah; label status market terpisah,TIDAK,DESAIN SAJA,Rendah,Jangan mencampur badge harga bahan dengan market price
+Role masyarakat umum,Baca info harga siap santap sesuai status tampil (VERIFIED/REVIEWED/EXPIRED berlabel),TIDAK,DESAIN SAJA,Rendah,Tanpa data pribadi penyedia
+Role Petugas SPPG,Disarankan baca-saja pada rilis awal; menulis hanya bila disetujui,TIDAK,DESAIN SAJA,Sedang,Perlu keputusan RBAC (DEC-05)

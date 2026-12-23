@@ -1,0 +1,363 @@
+quarantine_id,jenis_entitas,id_resep,id_hidangan,nama_hidangan,id_bahan,nama_bahan,jumlah_bahan,satuan,alasan_karantina,kategori_karantina,prioritas,tindakan,perlu_verifikasi_manusia
+RQ0001,komponen,R_K01,K01,Nasi Putih,BP0073,Air,110.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0002,komponen,R_K02,K02,Nasi Merah,BP0073,Air,110.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0003,komponen,R_K03,K03,Nasi Jagung Campur,BP0073,Air,130.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0004,komponen,R_K04,K04,Nasi Uduk Gurih,BP0032,Santan dengan air,35.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0005,komponen,R_K04,K04,Nasi Uduk Gurih,BP0055,Daun salam,0.5,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0006,komponen,R_K04,K04,Nasi Uduk Gurih,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0007,komponen,R_K05,K05,Nasi Kuning Rempah,BP0064,Serai,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0008,komponen,R_K05,K05,Nasi Kuning Rempah,BP0032,Santan dengan air,20.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0009,komponen,R_K05,K05,Nasi Kuning Rempah,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0010,komponen,R_K06,K06,Butter Rice / Nasi Mentega Jagung,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0011,komponen,R_K06,K06,Butter Rice / Nasi Mentega Jagung,BP0037,Jagung muda,20.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0012,komponen,R_K06,K06,Butter Rice / Nasi Mentega Jagung,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0013,komponen,R_K08,K08,Nasi Mentai Ayam Panggang,BP0030,Kecap,5.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0014,komponen,R_K09,K09,Kentang Kukus / Rebus,BP0041,Kentang,180.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0015,komponen,R_K09,K09,Kentang Kukus / Rebus,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0016,komponen,R_K10,K10,Mashed Potato,BP0041,Kentang,160.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0017,komponen,R_K10,K10,Mashed Potato,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0018,komponen,R_K10,K10,Mashed Potato,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0019,komponen,R_K11,K11,Singkong Rebus / Tiwul Kukus Gurih,BP0073,Air,120.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0020,komponen,R_K11,K11,Singkong Rebus / Tiwul Kukus Gurih,BP0040,Kelapa parut,5.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0021,komponen,R_K12,K12,Macaroni Schotel Ubi & Ayam,BP0044,Mie telur,55.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0022,komponen,R_H01,H01,Ayam Ungkep Goreng Lengkuas,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0023,komponen,R_H01,H01,Ayam Ungkep Goreng Lengkuas,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0024,komponen,R_H02,H02,Ayam Panggang Bumbu Rujak,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0025,komponen,R_H02,H02,Ayam Panggang Bumbu Rujak,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0026,komponen,R_H03,H03,Ayam Bakar Madu Kecap,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0027,komponen,R_H03,H03,Ayam Bakar Madu Kecap,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0028,komponen,R_H04,H04,Chicken Katsu Renyah,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0029,komponen,R_H04,H04,Chicken Katsu Renyah,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0030,komponen,R_H05,H05,Chicken Crumble,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0031,komponen,R_H05,H05,Chicken Crumble,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0032,komponen,R_H06,H06,Chicken Karaage,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0033,komponen,R_H06,H06,Chicken Karaage,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0034,komponen,R_H07,H07,Chicken Popcorn Crispy,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0035,komponen,R_H07,H07,Chicken Popcorn Crispy,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0036,komponen,R_H08,H08,Chicken Teriyaki Bowl Topping,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0037,komponen,R_H08,H08,Chicken Teriyaki Bowl Topping,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0038,komponen,R_H09,H09,Chicken Blackpepper,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0039,komponen,R_H09,H09,Chicken Blackpepper,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0040,komponen,R_H10,H10,Chicken Steak Saus Jamur,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0041,komponen,R_H10,H10,Chicken Steak Saus Jamur,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0042,komponen,R_H11,H11,Chicken Gordon Bleu Mini,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0043,komponen,R_H11,H11,Chicken Gordon Bleu Mini,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0044,komponen,R_H12,H12,Rolade Ayam Kukus Sayur,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0045,komponen,R_H12,H12,Rolade Ayam Kukus Sayur,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0046,komponen,R_H13,H13,Nugget Ayam Wortel Homemade,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0047,komponen,R_H13,H13,Nugget Ayam Wortel Homemade,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0048,komponen,R_H14,H14,Garang Asem Ayam,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0049,komponen,R_H14,H14,Garang Asem Ayam,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0050,komponen,R_H15,H15,Telur Dadar Padang Tebal,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0051,komponen,R_H15,H15,Telur Dadar Padang Tebal,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0052,komponen,R_H16,H16,Telur Rebus Bumbu Bali,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0053,komponen,R_H16,H16,Telur Rebus Bumbu Bali,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0054,komponen,R_H17,H17,Scrambled Egg Creamy,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0055,komponen,R_H17,H17,Scrambled Egg Creamy,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0056,komponen,R_H18,H18,Semur Telur Bulat,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0057,komponen,R_H18,H18,Semur Telur Bulat,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0058,komponen,R_H19,H19,Korean Egg Roll,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0059,komponen,R_H19,H19,Korean Egg Roll,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0060,komponen,R_H20,H20,Fuyunghai Telur Sayur,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0061,komponen,R_H20,H20,Fuyunghai Telur Sayur,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0062,komponen,R_H21,H21,Scotch Egg,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0063,komponen,R_H21,H21,Scotch Egg,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0064,komponen,R_H22,H22,Omelet Telur Bayam Keju,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0065,komponen,R_H22,H22,Omelet Telur Bayam Keju,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0066,komponen,R_H23,H23,Shakshuka,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0067,komponen,R_H23,H23,Shakshuka,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0068,komponen,R_H24,H24,Lele Goreng Krispi,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0069,komponen,R_H24,H24,Lele Goreng Krispi,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0070,komponen,R_H25,H25,Fish & Chips Lokal (Fillet Patin / Lele Krispi),BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0071,komponen,R_H25,H25,Fish & Chips Lokal (Fillet Patin / Lele Krispi),BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0072,komponen,R_H26,H26,Mangut Lele Kuah Encer,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0073,komponen,R_H26,H26,Mangut Lele Kuah Encer,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0074,komponen,R_H27,H27,Pepes Ikan Nila Kemangi,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0075,komponen,R_H27,H27,Pepes Ikan Nila Kemangi,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0076,komponen,R_H28,H28,Fish Finger / Stik Ikan Nila Renyah,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0077,komponen,R_H28,H28,Fish Finger / Stik Ikan Nila Renyah,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0078,komponen,R_H29,H29,Pesmol Ikan Nila Bumbu Kuning,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0079,komponen,R_H29,H29,Pesmol Ikan Nila Bumbu Kuning,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0080,komponen,R_H30,H30,Sup Ikan Patin Kuah Bening,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0081,komponen,R_H30,H30,Sup Ikan Patin Kuah Bening,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0082,komponen,R_H31,H31,Ikan Patin Panggang Saus Lemon,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0083,komponen,R_H31,H31,Ikan Patin Panggang Saus Lemon,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0084,komponen,R_H32,H32,Pindang Ikan Gurame / Patin Segar,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0085,komponen,R_H32,H32,Pindang Ikan Gurame / Patin Segar,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0086,komponen,R_H33,H33,Daging Cincang Tumis Buncis,BP0030,Kecap,6.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0087,komponen,R_H33,H33,Daging Cincang Tumis Buncis,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0088,komponen,R_H33,H33,Daging Cincang Tumis Buncis,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0089,komponen,R_H34,H34,Semur Daging Sapi Kentang,BP0030,Kecap,6.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0090,komponen,R_H34,H34,Semur Daging Sapi Kentang,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0091,komponen,R_H34,H34,Semur Daging Sapi Kentang,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0092,komponen,R_H34,H34,Semur Daging Sapi Kentang,BP0041,Kentang,20.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0093,komponen,R_H35,H35,Meatball Swedia,BP0030,Kecap,6.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0094,komponen,R_H35,H35,Meatball Swedia,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0095,komponen,R_H35,H35,Meatball Swedia,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0096,komponen,R_H36,H36,Beef Teriyaki,BP0030,Kecap,6.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0097,komponen,R_H36,H36,Beef Teriyaki,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0098,komponen,R_H36,H36,Beef Teriyaki,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0099,komponen,R_H37,H37,Beef Bulgogi,BP0030,Kecap,6.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0100,komponen,R_H37,H37,Beef Bulgogi,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0101,komponen,R_H37,H37,Beef Bulgogi,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0102,komponen,R_H38,H38,Beef Patty / Burger Steak Homemade,BP0030,Kecap,6.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0103,komponen,R_H38,H38,Beef Patty / Burger Steak Homemade,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0104,komponen,R_H38,H38,Beef Patty / Burger Steak Homemade,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0105,komponen,R_N01,N01,Tempe Mendoan,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0106,komponen,R_N01,N01,Tempe Mendoan,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0107,komponen,R_N02,N02,Tempe Bacem Manis,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0108,komponen,R_N02,N02,Tempe Bacem Manis,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0109,komponen,R_N03,N03,Tempe Katsu Saus Barbeque,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0110,komponen,R_N03,N03,Tempe Katsu Saus Barbeque,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0111,komponen,R_N04,N04,Tempe Orek Basah Kecap,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0112,komponen,R_N04,N04,Tempe Orek Basah Kecap,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0113,komponen,R_N05,N05,Kering Tempe Kacang,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0114,komponen,R_N05,N05,Kering Tempe Kacang,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0115,komponen,R_N06,N06,Tempe Steak Saus Lada Hitam,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0116,komponen,R_N06,N06,Tempe Steak Saus Lada Hitam,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0117,komponen,R_N07,N07,Nugget Tempe Sayuran,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0118,komponen,R_N07,N07,Nugget Tempe Sayuran,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0119,komponen,R_N08,N08,Tempe Marinasi Ketumbar,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0120,komponen,R_N08,N08,Tempe Marinasi Ketumbar,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0121,komponen,R_N09,N09,Tahu Putih Goreng Bawang,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0122,komponen,R_N09,N09,Tahu Putih Goreng Bawang,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0123,komponen,R_N10,N10,Tahu Bacem,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0124,komponen,R_N10,N10,Tahu Bacem,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0125,komponen,R_N11,N11,Tahu Walik Isi Ayam,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0126,komponen,R_N11,N11,Tahu Walik Isi Ayam,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0127,komponen,R_N12,N12,Pepes Tahu Kemangi Jamur,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0128,komponen,R_N12,N12,Pepes Tahu Kemangi Jamur,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0129,komponen,R_N13,N13,Perkedel Tahu Wortel,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0130,komponen,R_N13,N13,Perkedel Tahu Wortel,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0131,komponen,R_N14,N14,Tahu Sutra Saus Tiram,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0132,komponen,R_N14,N14,Tahu Sutra Saus Tiram,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0133,komponen,R_N15,N15,Tofu Crispy Garam Lada,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0134,komponen,R_N15,N15,Tofu Crispy Garam Lada,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0135,komponen,R_N16,N16,Mapo Tofu Versi Ramah Anak (Tidak Pedas),BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0136,komponen,R_N16,N16,Mapo Tofu Versi Ramah Anak (Tidak Pedas),BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0137,komponen,R_N17,N17,Tahu Pong Krispi,BP0033,Minyak kelapa sawit,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0138,komponen,R_N17,N17,Tahu Pong Krispi,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0139,komponen,R_N18,N18,Botok Tempe Kelapa Muda,BP0040,Kelapa parut,15.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0140,komponen,R_N19,N19,Kolak / Bubur Kacang Hijau Tanpa Santan Berat,BP0057,Gula pasir,10.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0141,komponen,R_N19,N19,Kolak / Bubur Kacang Hijau Tanpa Santan Berat,BP0032,Santan dengan air,15.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0142,komponen,R_N19,N19,Kolak / Bubur Kacang Hijau Tanpa Santan Berat,BP0073,Air,100.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0143,komponen,R_N20,N20,Dadar Jagung Manis,BP0037,Jagung muda,70.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0144,komponen,R_N20,N20,Dadar Jagung Manis,BP0033,Minyak kelapa sawit,4.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0145,komponen,R_S01,S01,Sayur Pecel Madiun,BP0052,Cabai,2.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0146,komponen,R_S01,S01,Sayur Pecel Madiun,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0147,komponen,R_S01,S01,Sayur Pecel Madiun,BP0073,Air,20.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0148,komponen,R_S02,S02,Sayur Bening Bayam Jagung,BP0037,Jagung muda,20.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0149,komponen,R_S02,S02,Sayur Bening Bayam Jagung,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0150,komponen,R_S02,S02,Sayur Bening Bayam Jagung,BP0073,Air,100.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0151,komponen,R_S03,S03,Sayur Bening Daun Katuk,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0152,komponen,R_S03,S03,Sayur Bening Daun Katuk,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0153,komponen,R_S03,S03,Sayur Bening Daun Katuk,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0154,komponen,R_S04,S04,Sayur Bening Oyong Soun,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0155,komponen,R_S04,S04,Sayur Bening Oyong Soun,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0156,komponen,R_S04,S04,Sayur Bening Oyong Soun,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0157,komponen,R_S05,S05,Sayur Asem Segar,BP0037,Jagung muda,20.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0158,komponen,R_S05,S05,Sayur Asem Segar,BP0050,Asam jawa,2.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0159,komponen,R_S05,S05,Sayur Asem Segar,BP0052,Cabai,1.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0160,komponen,R_S05,S05,Sayur Asem Segar,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0161,komponen,R_S05,S05,Sayur Asem Segar,BP0073,Air,100.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0162,komponen,R_S06,S06,Sayur Sop Ayam Sayuran,BP0041,Kentang,25.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0163,komponen,R_S06,S06,Sayur Sop Ayam Sayuran,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0164,komponen,R_S06,S06,Sayur Sop Ayam Sayuran,BP0073,Air,100.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0165,komponen,R_S07,S07,Cream Soup Jagung & Ayam,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0166,komponen,R_S07,S07,Cream Soup Jagung & Ayam,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0167,komponen,R_S07,S07,Cream Soup Jagung & Ayam,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0168,komponen,R_S08,S08,Sup Tomat Krim Sehat,BP0041,Kentang,25.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0169,komponen,R_S08,S08,Sup Tomat Krim Sehat,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0170,komponen,R_S08,S08,Sup Tomat Krim Sehat,BP0073,Air,100.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0171,komponen,R_S09,S09,Sup Kacang Hijau / Kacang Merah Sayur,BP0041,Kentang,25.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0172,komponen,R_S09,S09,Sup Kacang Hijau / Kacang Merah Sayur,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0173,komponen,R_S09,S09,Sup Kacang Hijau / Kacang Merah Sayur,BP0073,Air,100.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0174,komponen,R_S10,S10,Sayur Lodeh Labu Siam,BP0032,Santan dengan air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0175,komponen,R_S10,S10,Sayur Lodeh Labu Siam,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0176,komponen,R_S10,S10,Sayur Lodeh Labu Siam,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0177,komponen,R_S11,S11,Sayur Lodeh Terong Ungu,BP0032,Santan dengan air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0178,komponen,R_S11,S11,Sayur Lodeh Terong Ungu,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0179,komponen,R_S11,S11,Sayur Lodeh Terong Ungu,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0180,komponen,R_S12,S12,Sayur Bobor Bayam,BP0037,Jagung muda,20.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0181,komponen,R_S12,S12,Sayur Bobor Bayam,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0182,komponen,R_S12,S12,Sayur Bobor Bayam,BP0073,Air,100.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0183,komponen,R_S13,S13,Sayur Bobor Daun Singkong,BP0032,Santan dengan air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0184,komponen,R_S13,S13,Sayur Bobor Daun Singkong,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0185,komponen,R_S13,S13,Sayur Bobor Daun Singkong,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0186,komponen,R_S14,S14,Urap Sayuran Kelapa,BP0040,Kelapa parut,20.0,g,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0187,komponen,R_S14,S14,Urap Sayuran Kelapa,BP0061,Kencur,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0188,komponen,R_S14,S14,Urap Sayuran Kelapa,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0189,komponen,R_S15,S15,Capcay Kuah Sayuran,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0190,komponen,R_S15,S15,Capcay Kuah Sayuran,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0191,komponen,R_S15,S15,Capcay Kuah Sayuran,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0192,komponen,R_S16,S16,"Tumis Pelangi (Wortel, Buncis, Jagung)",BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0193,komponen,R_S16,S16,"Tumis Pelangi (Wortel, Buncis, Jagung)",BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0194,komponen,R_S16,S16,"Tumis Pelangi (Wortel, Buncis, Jagung)",BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0195,komponen,R_S17,S17,Buncis & Wortel Tumis Mentega,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0196,komponen,R_S17,S17,Buncis & Wortel Tumis Mentega,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0197,komponen,R_S17,S17,Buncis & Wortel Tumis Mentega,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0198,komponen,R_S18,S18,Tumis Kangkung Bawang Putih,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0199,komponen,R_S18,S18,Tumis Kangkung Bawang Putih,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0200,komponen,R_S18,S18,Tumis Kangkung Bawang Putih,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0201,komponen,R_S19,S19,Tumis Kacang Panjang Tempe,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0202,komponen,R_S19,S19,Tumis Kacang Panjang Tempe,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0203,komponen,R_S19,S19,Tumis Kacang Panjang Tempe,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0204,komponen,R_S20,S20,Tumis Labu Siam Bawang Putih,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0205,komponen,R_S20,S20,Tumis Labu Siam Bawang Putih,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0206,komponen,R_S20,S20,Tumis Labu Siam Bawang Putih,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0207,komponen,R_S21,S21,Tumis Tauge Tahu Putih,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0208,komponen,R_S21,S21,Tumis Tauge Tahu Putih,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0209,komponen,R_S21,S21,Tumis Tauge Tahu Putih,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0210,komponen,R_S22,S22,Tumis Jamur Tiram Bawang Putih,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0211,komponen,R_S22,S22,Tumis Jamur Tiram Bawang Putih,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0212,komponen,R_S22,S22,Tumis Jamur Tiram Bawang Putih,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0213,komponen,R_S23,S23,Sawi Pokcoy Saus Tiram & Jamur,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0214,komponen,R_S23,S23,Sawi Pokcoy Saus Tiram & Jamur,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0215,komponen,R_S23,S23,Sawi Pokcoy Saus Tiram & Jamur,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0216,komponen,R_S24,S24,Brokoli & Wortel Rebus Saus Wijen,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0217,komponen,R_S24,S24,Brokoli & Wortel Rebus Saus Wijen,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0218,komponen,R_S24,S24,Brokoli & Wortel Rebus Saus Wijen,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0219,komponen,R_S25,S25,Cah Brokoli Wortel Bawang Putih,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0220,komponen,R_S25,S25,Cah Brokoli Wortel Bawang Putih,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0221,komponen,R_S25,S25,Cah Brokoli Wortel Bawang Putih,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0222,komponen,R_S26,S26,Salad Sayur Segar Saus Yogurt,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0223,komponen,R_S26,S26,Salad Sayur Segar Saus Yogurt,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0224,komponen,R_S26,S26,Salad Sayur Segar Saus Yogurt,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0225,komponen,R_S27,S27,Acar Kuning Timun Wortel,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0226,komponen,R_S27,S27,Acar Kuning Timun Wortel,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0227,komponen,R_S27,S27,Acar Kuning Timun Wortel,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0228,komponen,R_S28,S28,"Lalapan Segar (Timun, Kemangi, Kubis)",BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0229,komponen,R_S28,S28,"Lalapan Segar (Timun, Kemangi, Kubis)",BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0230,komponen,R_S28,S28,"Lalapan Segar (Timun, Kemangi, Kubis)",BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0231,komponen,R_S29,S29,Sayur Nangka Muda (Gori) Santan Encer,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0232,komponen,R_S29,S29,Sayur Nangka Muda (Gori) Santan Encer,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0233,komponen,R_S29,S29,Sayur Nangka Muda (Gori) Santan Encer,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0234,komponen,R_S30,S30,Gado-Gado Sayur Rebus Bumbu Kacang,BP0033,Minyak kelapa sawit,3.0,g,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0235,komponen,R_S30,S30,Gado-Gado Sayur Rebus Bumbu Kacang,BP0056,Garam,1.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0236,komponen,R_S30,S30,Gado-Gado Sayur Rebus Bumbu Kacang,BP0073,Air,40.0,ml,kondisi_bahan_belum_diketahui,kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0237,komponen,R_B01,B01,Mangga Arumanis / Podang / Gadung,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0238,komponen,R_B03,B03,Melon Hijau / Oranye,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0239,komponen,R_B05,B05,Pepaya California / Lokal,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0240,komponen,R_B06,B06,Alpukat Mentega,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0241,komponen,R_B07,B07,Jambu Biji Merah,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0242,komponen,R_B08,B08,Rambutan Lokal,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0243,komponen,R_B09,B09,Sirsak Potong,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0244,komponen,R_B10,B10,Belimbing Manis,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0245,komponen,R_B12,B12,Jambu Air / Jambu Citra,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0246,komponen,R_B13,B13,Manggis Lokal,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0247,komponen,R_B14,B14,Kelengkeng Lokal,BP0045,Nanas,100.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0248,komponen,R_B15,B15,Buah Naga Merah / Fruit Salad Yogurt,BP0045,Nanas,40.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0249,komponen,R_M05,M05,Puding Susu Buah Lokal Madiun,BP0045,Nanas,30.0,g,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0250,komponen,R_M05,M05,Puding Susu Buah Lokal Madiun,BP0057,Gula pasir,5.0,g,kondisi_bahan_belum_diketahui,kondisi,P2,tandai_komponen_dan_resep_terkait; jangan_ubah_ID/nilai; verifikasi manusia,ya
+RQ0251,resep,R_B01,B01,Mangga Arumanis / Podang / Gadung,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0252,resep,R_B03,B03,Melon Hijau / Oranye,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0253,resep,R_B05,B05,Pepaya California / Lokal,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0254,resep,R_B06,B06,Alpukat Mentega,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0255,resep,R_B07,B07,Jambu Biji Merah,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0256,resep,R_B08,B08,Rambutan Lokal,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0257,resep,R_B09,B09,Sirsak Potong,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0258,resep,R_B10,B10,Belimbing Manis,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0259,resep,R_B12,B12,Jambu Air / Jambu Citra,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0260,resep,R_B13,B13,Manggis Lokal,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0261,resep,R_B14,B14,Kelengkeng Lokal,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0262,resep,R_B15,B15,Buah Naga Merah / Fruit Salad Yogurt,-,BP0045,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui,duplikasi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0263,resep,R_H01,H01,Ayam Ungkep Goreng Lengkuas,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0264,resep,R_H02,H02,Ayam Panggang Bumbu Rujak,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0265,resep,R_H03,H03,Ayam Bakar Madu Kecap,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0266,resep,R_H04,H04,Chicken Katsu Renyah,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0267,resep,R_H05,H05,Chicken Crumble,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0268,resep,R_H06,H06,Chicken Karaage,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0269,resep,R_H07,H07,Chicken Popcorn Crispy,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0270,resep,R_H08,H08,Chicken Teriyaki Bowl Topping,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0271,resep,R_H09,H09,Chicken Blackpepper,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0272,resep,R_H10,H10,Chicken Steak Saus Jamur,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0273,resep,R_H11,H11,Chicken Gordon Bleu Mini,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0274,resep,R_H12,H12,Rolade Ayam Kukus Sayur,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0275,resep,R_H13,H13,Nugget Ayam Wortel Homemade,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0276,resep,R_H14,H14,Garang Asem Ayam,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0277,resep,R_H15,H15,Telur Dadar Padang Tebal,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0278,resep,R_H16,H16,Telur Rebus Bumbu Bali,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0279,resep,R_H17,H17,Scrambled Egg Creamy,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0280,resep,R_H18,H18,Semur Telur Bulat,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0281,resep,R_H19,H19,Korean Egg Roll,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0282,resep,R_H20,H20,Fuyunghai Telur Sayur,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0283,resep,R_H21,H21,Scotch Egg,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0284,resep,R_H22,H22,Omelet Telur Bayam Keju,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0285,resep,R_H23,H23,Shakshuka,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0286,resep,R_H24,H24,Lele Goreng Krispi,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0287,resep,R_H25,H25,Fish & Chips Lokal (Fillet Patin / Lele Krispi),-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0288,resep,R_H26,H26,Mangut Lele Kuah Encer,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0289,resep,R_H27,H27,Pepes Ikan Nila Kemangi,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0290,resep,R_H28,H28,Fish Finger / Stik Ikan Nila Renyah,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0291,resep,R_H29,H29,Pesmol Ikan Nila Bumbu Kuning,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0292,resep,R_H30,H30,Sup Ikan Patin Kuah Bening,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0293,resep,R_H31,H31,Ikan Patin Panggang Saus Lemon,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0294,resep,R_H32,H32,Pindang Ikan Gurame / Patin Segar,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0295,resep,R_H33,H33,Daging Cincang Tumis Buncis,-,BP0030; BP0033; BP0056,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0296,resep,R_H34,H34,Semur Daging Sapi Kentang,-,BP0030; BP0033; BP0041; BP0056,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0297,resep,R_H35,H35,Meatball Swedia,-,BP0030; BP0033; BP0056,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0298,resep,R_H36,H36,Beef Teriyaki,-,BP0030; BP0033; BP0056,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0299,resep,R_H37,H37,Beef Bulgogi,-,BP0030; BP0033; BP0056,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0300,resep,R_H38,H38,Beef Patty / Burger Steak Homemade,-,BP0030; BP0033; BP0056,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0301,resep,R_K01,K01,Nasi Putih,-,BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0302,resep,R_K02,K02,Nasi Merah,-,BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0303,resep,R_K03,K03,Nasi Jagung Campur,-,BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0304,resep,R_K04,K04,Nasi Uduk Gurih,-,BP0032; BP0055; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0305,resep,R_K05,K05,Nasi Kuning Rempah,-,BP0032; BP0056; BP0064,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0306,resep,R_K06,K06,Butter Rice / Nasi Mentega Jagung,-,BP0033; BP0037; BP0056,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0307,resep,R_K08,K08,Nasi Mentai Ayam Panggang,-,BP0030,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0308,resep,R_K09,K09,Kentang Kukus / Rebus,-,BP0041; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P2,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0309,resep,R_K10,K10,Mashed Potato,-,BP0033; BP0041; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0310,resep,R_K11,K11,Singkong Rebus / Tiwul Kukus Gurih,-,BP0040; BP0073,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0311,resep,R_K12,K12,Macaroni Schotel Ubi & Ayam,-,BP0044,,,kondisi_bahan_belum_diketahui,kondisi,P2,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0312,resep,R_M05,M05,Puding Susu Buah Lokal Madiun,-,BP0045; BP0057,,,duplikasi_nanas_belum_diputuskan; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,duplikasi;kondisi;kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0313,resep,R_N01,N01,Tempe Mendoan,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0314,resep,R_N02,N02,Tempe Bacem Manis,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0315,resep,R_N03,N03,Tempe Katsu Saus Barbeque,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0316,resep,R_N04,N04,Tempe Orek Basah Kecap,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0317,resep,R_N05,N05,Kering Tempe Kacang,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0318,resep,R_N06,N06,Tempe Steak Saus Lada Hitam,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0319,resep,R_N07,N07,Nugget Tempe Sayuran,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0320,resep,R_N08,N08,Tempe Marinasi Ketumbar,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0321,resep,R_N09,N09,Tahu Putih Goreng Bawang,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0322,resep,R_N10,N10,Tahu Bacem,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0323,resep,R_N11,N11,Tahu Walik Isi Ayam,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0324,resep,R_N12,N12,Pepes Tahu Kemangi Jamur,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0325,resep,R_N13,N13,Perkedel Tahu Wortel,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0326,resep,R_N14,N14,Tahu Sutra Saus Tiram,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0327,resep,R_N15,N15,Tofu Crispy Garam Lada,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0328,resep,R_N16,N16,Mapo Tofu Versi Ramah Anak (Tidak Pedas),-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0329,resep,R_N17,N17,Tahu Pong Krispi,-,BP0033; BP0056,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0330,resep,R_N18,N18,Botok Tempe Kelapa Muda,-,BP0040,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui,identitas;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0331,resep,R_N19,N19,Kolak / Bubur Kacang Hijau Tanpa Santan Berat,-,BP0032; BP0057; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0332,resep,R_N20,N20,Dadar Jagung Manis,-,BP0033; BP0037,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0333,resep,R_S01,S01,Sayur Pecel Madiun,-,BP0052; BP0056; BP0073,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0334,resep,R_S02,S02,Sayur Bening Bayam Jagung,-,BP0037; BP0056; BP0073,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0335,resep,R_S03,S03,Sayur Bening Daun Katuk,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0336,resep,R_S04,S04,Sayur Bening Oyong Soun,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0337,resep,R_S05,S05,Sayur Asem Segar,-,BP0037; BP0050; BP0052; BP0056; BP0073,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0338,resep,R_S06,S06,Sayur Sop Ayam Sayuran,-,BP0041; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0339,resep,R_S07,S07,Cream Soup Jagung & Ayam,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0340,resep,R_S08,S08,Sup Tomat Krim Sehat,-,BP0041; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0341,resep,R_S09,S09,Sup Kacang Hijau / Kacang Merah Sayur,-,BP0041; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0342,resep,R_S10,S10,Sayur Lodeh Labu Siam,-,BP0032; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0343,resep,R_S11,S11,Sayur Lodeh Terong Ungu,-,BP0032; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0344,resep,R_S12,S12,Sayur Bobor Bayam,-,BP0037; BP0056; BP0073,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0345,resep,R_S13,S13,Sayur Bobor Daun Singkong,-,BP0032; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0346,resep,R_S14,S14,Urap Sayuran Kelapa,-,BP0040; BP0056; BP0061,,,identitas_ambigu_5b32; kondisi_bahan_belum_diketahui; kondisi_bahan_belum_diketahui,identitas;kondisi;kondisi,P0,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0347,resep,R_S15,S15,Capcay Kuah Sayuran,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0348,resep,R_S16,S16,"Tumis Pelangi (Wortel, Buncis, Jagung)",-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0349,resep,R_S17,S17,Buncis & Wortel Tumis Mentega,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0350,resep,R_S18,S18,Tumis Kangkung Bawang Putih,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0351,resep,R_S19,S19,Tumis Kacang Panjang Tempe,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0352,resep,R_S20,S20,Tumis Labu Siam Bawang Putih,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0353,resep,R_S21,S21,Tumis Tauge Tahu Putih,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0354,resep,R_S22,S22,Tumis Jamur Tiram Bawang Putih,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0355,resep,R_S23,S23,Sawi Pokcoy Saus Tiram & Jamur,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0356,resep,R_S24,S24,Brokoli & Wortel Rebus Saus Wijen,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0357,resep,R_S25,S25,Cah Brokoli Wortel Bawang Putih,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0358,resep,R_S26,S26,Salad Sayur Segar Saus Yogurt,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0359,resep,R_S27,S27,Acar Kuning Timun Wortel,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0360,resep,R_S28,S28,"Lalapan Segar (Timun, Kemangi, Kubis)",-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0361,resep,R_S29,S29,Sayur Nangka Muda (Gori) Santan Encer,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya
+RQ0362,resep,R_S30,S30,Gado-Gado Sayur Rebus Bumbu Kacang,-,BP0033; BP0056; BP0073,,,kondisi_bahan_belum_diketahui,kondisi,P1,resep_dikarantina_dari_perhitungan_gizi_biaya_andal_sampai_verifikasi,ya

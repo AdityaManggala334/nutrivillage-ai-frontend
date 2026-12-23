@@ -1,0 +1,35 @@
+table,column,type,nullable,description,rule,notes
+prices,source_name,VARCHAR(160),YA,Nama sumber harga bahan,Teks; backfill dari source,Baru 5B.3.23
+prices,source_date,DATE,YA,Tanggal harga di sumber,NULL bila tidak diketahui; bukan tanggal pengambilan,Baru
+prices,collected_at,DATETIME,YA,Waktu pengumpulan data,server/importer,Baru
+prices,original_price,"NUMERIC(14,4)",YA,Harga asli sebelum normalisasi,>0; Decimal,Baru
+prices,original_unit,VARCHAR(40),YA,Satuan asli,"mis. kg, 400 gr/dos, ikat",Baru
+prices,normalized_price,"NUMERIC(14,4)",YA,Harga per kg/liter,NULL bila tak dapat dikonversi,Baru
+prices,normalized_unit,VARCHAR(40),YA,kg atau liter,NULL bila tak dapat dikonversi,Baru
+prices,location,VARCHAR(160),YA,Lokasi sumber harga,teks,Baru
+prices,verification_status,VARCHAR(16),YA,UNVERIFIED/REVIEWED/VERIFIED/REJECTED/EXPIRED/NOT_AVAILABLE,tidak auto VERIFIED,Baru
+prices,expires_at,DATE,YA,Batas berlaku (source_date + 90 hari),NULL bila source_date NULL,Baru
+prices,normalization_note,VARCHAR(255),YA,Catatan konversi/alasan tidak dikonversi,teks,Baru
+prices,import_key,VARCHAR(120),YA,Kunci idempotensi impor,UNIQUE; NULL untuk data lama,Baru
+prices,is_active,BOOLEAN,TIDAK,Penanda aktif,default 1; nonaktif tanpa hapus,Baru
+scraped_prices,source_name/source_type/source_date/collected_at/original_price/original_unit/normalized_price/normalized_unit/location/verification_status/expires_at/normalization_note,campuran,YA,Metadata & normalisasi harga pasar,sama dengan prices,Baru 5B.3.23
+market_vendors,vendor_name,VARCHAR(160),TIDAK,Nama warung,teks asli,Baru
+market_vendors,vendor_type,VARCHAR(32),TIDAK,Kategori penjual,hanya WARUNG_MAKAN,Baru
+market_vendors,kabupaten_kota/address/location,VARCHAR,YA,Lokasi warung,teks; tidak menebak,Baru
+market_vendors,source_name/source_url/source_type/source_date/collected_at,campuran,YA/TIDAK,Sumber data,wajib source_name/source_type,Baru
+market_vendors,verification_status,VARCHAR(16),TIDAK,Status verifikasi,default UNVERIFIED,Baru
+market_vendors,is_active,BOOLEAN,TIDAK,Aktif/nonaktif,soft delete,Baru
+market_menus,vendor_menu_name,VARCHAR(200),TIDAK,Nama menu dari penjual,unik per vendor,Baru
+market_menus,standardized_menu_name,VARCHAR(120),YA,Nama standar pembanding,NULL bila tidak ada,Baru
+market_menus,menu_category,VARCHAR(32),TIDAK,9 kategori tetap,MAKANAN_LENGKAP|MAKANAN_POKOK|LAUK_HEWANI|LAUK_NABATI|SAYURAN|BUAH|MAKANAN_RINGAN|MINUMAN|OTHER,Baru
+market_menus,menu_form,VARCHAR(24),TIDAK,Bentuk menu,KOMPONEN_TUNGGAL|PAKET_LENGKAP|PAKET_SEBAGIAN|UNKNOWN,Baru
+market_menus,serving_description,VARCHAR(255),YA,Deskripsi penyajian/porsi,teks faktual,Baru
+market_menus,portion_weight_g,"NUMERIC(8,1)",YA,Berat porsi (gram) bila diukur,>0; NULL bila tidak diukur,Baru; tidak boleh 0
+market_menus,availability_status,VARCHAR(24),TIDAK,AVAILABLE/NOT_AVAILABLE/UNKNOWN,status ketersediaan menu,Baru
+market_price_observations,observed_price_idr,INTEGER,TIDAK,Harga Rupiah bulat,>0,Baru
+market_price_observations,original_price/original_unit/normalized_price/normalized_unit,NUMERIC/VARCHAR,YA,Harga asli & ternormalisasi per penyajian,tidak dikonversi ke per 100 g,Baru
+market_price_observations,source_name/source_url/source_type/source_date/collected_at/location,campuran,YA/TIDAK,Metadata sumber,source_date NULL bila tidak ada,Baru
+market_price_observations,verification_status,VARCHAR(16),TIDAK,Status verifikasi,default UNVERIFIED; EXPIRED efektif bila >90 hari,Baru
+market_price_observations,expires_at,DATE,YA,source_date + 90 hari,tidak menghapus data,Baru
+market_price_observations,import_key,VARCHAR(120),YA,Kunci idempotensi,UNIQUE,Baru
+market_price_status_history,from_status/to_status/reason/changed_by/changed_at,campuran,campuran,Histori transisi status (append-only),tidak ada delete,Baru

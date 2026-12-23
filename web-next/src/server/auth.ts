@@ -3,6 +3,10 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { SESSION_COOKIE } from "@/lib/constants";
 import {
+  DEV_JWT_SECRET,
+  jwtSecretProblem,
+} from "@/lib/jwt-secret-policy";
+import {
   UserSchema,
   type RegistrableRole,
   type User,
@@ -24,7 +28,18 @@ import {
  * melalui route `/api/profile`.
  */
 
-const JWT_SECRET = process.env.JWT_SECRET ?? "nutrivillage-dev-secret-change-me";
+function getJwtSecret(): string {
+  const raw = process.env.JWT_SECRET;
+  if (process.env.NODE_ENV !== "production") return raw?.trim() || DEV_JWT_SECRET;
+  const problem = jwtSecretProblem(raw);
+  if (problem) {
+    throw new Error(
+      `Konfigurasi produksi belum aman: JWT_SECRET ${problem}. ` +
+        "Set secret acak yang kuat dan sama dengan backend.",
+    );
+  }
+  return (raw ?? "").trim();
+}
 
 interface StoredUser {
   id: string;
@@ -83,7 +98,7 @@ function decodeJwtClaims(token: string): Record<string, unknown> | null {
   if (parts.length !== 3) return null;
   const [header, payload, signature] = parts as [string, string, string];
 
-  const expected = createHmac("sha256", JWT_SECRET)
+  const expected = createHmac("sha256", getJwtSecret())
     .update(`${header}.${payload}`)
     .digest("base64url");
 
@@ -163,7 +178,7 @@ export function createGuestSession(): AuthResult {
       exp: now + 60 * 60 * 4,
     }),
   ).toString("base64url");
-  const signature = createHmac("sha256", JWT_SECRET)
+  const signature = createHmac("sha256", getJwtSecret())
     .update(`${header}.${payload}`)
     .digest("base64url");
   const token = `${header}.${payload}.${signature}`;

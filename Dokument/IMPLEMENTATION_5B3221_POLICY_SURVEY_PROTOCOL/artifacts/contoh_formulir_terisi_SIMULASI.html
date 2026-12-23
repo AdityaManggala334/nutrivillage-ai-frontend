@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh Formulir Survei — SIMULASI</title><style>
+:root { --ink:#1c1917; --muted:#57534e; --line:#a8a29e; --soft:#f5f5f4; --brand:#0f766e; --danger:#991b1b; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink); font-family:"Segoe UI",Arial,sans-serif; font-size:12px; line-height:1.45; }
+.page { max-width:190mm; margin:0 auto; padding:12mm 10mm; }
+.top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:12px; }
+h1 { margin:0; font-size:17px; line-height:1.25; }
+h2 { margin:14px 0 6px; font-size:13px; border-bottom:1px solid var(--line); padding-bottom:2px; }
+.badge { display:inline-block; border:1px solid var(--ink); border-radius:999px; padding:2px 8px; font-weight:700; font-size:11px; }
+.small { color:var(--muted); font-size:11px; }
+.warn { background:var(--danger); color:#fff; padding:6px 10px; border-radius:6px; font-weight:700; margin-bottom:10px; }
+.note { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:6px 0 10px; font-size:11px; }
+table { width:100%; border-collapse:collapse; margin:4px 0 8px; }
+th, td { border:1px solid var(--line); padding:4px 6px; vertical-align:top; text-align:left; }
+th { background:var(--soft); font-size:11px; }
+td.field { width:28%; font-weight:600; background:#fafaf9; }
+.blank { height:20px; }
+line { display:block; border-bottom:1px solid var(--line); height:14px; margin:2px 0; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+.box { border:1px solid var(--line); border-radius:6px; padding:6px 8px; min-height:34px; }
+.check { display:inline-block; border:1px solid var(--ink); width:10px; height:10px; margin-right:3px; vertical-align:-1px; }
+.footer { margin-top:14px; border-top:1px solid var(--line); padding-top:6px; color:var(--muted); font-size:10px; }
+@media print { .page { padding:0; max-width:none; } body { font-size:11px; } }
+
+.sim-banner { background:var(--danger); color:#fff; padding:10px 12px; border-radius:8px; font-weight:800; margin-bottom:12px; }
+</style></head>
+<body><div class="page">
+  <div class="sim-banner">SIMULASI — BUKAN DATA SURVEI NYATA</div>
+  <div class="top">
+    <div><h1>Contoh Pengisian Formulir Survei — WARUNG_MAKAN</h1>
+    <div class="small">Seluruh nama, kode, angka, tanggal, dan status di halaman ini adalah contoh buatan; bukan hasil survei dan tidak boleh dimasukkan sebagai data nyata.</div></div>
+    <div class="badge">SIMULASI</div>
+  </div>
+  <div class="note">Contoh ini menunjukkan pengisian satu observasi: satu menu, satu warung, satu lokasi, satu tanggal/waktu, satu porsi, satu harga. Harga, nama, dan tanggal sintetis. Untuk kondisi tidak diketahui, field diisi NULL/kosong dan dijelaskan di notes.</div>
+  <table><tr><td class="field">observation_code</td><td>SIM-001</td></tr><tr><td class="field">survey_date / survey_time</td><td>2026-01-15 / 10:30 (SIMULASI)</td></tr><tr><td class="field">enumerator_code</td><td>ENUM-SIM-01</td></tr><tr><td class="field">observation_method</td><td>KOMBINASI</td></tr><tr><td class="field">vendor_code</td><td>VND-SIM-01</td></tr><tr><td class="field">vendor_name (opsional)</td><td>Warung Contoh Satu (SIMULASI)</td></tr><tr><td class="field">vendor_type</td><td>WARUNG_MAKAN</td></tr><tr><td class="field">kabupaten_kota</td><td>KABUPATEN_MADIUN</td></tr><tr><td class="field">kecamatan</td><td>Kecamatan Contoh (SIMULASI)</td></tr><tr><td class="field">desa_kelurahan (opsional)</td><td>Desa Contoh (SIMULASI)</td></tr><tr><td class="field">location_description (opsional)</td><td>Dekat titik kumpul contoh (SIMULASI)</td></tr><tr><td class="field">vendor_menu_name</td><td>Nasi pecel (SIMULASI)</td></tr><tr><td class="field">standardized_menu_name (opsional)</td><td>Pecel</td></tr><tr><td class="field">menu_category</td><td>MAKANAN_LENGKAP</td></tr><tr><td class="field">menu_description</td><td>Nasi dan sayur pecel contoh (SIMULASI)</td></tr><tr><td class="field">package_components (opsional)</td><td>nasi; sayur pecel contoh (SIMULASI)</td></tr><tr><td class="field">observed_price_idr</td><td>10000 (SIMULASI)</td></tr><tr><td class="field">price_unit / price_condition</td><td>PER_PORSI / NORMAL</td></tr><tr><td class="field">observed_at</td><td>2026-01-15</td></tr><tr><td class="field">portion_name</td><td>1 porsi</td></tr><tr><td class="field">portion_description</td><td>Satu porsi nasi pecel contoh (SIMULASI)</td></tr><tr><td class="field">item_count</td><td>1</td></tr><tr><td class="field">portion_weight_g (opsional)</td><td>NULL — tidak diukur (SIMULASI)</td></tr><tr><td class="field">weight_measurement_method</td><td>TIDAK_DIUKUR</td></tr><tr><td class="field">evidence_type</td><td>CATATAN_OBSERVASI</td></tr><tr><td class="field">evidence_reference</td><td>BUKTI-SIM-001 (referensi sintetis)</td></tr><tr><td class="field">evidence_date</td><td>2026-01-15</td></tr><tr><td class="field">privacy_review_status</td><td>CLEAR</td></tr><tr><td class="field">verification_status</td><td>UNVERIFIED</td></tr><tr><td class="field">verifier_code / verification_date</td><td>NULL — belum diverifikasi</td></tr><tr><td class="field">rejection_reason</td><td>NULL</td></tr><tr><td class="field">notes</td><td>SIMULASI — BUKAN DATA SURVEI NYATA</td></tr></table>
+  <div class="footer">SIMULASI — BUKAN DATA SURVEI NYATA. Contoh ini tidak boleh dipakai di produksi atau sebagai bukti harga nyata.</div>
+</div></body></html>

@@ -1,0 +1,24 @@
+flowchart TD
+  A[Pemilihan warung sesuai rancangan sampling] --> B[Identifikasi lokasi dan minta izin]
+  B --> C[Identifikasi menu dan kategori]
+  C --> D[Catat harga aktual, porsi, dan metode]
+  D --> E[Kumpulkan bukti dengan izin]
+  E --> F[Isi formulir dan serahkan ke verifikator]
+  F --> G[Validasi kelengkapan dan format]
+  G -->|Tidak lengkap| F
+  G -->|Lengkap| H[Status UNVERIFIED - antrean verifikasi]
+  H --> I[Verifikator memeriksa bukti, konsistensi, duplikasi, privasi]
+  I -->|Perlu koreksi| J[Dikembalikan ke pencatat - tetap UNVERIFIED dan dicatat]
+  J --> F
+  I -->|Ditolak| K[REJECTED dengan alasan]
+  I -->|Diterima pemeriksaan dasar| L[REVIEWED]
+  L --> M{Kriteria verifikasi independen terpenuhi?}
+  M -->|Ya| N[VERIFIED]
+  M -->|Belum| O[Tetap REVIEWED dengan label jujur]
+  L --> P{Masa berlaku habis, tutup, atau menu berubah?}
+  N --> P
+  P -->|Ya| Q[EXPIRED - hanya riwayat berlabel]
+  P -->|Tidak| R[Tampil sebagai harga terkini dengan label status]
+  K --> S[Simpan audit - tidak tampil publik]
+  Q --> S
+  R --> T[Tidak ada observasi layak -> NOT_AVAILABLE / Belum tersedia]

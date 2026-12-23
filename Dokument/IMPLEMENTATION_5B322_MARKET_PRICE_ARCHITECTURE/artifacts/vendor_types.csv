@@ -1,0 +1,11 @@
+kode_jenis,nama_jenis,contoh_lokasi,karakteristik,standar_porsi_umum,risiko_pembandingan,prioritas_survei
+WARUNG_MAKAN,Warung makan,"Warung makan menetap, warung sederhana, rumah makan kecil",Menjual nasi + lauk pilihan; porsi ditentukan penjual; harga per porsi,Beragam; tidak seragam antarwarung,Porsi dan komposisi berbeda; paket vs komponen bercampur,TINGGI
+RUMAH_MAKAN,Rumah makan,Rumah makan menetap dengan menu daftar,Daftar menu relatif tetap; harga tertera,Cenderung lebih terukur; tetap perlu deskripsi porsi,Variasi porsi dan paket,SEDANG
+KANTIN_SEKOLAH,Kantin sekolah,Kantin SD/SMP/SMA,Penjual kecil di lingkungan sekolah; harga rendah; porsi anak,"Kecil, tidak setara porsi dewasa",Tidak sebanding dengan porsi dewasa,SEDANG
+KANTIN_KAMPUS,Kantin kampus,Kantin kampus/akademi,Harga terjangkau mahasiswa; siklus menu,Sedang,Musiman mengikuti kalender akademik,SEDANG
+PEDAGANG_KAKI_LIMA,Pedagang kaki lima / keliling,"Gerobak, sepeda, motor, tenda",Lokasi/waktu berpindah; menu terbatas,Sering kecil dan tidak tertulis,Identitas dan lokasi sulit diverifikasi ulang,RENDAH-SEDANG
+KATERING,Katering / penyedia paket,"Katering rumahan, penyedia paket acara",Harga per paket/porsi berdasarkan pesanan,"Paket, minimal pesanan",Harga bergantung volume & acara; tidak sebanding eceran,RENDAH
+KANTIN_INSTANSI,Kantin instansi / fasilitas umum,"Kantin kantor, puskesmas, pasar, terminal",Harga subsidi/non-subsidi bisa tercampur,Sedang,Subsidi siang hari; bergantung kebijakan instansi,RENDAH
+PENYEDIA_MBG,Penyedia makanan program (mis. dapur SPPG),"Dapur SPPG, penyedia MBG",Harga per porsi program; bukan harga jual bebas,Porsi program terstandar,Bukan harga pasar eceran; jangan dicampur,RENDAH (konteks)
+PENYEDIA_LAINNYA,Penyedia lainnya,"Toko makanan, gerai, penjual musiman",Di luar kategori utama,Tidak diketahui,Klasifikasi perlu ditinjau,RENDAH
+UNKNOWN,Belum diketahui,-,Jenis belum dapat ditentukan dari bukti,Tidak diketahui,Dilarang diasumsikan,-

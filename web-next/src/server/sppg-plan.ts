@@ -47,6 +47,11 @@ function toItem(item: BackendMealItem) {
       local: item.score_local,
       total: item.score_total,
     },
+    ...(item.gizi_meta ? { nutritionQuality: item.gizi_meta } : {}),
+    ...(item.alergen_meta ? { allergenQuality: item.alergen_meta } : {}),
+    ...(item.ketersediaan_meta ? { availabilityMeta: item.ketersediaan_meta } : {}),
+    ...(item.sumber_meta ? { sourceMeta: item.sumber_meta } : {}),
+    ...(item.komposisi_meta ? { componentsMeta: item.komposisi_meta } : {}),
   };
 }
 
@@ -80,6 +85,7 @@ function toPlan(plan: BackendSppgPlan): SppgPlan {
       gglaCompliant: group.ringkas?.patuh_ggl ?? true,
       remainingBudget: group.ringkas?.sisa_anggaran ?? 0,
       budgetUsagePct: group.ringkas?.pemakaian_anggaran ?? 0,
+      ...(group.ringkas?.gizi_meta ? { nutritionQuality: group.ringkas.gizi_meta } : {}),
     })),
   });
 }

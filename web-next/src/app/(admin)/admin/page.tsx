@@ -64,7 +64,7 @@ export default async function AdminDashboardPage() {
     { label: "Bahan Pangan", value: stats.ingredients, icon: <Salad className="size-4" aria-hidden="true" />, accent: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300" },
     { label: "Menu & Resep", value: stats.recipes, icon: <ScrollText className="size-4" aria-hidden="true" />, accent: "bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-300" },
     { label: "Harga Pending", value: stats.pendingPrices, icon: <Clock className="size-4" aria-hidden="true" />, accent: "bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-300" },
-    { label: "Harga Disetujui", value: stats.approvedPrices, icon: <BadgeCheck className="size-4" aria-hidden="true" />, accent: "bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-300" },
+    { label: "Harga Disetujui", value: stats.approvedPrices, icon: <BadgeCheck className="size-4" aria-hidden="true" />, accent: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300" },
     { label: "Pengguna", value: stats.users, icon: <Users className="size-4" aria-hidden="true" />, accent: "bg-violet-50 text-violet-600 dark:bg-violet-950/50 dark:text-violet-300" },
     { label: "Scraper Gagal", value: stats.scraperFailures, icon: <TriangleAlert className="size-4" aria-hidden="true" />, accent: "bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-300" },
   ];

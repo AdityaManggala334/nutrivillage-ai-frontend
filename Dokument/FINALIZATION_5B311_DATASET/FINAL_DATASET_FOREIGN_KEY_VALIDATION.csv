@@ -1,0 +1,13 @@
+fk_id,source_file,source_column,target_file,target_column,source_rows,valid_references,empty_references,orphan_references,result_status,notes
+FFK001,03_komposisi_gizi.csv,id_bahan,02_master_bahan_pangan.csv,id_bahan,73,73,0,0,PASS,73/73 valid
+FFK002,04_resep_bahan.csv,id_bahan,02_master_bahan_pangan.csv,id_bahan,625,625,0,0,PASS,625/625 valid; 45 distinct
+FFK003,04_resep_bahan.csv,id_hidangan,02_master_bahan_pangan.csv,id_bahan,625,0,0,0,PASS,625/625 valid; 120 menu
+FFK004,05_harga_bahan.csv,id_bahan,02_master_bahan_pangan.csv,id_bahan,73,73,0,0,PASS,73/73 valid
+FFK005,07_alergen_bahan.csv,id_bahan,02_master_bahan_pangan.csv,id_bahan,73,73,0,0,PASS,73/73 valid
+FFK006,07b_alergen_komponen.csv,id_bahan,02_master_bahan_pangan.csv,id_bahan,79,79,0,0,PASS,79/79 valid
+FFK007,03b_status_nutrisi_per_atribut.csv,id_bahan,02_master_bahan_pangan.csv,id_bahan,1314,1314,0,0,PASS,1314/1314 valid
+FFK008,06_ketersediaan_bahan_lokal.csv,id_bahan,02_master_bahan_pangan.csv,id_bahan,10,1,9,0,PASS_WITH_CAVEATS,hanya LOC010 terpetakan BP0069; 9 kosong tidak dipaksa
+FFK009,04c_katalog_hidangan_final.csv,id_hidangan,01_master_hidangan.csv,id_hidangan,120,120,0,0,PASS,120/120 valid
+FFK010,01_master_hidangan.csv,id_hidangan,09?/arsip,-,120,0,0,0,PASS,09 historis diarsipkan/deprecated; bukan sumber aktif
+FFK011,04b_resep_kandidat_perubahan.csv,id_resep+id_bahan,04_resep_bahan.csv,id_resep+id_bahan,9,9,0,0,PASS,9/9 kandidat terhubung ke baris asli
+FFK012,04_resep_bahan.csv,id_bahan,02_master_bahan_pangan.csv (unused),id_bahan,625,45,0,0,PASS_WITH_CAVEATS,45/73 bahan dipakai; 28 tidak dipakai (coverage)

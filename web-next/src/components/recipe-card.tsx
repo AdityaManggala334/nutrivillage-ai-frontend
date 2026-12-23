@@ -52,6 +52,14 @@ export function RecipeCard({ recipe, scores, rank, children }: RecipeCardProps) 
           ) : null}
           {recipe.inSeason ? <Badge tone="info">Musim ini</Badge> : null}
           <PriceFreshnessBadge recipe={recipe} />
+          {recipe.eligibilityResep === 'QUARANTINED' ? (
+            <Badge tone="neutral">Karantina</Badge>
+          ) : recipe.eligibilityResep === 'DISPLAY_ONLY' ? (
+            <Badge tone="neutral">Hanya katalog</Badge>
+          ) : null}
+          {recipe.directServingCategory === 'DIRECT_SERVING_NO_RECIPE_REQUIRED' ? (
+            <Badge tone="harvest">Saji langsung</Badge>
+          ) : null}
         </div>
         <Link
           href={`/recipes/${recipe.id}`}
@@ -71,9 +79,15 @@ export function RecipeCard({ recipe, scores, rank, children }: RecipeCardProps) 
         </span>
         <span className="inline-flex items-center gap-1">
           <Flame className="size-3.5 text-harvest-500" aria-hidden="true" />
-          {recipe.nutrition.calories} kkal
+          {recipe.nutrition.calories === null
+            ? "Kalori belum tersedia"
+            : `${recipe.nutrition.calories} kkal`}
         </span>
-        <span>{recipe.nutrition.protein} g protein</span>
+        <span>
+          {recipe.nutrition.protein === null
+            ? "Protein belum tersedia"
+            : `${recipe.nutrition.protein} g protein`}
+        </span>
         <span>{recipe.servings} porsi</span>
       </CardContent>
 

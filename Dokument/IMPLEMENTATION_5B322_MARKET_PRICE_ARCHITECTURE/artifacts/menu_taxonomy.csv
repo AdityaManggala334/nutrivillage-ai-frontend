@@ -1,0 +1,13 @@
+kode_kategori,nama_kategori,bentuk_menu,definisi,contoh_istilah_umum,aturan_pembandingan
+MAKANAN_POKOK,Makanan pokok,KOMPONEN_TUNGGAL,Nasi/makanan pokok satu porsi tanpa lauk,"Nasi putih 1 porsi, nasi merah, nasi kuning",Hanya dibandingkan dengan makanan pokok; jangan digabung paket
+LAUK_HEWANI,Lauk hewani,KOMPONEN_TUNGGAL,Satu potong/porsi lauk protein hewani,"Ayam goreng 1 potong, telur dadar, ikan bumbu",Ukuran potong wajib dijelaskan; potong vs porsi berbeda
+LAUK_NABATI,Lauk nabati,KOMPONEN_TUNGGAL,Satu porsi lauk protein nabati,"Tempe goreng, tahu bacem, perkedel",Jumlah potong/porsi wajib dijelaskan
+SAYUR,Sayur,KOMPONEN_TUNGGAL,Satu porsi sayur,"Tumis kangkung, sayur asem, urap",Sayur pelengkap paket tidak otomatis setara porsi sayur tunggal
+MAKANAN_LENGKAP_PAKET,Makanan lengkap / paket,PAKET_LENGKAP,Satu paket berisi beberapa komponen dalam satu harga,"Nasi + ayam + sayur, pecel + nasi, nasi rames",Wajib mencatat komponen; tidak digabung dengan komponen tunggal
+PAKET_SEBAGIAN,Paket sebagian,PAKET_SEBAGIAN,Paket 2 komponen atau paket tidak lengkap,"Nasi + sayur, nasi + telur",Bandingkan hanya dengan komposisi setara
+SARAPAN,Menu sarapan,KOMPONEN_TUNGGAL_ATAU_PAKET,Makanan khas pagi/sarapan,"Bubur, lontong sayur, nasi pecel pagi",Tandai waktu penyajian bila memengaruhi harga
+MAKANAN_RINGAN,Makanan ringan / jajanan,KOMPONEN_TUNGGAL,Camilan atau jajanan,"Pisang goreng, tempe mendoan, kue",Pisahkan satuan per potong/bungkus
+BUAH_SIAP_KONSUMSI,Buah siap konsumsi,KOMPONEN_TUNGGAL,Buah yang dijual siap makan,"Potong pepaya, pisang 1 buah, rujak",Satuan potong/buah/bungkus wajib jelas
+MINUMAN,Minuman,KOMPONEN_TUNGGAL,Minuman siap konsumsi,"Es teh, teh hangat, air mineral",Ukuran gelas/botol wajib jelas
+LAINNYA,Lainnya,UNKNOWN,Di luar taksonomi,-,Tinjau manual sebelum diagregasi
+UNKNOWN,Belum diketahui,UNKNOWN,Kategori belum dapat ditentukan,-,Dilarang diasumsikan untuk statistik

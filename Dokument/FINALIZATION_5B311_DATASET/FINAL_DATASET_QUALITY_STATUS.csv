@@ -1,0 +1,66 @@
+quality_id,domain,file,field,status_value,count,total,percentage,notes
+FQS001,MASTER,02_master_bahan_pangan.csv,status_identitas,jelas,62,73,84.9%,11 ambigu dipertahankan unresolved
+FQS002,MASTER,02_master_bahan_pangan.csv,status_identitas,ambigu,11,73,15.1%,11 ambigu dipertahankan unresolved
+FQS003,MASTER,02_master_bahan_pangan.csv,status_data,unverified,73,73,100.0%,Metadata master tetap unverified; kandidat S32 tidak diangkat verified
+FQS004,MASTER,02_master_bahan_pangan.csv,status_gizi,unverified,44,73,60.3%,Status komposisi S33
+FQS005,MASTER,02_master_bahan_pangan.csv,status_gizi,estimated,26,73,35.6%,Status komposisi S33
+FQS006,MASTER,02_master_bahan_pangan.csv,status_gizi,verified,3,73,4.1%,Status komposisi S33
+FQS007,MASTER,02_master_bahan_pangan.csv,status_alergen,NO_KNOWN_ALLERGEN,59,73,80.8%,Status S38
+FQS008,MASTER,02_master_bahan_pangan.csv,status_alergen,CONTAINS,13,73,17.8%,Status S38
+FQS009,MASTER,02_master_bahan_pangan.csv,status_alergen,UNKNOWN,1,73,1.4%,Status S38
+FQS010,MASTER,02_master_bahan_pangan.csv,status_harga,UNVERIFIED,51,73,69.9%,Status S36
+FQS011,MASTER,02_master_bahan_pangan.csv,status_harga,REVIEWED,13,73,17.8%,Status S36
+FQS012,MASTER,02_master_bahan_pangan.csv,status_harga,VERIFIED,9,73,12.3%,Status S36
+FQS013,MASTER,02_master_bahan_pangan.csv,status_lokal,EVIDENCE_INSUFFICIENT,28,73,38.4%,Overall S37
+FQS014,MASTER,02_master_bahan_pangan.csv,status_lokal,LOCAL_PRODUCTION_CONFIRMED,16,73,21.9%,Overall S37
+FQS015,MASTER,02_master_bahan_pangan.csv,status_lokal,LOCAL_PRODUCTION_AND_MARKET_CONFIRMED,14,73,19.2%,Overall S37
+FQS016,MASTER,02_master_bahan_pangan.csv,status_lokal,IDENTITY_UNRESOLVED,7,73,9.6%,Overall S37
+FQS017,MASTER,02_master_bahan_pangan.csv,status_lokal,LOCAL_MARKET_CONFIRMED,7,73,9.6%,Overall S37
+FQS018,MASTER,02_master_bahan_pangan.csv,status_lokal,NOT_APPLICABLE,1,73,1.4%,Overall S37
+FQS019,MASTER,02_master_bahan_pangan.csv,eligibility_master,ELIGIBLE_SEBAGAI_REFERENSI,60,73,82.2%,Referensi master; ambig/duplikat perlu review
+FQS020,MASTER,02_master_bahan_pangan.csv,eligibility_master,NEEDS_HUMAN_REVIEW_IDENTITAS,13,73,17.8%,Referensi master; ambig/duplikat perlu review
+FQS021,NUTRISI,03_komposisi_gizi.csv,status_kualitas_komposisi,UNVERIFIED,44,73,60.3%,Nilai gizi tidak diubah
+FQS022,NUTRISI,03_komposisi_gizi.csv,status_kualitas_komposisi,ESTIMATED,26,73,35.6%,Nilai gizi tidak diubah
+FQS023,NUTRISI,03_komposisi_gizi.csv,status_kualitas_komposisi,VERIFIED,3,73,4.1%,Nilai gizi tidak diubah
+FQS024,NUTRISI,03b_status_nutrisi_per_atribut.csv,eligibility_atribut,NEEDS_HUMAN_REVIEW,657,1314,50.0%,73 bahan x 18 nutrien; sel kosong tetap NOT_AVAILABLE
+FQS025,NUTRISI,03b_status_nutrisi_per_atribut.csv,eligibility_atribut,NOT_AVAILABLE,412,1314,31.4%,73 bahan x 18 nutrien; sel kosong tetap NOT_AVAILABLE
+FQS026,NUTRISI,03b_status_nutrisi_per_atribut.csv,eligibility_atribut,QUARANTINED,184,1314,14.0%,73 bahan x 18 nutrien; sel kosong tetap NOT_AVAILABLE
+FQS027,NUTRISI,03b_status_nutrisi_per_atribut.csv,eligibility_atribut,ELIGIBLE_FOR_CALCULATION,53,1314,4.0%,73 bahan x 18 nutrien; sel kosong tetap NOT_AVAILABLE
+FQS028,NUTRISI,03b_status_nutrisi_per_atribut.csv,eligibility_atribut,DISPLAY_ESTIMATE_ONLY,8,1314,0.6%,73 bahan x 18 nutrien; sel kosong tetap NOT_AVAILABLE
+FQS029,HARGA,05_harga_bahan.csv,status_verifikasi,UNVERIFIED,51,73,69.9%,Status bukti S36 tidak dinaikkan
+FQS030,HARGA,05_harga_bahan.csv,status_verifikasi,REVIEWED,13,73,17.8%,Status bukti S36 tidak dinaikkan
+FQS031,HARGA,05_harga_bahan.csv,status_verifikasi,VERIFIED,9,73,12.3%,Status bukti S36 tidak dinaikkan
+FQS032,HARGA,05_harga_bahan.csv,eligibility_harga,DISPLAY_ONLY,51,73,69.9%,VERIFIED=PRODUCTION; REVIEWED=DEVELOPMENT; UNVERIFIED=DISPLAY_ONLY
+FQS033,HARGA,05_harga_bahan.csv,eligibility_harga,DEVELOPMENT_CALCULATION,13,73,17.8%,VERIFIED=PRODUCTION; REVIEWED=DEVELOPMENT; UNVERIFIED=DISPLAY_ONLY
+FQS034,HARGA,05_harga_bahan.csv,eligibility_harga,PRODUCTION_CALCULATION,9,73,12.3%,VERIFIED=PRODUCTION; REVIEWED=DEVELOPMENT; UNVERIFIED=DISPLAY_ONLY
+FQS035,HARGA,05_harga_bahan.csv,wilayah_operasional,PROXY_JAWA_TIMUR,50,73,68.5%,MADIUN_LOCAL=Kab+Kota; PROXY_JAWA_TIMUR=Jatim
+FQS036,HARGA,05_harga_bahan.csv,wilayah_operasional,MADIUN_LOCAL,23,73,31.5%,MADIUN_LOCAL=Kab+Kota; PROXY_JAWA_TIMUR=Jatim
+FQS037,RESEP,04_resep_bahan.csv,status_kualitas_resep_final,D_karantina,600,625,96.0%,Status S351 per menu (baris komponen)
+FQS038,RESEP,04_resep_bahan.csv,status_kualitas_resep_final,B_siap_dengan_catatan,14,625,2.2%,Status S351 per menu (baris komponen)
+FQS039,RESEP,04_resep_bahan.csv,status_kualitas_resep_final,C_draft_rekonstruksi,11,625,1.8%,Status S351 per menu (baris komponen)
+FQS040,RESEP,04_resep_bahan.csv,eligibility_resep,QUARANTINED,600,625,96.0%,B=DEVELOPMENT; C=DISPLAY_ONLY; D=QUARANTINED
+FQS041,RESEP,04_resep_bahan.csv,eligibility_resep,DEVELOPMENT_CALCULATION,14,625,2.2%,B=DEVELOPMENT; C=DISPLAY_ONLY; D=QUARANTINED
+FQS042,RESEP,04_resep_bahan.csv,eligibility_resep,DISPLAY_ONLY,11,625,1.8%,B=DEVELOPMENT; C=DISPLAY_ONLY; D=QUARANTINED
+FQS043,HIDANGAN,04c_katalog_hidangan_final.csv,eligibility_hidangan,QUARANTINED,109,120,90.8%,Per menu; 120 hidangan
+FQS044,HIDANGAN,04c_katalog_hidangan_final.csv,eligibility_hidangan,DISPLAY_ONLY,8,120,6.7%,Per menu; 120 hidangan
+FQS045,HIDANGAN,04c_katalog_hidangan_final.csv,eligibility_hidangan,DEVELOPMENT_CALCULATION,3,120,2.5%,Per menu; 120 hidangan
+FQS046,HIDANGAN,04c_katalog_hidangan_final.csv,direct_serving_category,RESEP_DIPERLUKAN,103,120,85.8%,15 buah + M01/M02 plain milk
+FQS047,HIDANGAN,04c_katalog_hidangan_final.csv,direct_serving_category,DIRECT_SERVING_NO_RECIPE_REQUIRED,17,120,14.2%,15 buah + M01/M02 plain milk
+FQS048,ALERGEN,07_alergen_bahan.csv,status_alergen,NO_KNOWN_ALLERGEN,59,73,80.8%,73 ID unik; BP0032 UNKNOWN
+FQS049,ALERGEN,07_alergen_bahan.csv,status_alergen,CONTAINS,13,73,17.8%,73 ID unik; BP0032 UNKNOWN
+FQS050,ALERGEN,07_alergen_bahan.csv,status_alergen,UNKNOWN,1,73,1.4%,73 ID unik; BP0032 UNKNOWN
+FQS051,ALERGEN,07_alergen_bahan.csv,status_verifikasi,VERIFIED,42,73,57.5%,Kualitas S38
+FQS052,ALERGEN,07_alergen_bahan.csv,status_verifikasi,REVIEWED,30,73,41.1%,Kualitas S38
+FQS053,ALERGEN,07_alergen_bahan.csv,status_verifikasi,UNVERIFIED,1,73,1.4%,Kualitas S38
+FQS054,ALERGEN,07_alergen_bahan.csv,cross_contact_status,UNKNOWN,73,73,100.0%,73/73 UNKNOWN
+FQS055,ALERGEN,07_alergen_bahan.csv,not_guaranteed_free,ya,73,73,100.0%,73/73 ya
+FQS056,LOKAL,06_ketersediaan_bahan_lokal.csv,status_kualitas,REVIEWED,10,10,100.0%,10 observasi REVIEWED
+FQS057,LOKAL,06_ketersediaan_bahan_lokal.csv,status_pemetaan,NO_MATCH_MASTER,5,10,50.0%,Hanya LOC010 EXACT_MATCH_REVIEWED
+FQS058,LOKAL,06_ketersediaan_bahan_lokal.csv,status_pemetaan,EXACT_MATCH_REVIEWED,1,10,10.0%,Hanya LOC010 EXACT_MATCH_REVIEWED
+FQS059,LOKAL,06_ketersediaan_bahan_lokal.csv,status_pemetaan,IDENTITY_UNRESOLVED,1,10,10.0%,Hanya LOC010 EXACT_MATCH_REVIEWED
+FQS060,LOKAL,06_ketersediaan_bahan_lokal.csv,status_pemetaan,KANDIDAT_DUPLIKASI_NANAS_BELUM_DIPUTUSKAN,1,10,10.0%,Hanya LOC010 EXACT_MATCH_REVIEWED
+FQS061,LOKAL,06_ketersediaan_bahan_lokal.csv,status_pemetaan,KANDIDAT_PARTIAL_VARIETAS,1,10,10.0%,Hanya LOC010 EXACT_MATCH_REVIEWED
+FQS062,LOKAL,06_ketersediaan_bahan_lokal.csv,status_pemetaan,KANDIDAT_STRONG_MATCH_WITH_CAVEAT,1,10,10.0%,Hanya LOC010 EXACT_MATCH_REVIEWED
+FQS063,LOKAL,06b_ketersediaan_musiman.csv,eligibility_musiman,NOT_AVAILABLE,72,74,97.3%,Hanya BP0001 DISPLAY_ONLY; 72 NOT_AVAILABLE; 1 catatan
+FQS064,LOKAL,06b_ketersediaan_musiman.csv,eligibility_musiman,CATATAN,1,74,1.4%,Hanya BP0001 DISPLAY_ONLY; 72 NOT_AVAILABLE; 1 catatan
+FQS065,LOKAL,06b_ketersediaan_musiman.csv,eligibility_musiman,DISPLAY_ONLY,1,74,1.4%,Hanya BP0001 DISPLAY_ONLY; 72 NOT_AVAILABLE; 1 catatan

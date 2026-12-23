@@ -15,20 +15,33 @@ interface RouteContext {
   readonly params: Promise<{ id: string }>;
 }
 
-/** Badan verifikasi: hanya status (+ catatan). */
+/** Badan verifikasi: status (+ catatan + status verifikasi opsional). */
 const VerifySchema = z.object({
   status: PriceStatusSchema,
+  verification_status: z
+    .enum(["UNVERIFIED", "REVIEWED", "VERIFIED", "REJECTED", "EXPIRED", "NOT_AVAILABLE"])
+    .optional(),
   note: z.string().max(255).nullish(),
 });
-/** Badan sunting penuh: kolom harga, tanpa status. */
+/** Badan sunting penuh: kolom harga & metadata 5B.3.23, tanpa nilai normalized. */
 const EditSchema = z
   .object({
     ingredient_id: z.number().int().positive().optional(),
     region_id: z.number().int().positive().nullish(),
     price: z.number().positive(),
-    unit: z.string().min(1).max(30),
+    unit: z.string().min(1).max(40),
     recorded_date: z.string().min(8).optional(),
     source: z.string().max(255).optional(),
+    source_url: z.string().max(255).nullish(),
+    source_name: z.string().max(160).nullish(),
+    source_date: z.string().min(8).nullish(),
+    location: z.string().max(160).nullish(),
+    verification_status: z
+      .enum(["UNVERIFIED", "REVIEWED", "VERIFIED", "REJECTED", "EXPIRED", "NOT_AVAILABLE"])
+      .nullish(),
+    expires_at: z.string().min(8).nullish(),
+    normalization_note: z.string().max(255).nullish(),
+    is_active: z.boolean().optional(),
   })
   .strict();
 

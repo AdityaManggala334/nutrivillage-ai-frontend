@@ -1,4 +1,3 @@
-import { Leaf } from "lucide-react";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -6,6 +5,7 @@ import type { ReactNode } from "react";
 import { AdminNav } from "@/components/admin-nav";
 import { AdminReveal } from "@/components/admin-reveal";
 import { AdminTopbar } from "@/components/admin-topbar";
+import { BrandLogo } from "@/components/brand-mark";
 import { ToastProvider } from "@/components/toast";
 import { SESSION_COOKIE } from "@/lib/constants";
 import { getUserByToken } from "@/server/auth";
@@ -35,13 +35,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       <div className="flex w-full">
         <aside className="dark-surface sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-stone-900 p-4 lg:flex">
           <Link href="/" className="mb-6 flex items-center gap-2.5 px-2">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-brand-600 text-white">
-              <Leaf className="size-5" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block text-sm font-bold text-white">NutriVillage AI</span>
-              <span className="block text-[11px] text-stone-400">Panel Admin</span>
-            </span>
+            <BrandLogo markClassName="h-10 w-10" textClassName="text-sm" onDark subtitle="Panel Admin" />
           </Link>
 
           <nav className="flex-1 overflow-y-auto" aria-label="Navigasi admin">

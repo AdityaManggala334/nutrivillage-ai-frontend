@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { BrandLogo } from "@/components/brand-mark";
 import { ButtonLink, GlassCard } from "@/components/ui";
 import { useProfile } from "@/hooks/use-profile";
 
@@ -25,13 +26,8 @@ export function OnboardingWelcome() {
   return (
     <section aria-labelledby="welcome-title" className="app-container py-14">
       <div className="mx-auto w-full max-w-lg">
-        <div className="flex items-center justify-center gap-2">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-brand-600 text-sm font-bold text-white">
-            NV
-          </span>
-          <span className="text-base font-bold text-stone-900 dark:text-stone-50">
-            NutriVillage <span className="text-brand-600 dark:text-brand-400">AI</span>
-          </span>
+        <div className="flex items-center justify-center">
+          <BrandLogo markClassName="h-9 w-9" />
         </div>
 
         <GlassCard tone="strong" className="animate-scale-in mt-6 p-6 text-center sm:p-8">

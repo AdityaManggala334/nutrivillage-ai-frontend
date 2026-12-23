@@ -1,0 +1,8 @@
+validation_id,domain,check,expected,actual,result,notes
+FVL001,CROSS,Master ID di semua file,Semua FK valid,03/04/05/07/07b/03b valid; 06 1 valid + 9 kosong sengaja,PASS_WITH_CAVEATS,0 orphan
+FVL002,CROSS,Nama/kondisi master,Konsisten final,"BP0070 nama tampilan Nanas, segar; ID lain konsisten; kandidat S32 terpisah",PASS,Tidak menyalin kandidat verified
+FVL003,CROSS,Harga vs bahan,Satuan dasar cocok,BP0033 g vs harga kg; BP0032/73 ml vs harga liter; RECIPE tidak dikonversi tanpa dasar,PASS_WITH_CAVEATS,BP0032/73 tetap volume
+FVL004,CROSS,Alergen vs bahan,73/73 ID valid,73/73; cross UNKNOWN,PASS,BP0032 UNKNOWN
+FVL005,CROSS,Status kualitas,Tidak ada konflik status,Gizi/ harga/ alergen status per domain konsisten; BP0001/2/4 verified gizi,PASS_WITH_CAVEATS,Status master vs gizi ditandai terpisah
+FVL006,CROSS,Historis 09/10/11,Tidak aktif,arsip deprecated; tidak dirujuk,PASS,Tidak ada file historis menjadi sumber aktif
+FVL007,CROSS,Perubahan sumber asli,Tidak ada,hash input sebelum=sesudah; tidak ada penulisan DB oleh stage,PASS,Lihat hash manifest

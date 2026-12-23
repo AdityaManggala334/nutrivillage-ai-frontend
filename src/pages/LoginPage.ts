@@ -34,7 +34,7 @@ const renderLoginForm = (): string => `
       name: 'password',
       label: 'Password',
       type: 'password',
-      placeholder: 'Minimal 8 karakter',
+      placeholder: 'Password',
       autocomplete: 'current-password',
       required: true,
     })}
@@ -51,6 +51,9 @@ const renderLoginForm = (): string => `
 const renderRegisterForm = (): string => `
   <form data-form="register" novalidate class="mt-6">
     ${renderAlert()}
+    <p class="mb-4 text-xs leading-relaxed text-stone-500">
+      Setelah daftar, kamu perlu mengisi data keluarga sebelum rekomendasi bisa dibuat.
+    </p>
     ${renderInput({
       id: 'register-name',
       name: 'name',
@@ -73,9 +76,9 @@ const renderRegisterForm = (): string => `
       name: 'password',
       label: 'Password',
       type: 'password',
-      placeholder: 'Minimal 8 karakter, memuat huruf & angka',
+      placeholder: 'Buat password',
       autocomplete: 'new-password',
-      hint: 'Gunakan kombinasi huruf dan angka.',
+      hint: 'Minimal 8 karakter, gabungkan huruf dan angka.',
       required: true,
     })}
     ${renderInput({
@@ -103,10 +106,10 @@ export const renderLoginPage = ({ mode }: LoginPageOptions): string => `
     <div class="w-full max-w-md">
       <div class="text-center">
         <h1 id="auth-title" class="text-3xl">
-          ${mode === 'login' ? 'Masuk ke Akun Anda' : 'Daftar Akun Baru'}
+          ${mode === 'login' ? 'Masuk' : 'Buat Akun'}
         </h1>
         <p class="mt-2 text-sm text-stone-600">
-          ${mode === 'login' ? 'Lanjutkan menyusun menu keluarga Anda.' : 'Mulai perjalanan gizi keluarga bersama NutriVillage AI.'}
+          ${mode === 'login' ? 'Lanjutkan menyusun menu untuk keluargamu.' : 'Isi data singkat, lalu langsung susun menu.'}
         </p>
       </div>
 
@@ -130,7 +133,7 @@ export const renderLoginPage = ({ mode }: LoginPageOptions): string => `
         <div class="mt-6 border-t border-stone-100 pt-5 text-center">
           <button type="button" data-action="guest-login"
             class="text-sm font-semibold text-stone-500 hover:text-brand-700">
-            Lihat menu tanpa daftar (akses terbatas)
+            Coba dulu tanpa daftar
           </button>
         </div>
       </div>

@@ -1,0 +1,115 @@
+mapping_id,evidence_side,observation_id,komoditas_sumber,nilai_sumber,satuan_sumber,tahun_sumber,source_id,table_ref,id_bahan,nama_bahan,match_status,alasan
+LCID0001,production,LOC001,Alpukat,20548.0,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Alpukat 20.548,00)",,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0002,production,LOC002,Belimbing,3903.0,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Belimbing 3.903,00)",BP0035,Belimbing wuluh,IDENTITY_UNRESOLVED,Belimbing manis (star fruit) ≠ belimbing wuluh (Averrhoa bilimbi)
+LCID0003,production,LOC003,Durian,104101.86,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Durian 104.101,86)",,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0004,production,LOC004,Jambu biji,10321.0,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Jambu Biji 10.321,00)",,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0005,production,LOC005,Jengkol,306.0,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Jengkol 306,00)",,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0006,production,LOC006,Jeruk siam/keprok,5261.0,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Jeruk Siam/Keprok 5.261,00)",BP0068,Jeruk manis,STRONG_MATCH_WITH_CAVEAT,Jeruk Siam/Keprok dipetakan ke Jeruk manis dengan catatan varietas
+LCID0007,production,LOC007,Mangga,517394.67,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Mangga 517.394,67)",,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0008,production,LOC008,Nanas,4.0,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Nenas 4,00)",BP0045,Nanas,EXACT_MATCH,Nanas; duplikasi BP0045/BP0070
+LCID0009,production,LOC008,Nanas,4.0,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Nenas 4,00)",BP0070,Nanas,EXACT_MATCH,Nanas; duplikasi BP0045/BP0070
+LCID0010,production,LOC009,Pisang,115921.0,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Pisang 115.921,00)",BP0046,Pisang kluthuk,PARTIAL_MATCH,Pisang umum; varietas kluthuk tidak spesifik
+LCID0011,production,LOC009,Pisang,115921.0,kuintal,2025,S01,"Tabel 5.1.14 (DDA 2026 Pisang 115.921,00)",BP0067,Pisang kepok,PARTIAL_MATCH,Pisang umum; varietas kepok tidak spesifik
+LCID0012,production,LOC010,Semangka,,kuintal,2025,S01,Tabel 5.1.14 (DDA 2026 tidak tercantum di Tabel 5.1.14 (tahunan); ada di Tabel 5.1.4 (semusim) 350 kuintal),BP0069,Semangka,EXACT_MATCH,Semangka ditemukan di Tabel 5.1.4 (bukan Tabel 5.1.14); nilai 350 kuintal 2025*
+LCID0013,production,F-AN-01,Anggur,0.20,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0014,production,F-AN-02,Apel,-,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0015,production,F-AN-04,Duku/Langsat/Kokosan,-,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0016,production,F-AN-07,Jambu Air,3010.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0017,production,F-AN-09,Jeruk Besar/Pomelo,2256.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0018,production,F-AN-12,Manggis,5073.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0019,production,F-AN-13,Melinjo,7925.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0020,production,F-AN-14,Nangka/Cempedak,74842.40,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0021,production,F-AN-16,Pepaya,17228.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0022,production,F-AN-18,Rambutan,15709.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0023,production,F-AN-19,Sawo,1861.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0024,production,F-AN-20,Sirsak,6134.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0025,production,F-AN-21,Sukun,4122.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0026,production,F-AN-22,Buah Naga,292.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0027,production,F-AN-23,Jeruk Lemon,386.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0028,production,F-AN-24,Lengkeng,1344.00,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0029,production,F-AN-25,Petai,-,kuintal,2025,S01,Tabel 5.1.14 DDA 2026,,,NO_MATCH,Tidak ada bahan master yang sesuai
+LCID0030,production,V-01,Bawang Daun,1253,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0051,Bawang daun,EXACT_MATCH,Nama dan komoditas sama; Bawang Daun/Scallion
+LCID0031,production,V-02,Bawang Merah,12704,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0022,Bawang merah,EXACT_MATCH,Nama dan komoditas sama; Bawang Merah/Shallots
+LCID0032,production,V-03,Bawang Putih,-,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0023,Bawang putih,STRONG_MATCH_WITH_CAVEAT,"Bawang Putih/Garlic; data produksi 2024 85 kuintal, 2025 ""-"""
+LCID0033,production,V-04,Bayam,-,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0016,Bayam,STRONG_MATCH_WITH_CAVEAT,"Bayam/Spinach; nilai positif terakhir 2023 135 kuintal; 2024/2025 ""-"""
+LCID0034,production,V-05,Buncis,267,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0036,Buncis,EXACT_MATCH,Buncis/String Bean sama; 2025 267 kuintal
+LCID0035,production,V-06,Cabai Besar,701,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0020,Cabai merah,STRONG_MATCH_WITH_CAVEAT,Cabai Besar/TW/Teropong; master Cabai merah generik; varian besar dicatat
+LCID0036,production,V-07,Cabai Keriting,277,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0020,Cabai merah,PARTIAL_MATCH,Cabai Keriting juga dipetakan ke master Cabai merah generik; tidak menambah ID baru
+LCID0037,production,V-08,Cabai Rawit,1959,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0021,Cabai rawit,STRONG_MATCH_WITH_CAVEAT,Cabai Rawit/Cayenne Pepper; master Cabai rawit generik
+LCID0038,production,V-09,Jamur Tiram,420,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,,,NO_MATCH,"Komoditas sumber ""Jamur Tiram"" tidak dipetakan ke master"
+LCID0039,production,V-10,Kacang Panjang,-,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0038,Kacang panjang,STRONG_MATCH_WITH_CAVEAT,"Kacang Panjang/Long Beans; positif terakhir 2023 80 kuintal; 2024/2025 ""-"""
+LCID0040,production,V-11,Kangkung,28.7,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0039,Kangkung,EXACT_MATCH,Kangkung/Water Spinach sama
+LCID0041,production,V-12,Kentang,313,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0041,Kentang,EXACT_MATCH,Kentang/Potato sama
+LCID0042,production,V-13,Ketimun,-,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0043,Mentimun,STRONG_MATCH_WITH_CAVEAT,"Ketimun/Cucumber; positif terakhir 2023 325 kuintal; 2024/2025 ""-"""
+LCID0043,production,V-14,Kubis,80,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0018,Kubis,EXACT_MATCH,Kubis/Cabbage sama; 2025 80 kuintal
+LCID0044,production,V-15,Labu Siam,-,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0017,Labu siam,NO_MATCH,"Labu Siam/Chayote semua tahun ""-"" pada tabel 2022–2025; tidak ada bukti produksi"
+LCID0045,production,V-16,Terung,279.10,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,,,NO_MATCH,Terung tidak ada di master bahan
+LCID0046,production,V-17,Tomat,392,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0019,Tomat merah,EXACT_MATCH,Tomat/Tomato; master Tomat merah
+LCID0047,production,V-17,Tomat,392,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0048,Tomat hijau,PARTIAL_MATCH,Produksi Tomat umum tidak spesifik tomat hijau; dipetakan parsial ke BP0048 dengan catatan
+LCID0048,production,V-18,Wortel,305,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0049,Wortel,EXACT_MATCH,Wortel/Carrot sama
+LCID0049,production,V-19,Semangka,350,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,BP0069,Semangka,EXACT_MATCH,Semangka/Watermelon; 2025 350 kuintal (Tabel 5.1.4)
+LCID0050,production,V-20,Melon,3794,kuintal,2025,S01,Tabel 5.1.4 DDA 2026,,,NO_MATCH,Melon tidak ada di master
+LCID0051,production,B-01,Jahe,218428,kg,2025,S01,Tabel 5.1.6 DDA 2026,BP0024,Jahe,EXACT_MATCH,Jahe/Ginger 2025 218.428 kg
+LCID0052,production,B-02,Laos/Lengkuas,202428,kg,2025,S01,Tabel 5.1.6 DDA 2026,BP0026,Lengkuas,EXACT_MATCH,Laos/Lengkuas 2025 202.428 kg
+LCID0053,production,B-03,Kencur,98956,kg,2025,S01,Tabel 5.1.6 DDA 2026,BP0061,Kencur,EXACT_MATCH,Kencur 2025 98.956 kg
+LCID0054,production,B-04,Kunyit,3027935,kg,2025,S01,Tabel 5.1.6 DDA 2026,BP0025,Kunyit,EXACT_MATCH,Kunyit 2025 3.027.935 kg
+LCID0055,production,B-05,Serai,7055,kg,2025,S01,Tabel 5.1.8 DDA 2026,BP0064,Serai,STRONG_MATCH_WITH_CAVEAT,Serai/Lemongrass 2025 7.055 kg; tabel 5.1.8 perlu hati-hati
+LCID0056,production,B-06,Temukunci,2161,kg,2024,S01,Tabel 5.1.8 DDA 2026,BP0065,Temu kunci,STRONG_MATCH_WITH_CAVEAT,Temu Kunci 2024 2.161 kg; 2025 705 kg diduga duplikasi luas area
+LCID0057,production,B-07,Jeruk Nipis,20000,kg,2025,S01,Tabel 5.1.8 DDA 2026,BP0058,Jeruk nipis,IDENTITY_UNRESOLVED,Jeruk Nipis muncul di tabel produksi 2025 20.000 kg tetapi sama dengan angka luas 5.1.7; tidak dapat diverifikasi
+LCID0058,production,L-01,Sapi Potong (daging),1680423.95,kg,2024,S04,Tabel 2.24 RPJMD (BPS Kab Madiun 2025),BP0010,"Sapi, daging, kurus",STRONG_MATCH_WITH_CAVEAT,"Sapi Potong daging 1.680.423,95 kg 2024; tidak spesifik potongan kurus"
+LCID0059,production,L-02,Ayam (daging),189120,kg,2024,S04,Tabel 2.24 RPJMD,BP0009,"Ayam, daging",STRONG_MATCH_WITH_CAVEAT,Ayam daging 189.120 kg 2024; kategori Ayam umum
+LCID0060,production,L-03,Ayam (telur),1112233,butir,2024,S04,Tabel 2.24 RPJMD,BP0008,Telur ayam ras,STRONG_MATCH_WITH_CAVEAT,"Telur ayam 1.112.233 butir 2024; kategori Ayam umum, bukan spesifik ras"
+LCID0061,production,L-04,Sapi Perah (susu),368285,liter/butir (unit tabel ambigu),2024,S04,Tabel 2.24 RPJMD,BP0071,Susu sapi,STRONG_MATCH_WITH_CAVEAT,Sapi Perah susu 368.285; unit tabel ambigu (liter/butir)
+LCID0062,production,L-05,Itik (daging),33882,kg,2024,S04,Tabel 2.24 RPJMD,,,NO_MATCH,Tidak ada master itik
+LCID0063,production,L-06,Itik (telur),368957,butir,2024,S04,Tabel 2.24 RPJMD,,,NO_MATCH,Tidak ada master itik
+LCID0064,production,F-01,Perikanan Kolam (agregat),3732.20,ton,2024,S04,Tabel 2.25 RPJMD,BP0011,Ikan mas,PARTIAL_MATCH,"Agregat perikanan kolam 3.732,20 ton 2024; tidak ada rincian Ikan Mas"
+LCID0065,production,F-02,Perikanan Tangkap (agregat),509.80,ton,2024,S04,Tabel 2.25 RPJMD,,,NO_MATCH,Agregat tangkap tidak dirinci spesies
+LCID0066,production,P-01,Padi (GKG) 2024,437458,ton,2024,S02,BRS BPS 2024 (angka tetap),BP0001,Beras giling,STRONG_MATCH_WITH_CAVEAT,Produksi padi GKG Kabupaten Madiun; beras giling adalah hasil olahan; angka 2025 sementara/final berbeda
+LCID0067,production,P-02,Padi (GKG) 2025 angka sementara,474087,ton,2025,S03,BRS BPS 2025 (KSA amatan September 2025),BP0001,Beras giling,STRONG_MATCH_WITH_CAVEAT,Produksi padi GKG Kabupaten Madiun; beras giling adalah hasil olahan; angka 2025 sementara/final berbeda
+LCID0068,production,P-03,Padi (GKG) 2025 angka final diberitakan,480264,ton,2025,S07,Radar Madiun kutipan BPS,BP0001,Beras giling,STRONG_MATCH_WITH_CAVEAT,Produksi padi GKG Kabupaten Madiun; beras giling adalah hasil olahan; angka 2025 sementara/final berbeda
+LCID0069,production,W-01,PDAM air disalurkan,11560860,m3,2025,S01,Tabel 6.3 DDA 2026,BP0073,Air,NOT_APPLICABLE,"Utilitas air PDAM; bukan komoditas pertanian, tetapi bukti pasokan air lokal"
+LCID0070,market,MK-BP0001,Beras Medium,13175,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0001,Beras giling,STRONG_MATCH_WITH_CAVEAT,"Beras Medium terdaftar di tabel harga konsumen SISKAPERBAPO Kabupaten Madiun 2026-12-19 (Rp13.175/kg); hanya membuktikan keberadaan di pasar, bukan harga final stage ini."
+LCID0071,market,MK-BP0005,Terigu Protein Sedang (Kemasan),12000,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0005,Tepung terigu,STRONG_MATCH_WITH_CAVEAT,Terigu Protein Sedang (Kemasan) ada di SISKAPERBAPO Kab Madiun 2026-12-19; komoditas olahan impor/giling lokal tidak dibuktikan produksi lokal.
+LCID0072,market,MK-BP0008,Telur Ayam Ras,27250,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0008,Telur ayam ras,EXACT_MATCH,Telur Ayam Ras ada di SISKAPERBAPO Kab Madiun 2026-12-19.
+LCID0073,market,MK-BP0009,Daging Ayam Ras,36900,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0009,"Ayam, daging",STRONG_MATCH_WITH_CAVEAT,"Daging Ayam Ras ada di SISKAPERBAPO; master generik Ayam, daging."
+LCID0074,market,MK-BP0010,Daging Sapi Paha Belakang,140000,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0010,"Sapi, daging, kurus",STRONG_MATCH_WITH_CAVEAT,Daging Sapi Paha Belakang ada di SISKAPERBAPO; master daging sapi kurus generik.
+LCID0075,market,MK-BP0011,Ikan Mas,34000,kg (harga),2026,S12,Tabel FishInfo Jatim 13–19 Des 2026,BP0011,Ikan mas,EXACT_MATCH,"FishInfo Jatim Dinas Kelautan dan Perikanan Jatim, periode 13–19 Des 2026: Ikan Mas Kabupaten Madiun Rp34.000/kg."
+LCID0076,market,MK-BP0013,Kacang Tanah,36750,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0013,Kacang tanah,EXACT_MATCH,Kacang Tanah ada di SISKAPERBAPO Kab Madiun.
+LCID0077,market,MK-BP0018,KOL/KUBIS,9250,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0018,Kubis,EXACT_MATCH,KOL/KUBIS ada di SISKAPERBAPO Kab Madiun.
+LCID0078,market,MK-BP0019,Tomat Merah,10500,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0019,Tomat merah,EXACT_MATCH,Tomat Merah ada di SISKAPERBAPO Kab Madiun.
+LCID0079,market,MK-BP0020,Cabe Merah Besar,68250,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0020,Cabai merah,STRONG_MATCH_WITH_CAVEAT,Cabe Merah Besar ada di SISKAPERBAPO; master cabai merah generik.
+LCID0080,market,MK-BP0021,Cabe Rawit Merah,61000,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0021,Cabai rawit,STRONG_MATCH_WITH_CAVEAT,Cabe Rawit Merah ada di SISKAPERBAPO; master cabai rawit generik.
+LCID0081,market,MK-BP0022,Bawang Merah,30000,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0022,Bawang merah,EXACT_MATCH,Bawang Merah ada di SISKAPERBAPO Kab Madiun.
+LCID0082,market,MK-BP0023,Bawang Putih Sinco/Honan,24725,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0023,Bawang putih,STRONG_MATCH_WITH_CAVEAT,Bawang Putih Sinco/Honan (impor) ada di SISKAPERBAPO; varietas dicatat.
+LCID0083,market,MK-BP0033,Minyak Goreng Curah,20550,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0033,Minyak kelapa sawit,STRONG_MATCH_WITH_CAVEAT,"Minyak Goreng Curah ada di SISKAPERBAPO; master minyak kelapa sawit generik, produk olahan."
+LCID0084,market,MK-BP0036,BUNCIS,10750,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0036,Buncis,EXACT_MATCH,BUNCIS ada di SISKAPERBAPO Kab Madiun.
+LCID0085,market,MK-BP0041,KENTANG,13750,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0041,Kentang,EXACT_MATCH,KENTANG ada di SISKAPERBAPO Kab Madiun.
+LCID0086,market,MK-BP0049,WORTEL,13500,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0049,Wortel,EXACT_MATCH,WORTEL ada di SISKAPERBAPO Kab Madiun.
+LCID0087,market,MK-BP0053,Cabai hijau,37000,kg (harga),2026,S13,Artikel Pasar Pagotan 12 Des 2026,BP0053,Cabai hijau,STRONG_MATCH_WITH_CAVEAT,"Tribun Jatim 12 Des 2026, Pasar Pagotan Kabupaten Madiun: cabai hijau Rp37.000/kg; sumber sekunder satu pedagang."
+LCID0088,market,MK-BP0056,Garam Halus,11250,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0056,Garam,STRONG_MATCH_WITH_CAVEAT,"Garam Halus ada di SISKAPERBAPO; garam olahan/bergaram, bukan produksi lokal."
+LCID0089,market,MK-BP0057,Gula Kristal Putih,17000,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0057,Gula pasir,STRONG_MATCH_WITH_CAVEAT,Gula Kristal Putih ada di SISKAPERBAPO; gula olahan.
+LCID0090,market,MK-BP0072,Susu Bubuk Merk Bendera/Indomilk (Instant) 400 gr/dos,115625,kg (harga),2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,BP0072,Susu bubuk,STRONG_MATCH_WITH_CAVEAT,Susu Bubuk merek Bendera/Indomilk 400 gr/dos ada di SISKAPERBAPO (dua merek); produk olahan impor/industri.
+LCID0091,market,MK-UNMAPPED,Beras Premium,16050,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Beras premium; master tidak punya grade premium terpisah
+LCID0092,market,MK-UNMAPPED,Jagung Pipilan Kering,7125,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Jagung pipilan ≠ Beras jagung putih (BP0002)
+LCID0093,market,MK-UNMAPPED,Ikan Asin Teri,80000,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Ikan asin teri ≠ Ikan teri kering mentah (BP0012)
+LCID0094,market,MK-UNMAPPED,Daging Ayam Kampung,56250,ekor,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master ayam kampung; ayam generik BP0009
+LCID0095,market,MK-UNMAPPED,Telur Ayam Kampung,41250,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master telur ayam kampung
+LCID0096,market,MK-UNMAPPED,Susu Kental Manis Bendera/Indomilk,12125,370 gr/kl,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master susu kental manis
+LCID0097,market,MK-UNMAPPED,Ketela Pohon,4375,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Ketela pohon mentah ≠ Tepung gaplek (BP0003)
+LCID0098,market,MK-UNMAPPED,Kacang Hijau,27125,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master kacang hijau
+LCID0099,market,MK-UNMAPPED,Ikan Bandeng,30500,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master ikan bandeng
+LCID0100,market,MK-UNMAPPED,Ikan Kembung,31750,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master ikan kembung
+LCID0101,market,MK-UNMAPPED,Ikan Tuna,36000,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master tuna
+LCID0102,market,MK-UNMAPPED,Ikan Tongkol,32000,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master tongkol
+LCID0103,market,MK-UNMAPPED,Ikan Cakalang,33750,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master cakalang
+LCID0104,market,MK-UNMAPPED,Kedelai Impor/Lokal,10950,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master kedelai
+LCID0105,market,MK-UNMAPPED,Indomie Rasa Kari Ayam,3500,bungkus,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master mie instan
+LCID0106,market,MK-UNMAPPED,Minyak Goreng Kemasan/Minyakita,22000/15700,liter,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Master hanya BP0033 minyak sawit generik; tidak dipetakan ke varian kemasan
+LCID0107,market,MK-UNMAPPED,Telur Ayam Kampung,41250,kg,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Tidak ada master
+LCID0108,market,MK-UNMAPPED,Garam Bata,1000,buah,2026,S11,Tabel harga konsumen Kab Madiun 2026-12-19,,,NO_MATCH,Garam bata per buah tidak dikonversi ke kg; master Garam generik BP0056
+LCID0109,production,PROD-EXTRA-109,Jagung,54035.54,ton,2024,S04,Tabel 2.94 RPJMD 2024,BP0002,Beras jagung putih,IDENTITY_UNRESOLVED,Jagung umum ≠ Beras jagung putih
+LCID0110,production,PROD-EXTRA-110,Jagung,54035.54,ton,2024,S04,Tabel 2.94 RPJMD 2024,BP0037,Jagung muda,PARTIAL_MATCH,Jagung pipilan/matang umum ≠ Jagung muda; identitas ambigu S32
+LCID0111,production,PROD-EXTRA-111,Ubi (ubi kayu/ubi jalar),10647.28,ton,2024,S04,Tabel 2.94 RPJMD 2024,BP0003,Tepung gaplek,PARTIAL_MATCH,Ubi kayu bahan mentah ≠ Tepung gaplek olahan
+LCID0112,production,PROD-EXTRA-112,Kelapa,212.60,ton,2025,S01,Tabel 5.2.2 DDA 2026,BP0031,Gula aren,PARTIAL_MATCH,Kelapa bahan mentah ≠ Gula aren olahan
+LCID0113,production,PROD-EXTRA-113,Kelapa,212.60,ton,2025,S01,Tabel 5.2.2 DDA 2026,BP0040,Kelapa parut,PARTIAL_MATCH,Kelapa bahan mentah ≠ Kelapa parut olahan
+LCID0114,production,PROD-EXTRA-114,Tebu,176160 / 13416.4,ton,2024/2025,S04,Tabel 2.23 RPJMD 2024 / Tabel 5.2.2 DDA 2026,BP0057,Gula pasir,PARTIAL_MATCH,Tebu bahan mentah bukan Gula pasir olahan; angka 2025* tabel 5.2.2 mencurigakan

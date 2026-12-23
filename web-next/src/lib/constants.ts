@@ -86,6 +86,10 @@ export const DAY_LABELS: Readonly<Record<DayOfWeek, string>> = {
   minggu: "Minggu",
 };
 
+/** Hari ini dalam penamaan jadwal (`DAYS` dimulai dari Senin). */
+export const todayDayOfWeek = (date = new Date()): DayOfWeek =>
+  DAYS[(date.getDay() + 6) % 7] ?? "senin";
+
 /** Hari distribusi MBG: Senin–Sabtu (Juknis BGN 401.1/2025). */
 export const SPPG_DAYS: readonly DayOfWeek[] = [
   "senin",

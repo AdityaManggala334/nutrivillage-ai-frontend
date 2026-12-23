@@ -1,0 +1,8 @@
+{
+  "count": 120,
+  "statuses": {
+    "QUARANTINED": 109,
+    "DISPLAY_ONLY": 8,
+    "DEVELOPMENT_CALCULATION": 3
+  }
+}

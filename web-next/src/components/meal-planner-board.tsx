@@ -149,8 +149,18 @@ export function MealPlannerBoard() {
   };
 
   const weeklyTotal = entries.reduce((total, entry) => total + entry.recipe.estimatedCost, 0);
-  const weeklyEnergy = entries.reduce((total, entry) => total + entry.recipe.nutrition.calories, 0);
-  const weeklyProtein = entries.reduce((total, entry) => total + entry.recipe.nutrition.protein, 0);
+  const energyLengkap =
+    entries.length > 0 &&
+    entries.every((entry) => entry.recipe.nutrition.calories !== null);
+  const proteinLengkap =
+    entries.length > 0 &&
+    entries.every((entry) => entry.recipe.nutrition.protein !== null);
+  const weeklyEnergy = energyLengkap
+    ? entries.reduce((total, entry) => total + (entry.recipe.nutrition.calories ?? 0), 0)
+    : null;
+  const weeklyProtein = proteinLengkap
+    ? entries.reduce((total, entry) => total + (entry.recipe.nutrition.protein ?? 0), 0)
+    : null;
   const budgetWeek = target?.dailyBudget ?? profileQuery.data?.dailyBudget;
   const energyTarget = target ? target.dailyEnergy * 7 : null;
   const proteinTarget = target ? target.dailyProtein * 7 : null;
@@ -161,15 +171,21 @@ export function MealPlannerBoard() {
   const rekap = [
     {
       label: "Energi",
-      value: `${formatNumber(Math.round(weeklyEnergy))} kkal`,
+      value:
+        weeklyEnergy === null
+          ? "Belum tersedia"
+          : `${formatNumber(Math.round(weeklyEnergy))} kkal`,
       target: energyTarget ? `${formatNumber(Math.round(energyTarget))} kkal` : null,
-      ratio: pct(weeklyEnergy, energyTarget),
+      ratio: weeklyEnergy === null ? null : pct(weeklyEnergy, energyTarget),
     },
     {
       label: "Protein",
-      value: `${formatNumber(Math.round(weeklyProtein))} g`,
+      value:
+        weeklyProtein === null
+          ? "Belum tersedia"
+          : `${formatNumber(Math.round(weeklyProtein))} g`,
       target: proteinTarget ? `${formatNumber(Math.round(proteinTarget))} g` : null,
-      ratio: pct(weeklyProtein, proteinTarget),
+      ratio: weeklyProtein === null ? null : pct(weeklyProtein, proteinTarget),
     },
     {
       label: "Biaya",
@@ -503,7 +519,10 @@ export function MealPlannerBoard() {
                         </span>
                       ) : null}
                       <span className="block text-xs text-stone-500 dark:text-stone-400">
-                        {recipe.category}, {recipe.nutrition.protein} g protein
+                        {recipe.category},{" "}
+                        {recipe.nutrition.protein === null
+                          ? "protein belum tersedia"
+                          : `${recipe.nutrition.protein} g protein`}
                       </span>
                     </span>
                     <span className="shrink-0 text-xs font-semibold tabular-nums text-stone-700 dark:text-stone-200">

@@ -1,0 +1,292 @@
+domain,ref_id,nama,status,effective_status,alasan
+HARGA_BAHAN_PRICES,74,Beras jagung putih,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,75,Tepung gaplek,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,76,Bihun,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,78,Tempe kedelai murni,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,79,Tahu,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,84,Ikan teri,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,86,Taoge,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,87,Kembang turi / bunga turi,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,88,Bayam,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,89,Labu siam,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,96,Jahe,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,97,Kunyit,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,98,Lengkuas,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,99,Ketumbar,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,100,Kluwek,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,101,Petis udang pasta,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,102,Kecap,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,103,Gula aren,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,104,Santan dengan air,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,106,Balungan sapi,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,107,Belimbing wuluh,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,109,Jagung muda,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,110,Kacang panjang,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,111,Kangkung,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,112,Kelapa parut,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,114,Kikil sapi,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,115,Mentimun,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,116,Mie telur,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,117,Nanas,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,118,Pisang kluthuk,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,119,Selada,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,120,Tomat hijau,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,122,Asam jawa,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,123,Bawang daun,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,124,Cabai,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,126,Daun jeruk,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,127,Daun salam,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,130,Jeruk nipis,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,131,Jinten,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,132,Kemiri,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,133,Kencur,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,134,Merica,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,135,Seledri,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,136,Serai,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,137,Temu kunci,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,138,Beras untuk kuah menir,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,139,Pisang kepok,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,140,Jeruk manis,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,141,Semangka,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,142,"Nanas, segar",UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_PRICES,143,Susu sapi,UNVERIFIED,UNVERIFIED,belum diverifikasi admin
+HARGA_BAHAN_SCRAPED,1,Beras Premium,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,3,Gula Kristal Putih,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,4,Minyak Goreng Curah,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,5,Minyak Goreng Kemasan Premium,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,6,Minyak Goreng MINYAKITA,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,7,Daging Sapi Paha Belakang,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,8,Daging Ayam Ras,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,9,Daging Ayam Kampung,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,10,Telur Ayam Ras,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,11,Telur Ayam Kampung,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,12,Susu Kental Manis Merk Bendera,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,13,Susu Kental Manis Merk Indomilk,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,14,Susu Bubuk Merk Bendera (Instant),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,15,Susu Bubuk Merk Indomilk (Instant),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,16,Jagung Pipilan Kering,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,17,Garam Beryodium Bata,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,18,Garam Beryodium Halus,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,19,Terigu Protein Sedang (Kemasan),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,20,Kedelai Impor,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,21,Kedelai Lokal,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,22,Indomie Rasa Kari Ayam,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,23,Cabe Merah Keriting,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,24,Cabe Merah Besar,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,25,Cabe Rawit Merah,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,26,Bawang Merah,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,27,Bawang Putih Sinco/Honan,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,28,Ikan Asin Teri,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,29,KACANG HIJAU,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,30,KACANG TANAH,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,31,KETELA POHON,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,32,KOL/KUBIS,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,33,KENTANG,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,34,Tomat Merah,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,35,WORTEL,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,37,Ikan Bandeng,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,38,Ikan Kembung,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,39,Ikan Tuna,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,40,Ikan Tongkol,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,41,Ikan Cakalang,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,42,GAS ELPIGI 3 Kg,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,43,Beras Premium,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,44,Beras Medium,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,45,Gula Kristal Putih,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,46,Minyak Goreng Curah,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,47,Minyak Goreng Kemasan Premium,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,48,Minyak Goreng Kemasan Sederhana,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,49,Minyak Goreng MINYAKITA,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,50,Daging Sapi Paha Belakang,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,51,Daging Ayam Ras,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,52,Daging Ayam Kampung,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,53,Telur Ayam Ras,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,54,Telur Ayam Kampung,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,55,Susu Kental Manis Merk Bendera,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,56,Susu Kental Manis Merk Indomilk,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,57,Jagung Pipilan Kering,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,58,Garam Beryodium Bata,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,59,Garam Beryodium Halus,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,60,Terigu Protein Sedang (Kemasan),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,61,Kedelai Impor,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,62,Kedelai Lokal,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,63,Indomie Rasa Kari Ayam,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,64,Cabe Merah Keriting,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,65,Cabe Merah Besar,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,66,Cabe Rawit Merah,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,67,Bawang Merah,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,68,Bawang Putih Sinco/Honan,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,69,Ikan Asin Teri,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,70,KACANG HIJAU,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,71,KACANG TANAH,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,72,KETELA POHON,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,73,KOL/KUBIS,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,74,KENTANG,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,75,Tomat Merah,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,76,WORTEL,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,77,BUNCIS,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,79,Semen Tiga Roda,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,80,Semen Padang,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,81,Semen Dynamix,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,82,Ikan Bandeng,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,83,Ikan Kembung,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,84,Ikan Tuna,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,85,Ikan Tongkol,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,86,Ikan Cakalang,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,87,KAYU BALOK MERANTI (4 X 10),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,88,Papan Meranti (4m X 3cm X 20mm),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,89,TRIPLEK (6MM),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,90,Besi Beton 6 mm (12/9m),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,91,Besi Beton 8 mm (12/9m),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,92,Besi Beton 10 mm (12/9m),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,93,Besi Beton 12 mm (12/9m),UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin; satuan tidak terkonversi (berat/isi tidak diketahui)
+HARGA_BAHAN_SCRAPED,94,Paku Ukuran 10Cm,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,95,Paku Ukuran 2 Cm,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,96,Paku Ukuran 3Cm,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,97,Paku Ukuran 4Cm,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,98,Paku Ukuran 5Cm,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,99,Paku Ukuran 7Cm,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,100,GAS ELPIGI 3 Kg,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,101,Pupuk KCL Non Subsidi,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,102,Pupuk NPK Non Subsidi,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,103,Pupuk SP 35 Non Subsidi,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,104,Pupuk Urea Non Subsidi,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+HARGA_BAHAN_SCRAPED,105,Pupuk ZA Non Subsidi,UNVERIFIED,UNVERIFIED,belum dipetakan/diverifikasi admin
+SIAP_SANTAP,1,DEPOT NASI PECEL BU SUL — Nasi Pecel Nasi + Pecel + Peyek/ ( Tempe Jika Masih),UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,2,DEPOT NASI PECEL BU SUL — Pecelan Sayur + Sambel + Peyek,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,3,DEPOT NASI PECEL BU SUL — Rawon Kuah + Daging (Tanpa Nasi ),UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,4,DEPOT NASI PECEL BU SUL — Soto Ayam Kuah + Suwir Ayam + Bihun + Cambah,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,5,DEPOT NASI PECEL BU SUL — Nasi,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,6,DEPOT NASI PECEL BU SUL — Es Teh,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,7,DEPOT NASI PECEL BU SUL — Es Jeruk,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,8,DEPOT NASI PECEL BU SUL — Teh Panas,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,9,DEPOT NASI PECEL BU SUL — Jeruk Panas,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,10,DEPOT NASI PECEL BU SUL — Kopi,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,11,DEPOT NASI PECEL BU SUL — Nutrisari,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,12,DEPOT NASI PECEL BU SUL — Tora Susu,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,13,DEPOT NASI PECEL BU SUL — Top Kopi,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,14,DEPOT NASI PECEL BU SUL — Aqua Gelas,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,15,DEPOT NASI PECEL BU SUL — Aqua 600 ML,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,16,DEPOT NASI PECEL BU SUL — Tempe,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,17,DEPOT NASI PECEL BU SUL — Lempeng Isi 10,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,18,DEPOT NASI PECEL BU SUL — Tempe Kripik Isi 8,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,19,DEPOT NASI PECEL BU SUL — Telur Ceplok,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,20,DEPOT NASI PECEL BU SUL — Telur Dadar,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,21,DEPOT NASI PECEL BU SUL — Krupuk Besar Isi 10,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,22,DEPOT NASI PECEL BU SUL — Heci (Ote Ote),UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,23,DEPOT NASI PECEL BU SUL — Tahu Isi,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,24,DEPOT NASI PECEL BU SUL — Krupuk Isi 8,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,25,DEPOT NASI PECEL BU SUL — Sundukan Usus,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,26,DEPOT NASI PECEL BU SUL — Sundukan Telur Isi 4,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,27,DEPOT NASI PECEL BU SUL — Telur Asin,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,28,DEPOT NASI PECEL BU SUL — Peyek Isi 8,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,29,DEPOT NASI PECEL BU SUL — Pisang Goreng,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,30,"Nasi Pecel & Soto Bu Siti, Buluh — Nasi Pecel Tempe/Krupuk/Peyek",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,31,"Nasi Pecel & Soto Bu Siti, Buluh — Soto Daging + Nasi",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,32,"Nasi Pecel & Soto Bu Siti, Buluh — Nasi Putih",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,33,"Nasi Pecel & Soto Bu Siti, Buluh — Peyek / Tempe Kripik Isi 10",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,34,"Nasi Pecel & Soto Bu Siti, Buluh — Krupuk",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,35,"Nasi Pecel & Soto Bu Siti, Buluh — Tempe/Tahu",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,36,"Nasi Pecel & Soto Bu Siti, Buluh — Sayur Soto Minimal 10rb",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,37,"Nasi Pecel & Soto Bu Siti, Buluh — Jeruk (Panas / Dingin)",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,38,"Nasi Pecel & Soto Bu Siti, Buluh — Teh Panas / Dingin",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,39,"Nasi Pecel & Soto Bu Siti, Buluh — Kopi",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,40,"Nasi Pecel & Soto Bu Siti, Buluh — Minum Sachet (Panas/Dingin) Etc Nutrisari, White Koffie",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,41,"Warung 46 Soto Ayam Dan Gado Gado — Soto Ayam + Nasi Putih Soto Ayam di lengkapi dengan potongan telur ayam, bihun, ayam suwir, Jeruk nipis (pisah) dan sambal (pisah) dan tidak ketinggalan untuk nasi hangatnya.",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,42,Warung 46 Soto Ayam Dan Gado Gado — Soto Ayam + Nasi putih dan Es Jeruk Disajikan  1 Porsi Soto Ayam + Nasi Putih Hangat dan Manisnya Es Jeruk,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,43,Warung 46 Soto Ayam Dan Gado Gado — Gado Gado dan Es Jeruk Disajikan 1 Porsi Gado Gado + krupuk dan dinginnya Es Jeruk,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,44,"Warung 46 Soto Ayam Dan Gado Gado — Soto Ayam Soto Ayam di lengkapi dengan potongan telur ayam, bihun, ayam suwir, Jeruk nipis (pisah) dan sambal (pisah). Tanpa Nasi",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,45,"Warung 46 Soto Ayam Dan Gado Gado — Gado - Gado Komposisi Lontong,Kentang,Selada,Kol dan Krupuk",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,46,Warung 46 Soto Ayam Dan Gado Gado — Soto Ayam+Nasi Putih dan Es Teh,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,47,Warung 46 Soto Ayam Dan Gado Gado — Gado-gado dan Es Teh,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,48,Warung 46 Soto Ayam Dan Gado Gado — Nasi Putih Hangat,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,49,Warung 46 Soto Ayam Dan Gado Gado — Es Teh Es Teh Manis/Es Teh Tawar,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,50,Warung 46 Soto Ayam Dan Gado Gado — Teh Hangat Teh Hangat Manis/Teh Hangat Tawar,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,51,Warung 46 Soto Ayam Dan Gado Gado — Es Jeruk Es Jeruk Peras,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,52,Warung 46 Soto Ayam Dan Gado Gado — Jeruk Hangat Jeruk Hangat Peras,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,53,Warung 46 Soto Ayam Dan Gado Gado — Kopi Hitam,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,54,Warung 46 Soto Ayam Dan Gado Gado — Krupuk Putih,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,55,Warung 46 Soto Ayam Dan Gado Gado — Krupuk Kuning,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,56,"Warung Bento, Alun - Alun — Nasi Soto Ayam Nasi + soto ayam + sambal + kecap + jeruk nipis",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,57,"Warung Bento, Alun - Alun — Nasi Soto Daging Nasi + soto daging + sambal + kecap + jeruk nipis",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,58,"Warung Bento, Alun - Alun — Nasi Soto Babat Nasi + soto babat + sambal + kecap + jeruk nipis",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,59,"Warung Bento, Alun - Alun — Nasi Bali Tahu Nasi + tahu bali + sambel terasi",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,60,"Warung Bento, Alun - Alun — Nasi Campur Lauk Tahu Bali Nasi + kulupan + sambel pecel + Serundeng + Kering Tempe + Tahu Bumbu Bali",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,61,"Warung Bento, Alun - Alun — Nasi Ayam Goreng Nasi + ayam goreng + lalapan + sambal terasi",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,62,"Warung Bento, Alun - Alun — Nasi Bali Telur Nasi + telur bali + sambal terasi",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,63,"Warung Bento, Alun - Alun — Ayam Goreng Ayam goreng + lalapan + sambal terasi",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,64,"Warung Bento, Alun - Alun — Nasi Bali Ayam Nasi + ayam bali + sambal terasi",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,65,"Warung Bento, Alun - Alun — Nasi Campur Lauk Telur Nasi + kulupan + sambal pecel + Serundeng + Kering Tempe + Telur Bumbu Bali",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,66,"Warung Bento, Alun - Alun — Sayur Soto Ayam Soto ayam (Tanpa Nasi) + sambal + kecap + jeruk nipis",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,67,"Warung Bento, Alun - Alun — Sayur Soto Daging Soto daging (Tanpa Nasi) + sambal + kecap + jeruk nipis",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,68,"Warung Bento, Alun - Alun — Sayur Soto Babat Soto babat (Tanpa Nasi) + sambal + kecap + jeruk nipis",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,69,"Warung Bento, Alun - Alun — Nasi Campur Nasi + kulupan + sambal pecel + Serundeng + Kering Tempe + Bumbu Bali",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,70,"Warung Bento, Alun - Alun — Nasi Campur Lauk Ayam Nasi + kulupan + sambal pecel + Serundeng + Kering Tempe + Ayam Bumbu Bali",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,71,"Warung Bento, Alun - Alun — Nasi Pecel Lauk Telur Nasi + kulupan + sambal pecel + Serundeng + Kering Tempe + telur",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,72,"Warung Bento, Alun - Alun — Nasi Pecel Lauk Ayam Nasi + kulupan + sambal pecel + ayam",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,73,"Warung Bento, Alun - Alun — Nasi Putih",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,74,"Warung Bento, Alun - Alun — Nasi Pecel Nasi + Kulupan + Sambal Pecel + Serundeng + Kering Tempe + Kerupuk / Peyek",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,75,"Warung Bento, Alun - Alun — Gorengan Tempe",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,76,"Warung Bento, Alun - Alun — Sunduk Jeroan Ayam",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,77,"Warung Bento, Alun - Alun — Krupuk Bandung",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,78,"Warung Bento, Alun - Alun — Babat",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,79,"Warung Bento, Alun - Alun — Iso",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,80,"Warung Bento, Alun - Alun — Tempe Keripik",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,81,"Warung Bento, Alun - Alun — Perkedel Kentang",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,82,"Warung Bento, Alun - Alun — Es Teh",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,83,"Warung Bento, Alun - Alun — Teh Hangat",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,84,"Warung Bento, Alun - Alun — Es Jeruk",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,85,"Warung Bento, Alun - Alun — Jeruk Hangat",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,86,"Warung Bento, Alun - Alun — Kopi",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,87,"Warung Dama, Mangu Harjo — Siomay Siomay +krupuk",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,88,"Warung Dama, Mangu Harjo — Nasi Pecel Telor Dadar",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,89,"Warung Dama, Mangu Harjo — Soto Ayam + Nasi Soto Ayam + Nasi",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,90,"Warung Dama, Mangu Harjo — Kopi Hitam",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,91,"Warung Dama, Mangu Harjo — Kopi Susu",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,92,"Warung Dama, Mangu Harjo — Wedang Jahe",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,93,"Warung Dama, Mangu Harjo — Susu Jahe",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,94,"Warung Dama, Mangu Harjo — Nasi Pecel Ayam",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,95,"Warung Dama, Mangu Harjo — Ayam Penyet Nasi +ayam +sambel +lalapan",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,96,"Warung Dama, Mangu Harjo — Mie Ayam Bakso",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,97,"Warung Dama, Mangu Harjo — Seblak Special Level: 1 / 2 / 3",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,98,"Warung Dama, Mangu Harjo — Nasi Ayam Geprek",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,99,"Warung Dama, Mangu Harjo — Gado-gado Komplit",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,100,"Warung Dama, Mangu Harjo — Nasi Ayam Bakar Ayam Bakar + Nasi +sambal Lalapan",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,101,"Warung Dama, Mangu Harjo — Nasi Kuning Ayam Nasi Kuning Ayam",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,102,"Warung Dama, Mangu Harjo — Nasi Urap-urap +ayam Ayam Bakar/ayam Goreng",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,103,"Warung Dama, Mangu Harjo — Telor  Penyett +nasi Telor Dipenyet",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,104,"Warung Dama, Mangu Harjo — Kopi Jahe",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,105,"Warung Dama, Mangu Harjo — Es Jeruk/jeruk Anget 8000",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,106,"Warung Dama, Mangu Harjo — Ronde",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,107,"Warung Dama, Mangu Harjo — Pop Ice Segala Rasa",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,108,"Warung Dama, Mangu Harjo — Es Tomat/wedang Tomat 8000",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,109,"Warung Dama, Mangu Harjo — Cemoe",UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,110,Warung Nasi Pecel Mbk Sri — Nasi Pecel Pedas Nasi+sayuran+sambal+kering+serundeng+ Peyek+ Lalapan,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,111,Warung Nasi Pecel Mbk Sri — Ayam Geprek Ngehits Nasi+ayam+sambal+lalapan,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,112,Warung Nasi Pecel Mbk Sri — Nasi Pecel Wader Nasi+sambel Sayuran+tempe/peyek+lalapan+serundeng Kering+ikan Wader,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,113,Warung Nasi Pecel Mbk Sri — Nasi Wader Sambel Bawang Nasi+ikan Wader+sambal+lalapan+,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,114,Warung Nasi Pecel Mbk Sri — Nasi Sambal Paru Nasi. Sambal Paru Lalapan,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,115,Warung Nasi Pecel Mbk Sri — Sundukan Telur Puyuh,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,116,Warung Nasi Pecel Mbk Sri — Sundukan Ati Ampela,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,117,Warung Nasi Pecel Mbk Sri — Paru Sapi,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,118,Warung Nasi Pecel Mbk Sri — Usus Sunduk,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,119,Warung Nasi Pecel Mbk Sri — Babat Sapi,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,120,Warung Nasi Pecel Mbk Sri — Soto Daging Nasi+soto,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,121,Warung Nasi Pecel Mbk Sri — Soto Ayam Nasi + Soto Ayam,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,122,Warung Nasi Pecel Mbk Sri — Sayur Soto Daging Sayu Saja(tanpa Nasi)Soto Daging+pelengkap,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,123,Warung Nasi Pecel Mbk Sri — Sayur Soto Ayam Sayur Kuah Soto Ayam(tanpa Nasi). Pelengkap,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,124,Warung Nasi Pecel Mbk Sri — Soto Babat Nasi Soto Babat Campur Jeroan,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,125,Warung SORASEM — Nasi Paru Pedas Nasi + Paru Pedas + Timun + Kemangi,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,126,Warung SORASEM — Nasi Urap Nasi + Urap + Timun + Kemangi,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,127,Warung SORASEM — Nasi Pecel Nasi + Pecel + Kering Tempe + Serundeng + Timun + Kemangi,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,128,Warung SORASEM — Nasi Jotos Nasi + Kering Tempe + Mie + Telur Dadar + Sambel Teri,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,129,Warung SORASEM — Soto Ayam Nasi + Soto Ayam + Telur + Sambel,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,130,Warung SORASEM — Tahu Bacem,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,131,Warung SORASEM — Tempe Bacem,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,132,Warung SORASEM — Telur Ceplok,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,133,Warung SORASEM — Ikan Asin,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,134,Warung SORASEM — Ayam Goreng,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,135,Warung SORASEM — Lempeng Isi 3,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,136,Warung SORASEM — Es Cappuccino,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,137,Warung SORASEM — Es Jeruk,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"
+SIAP_SANTAP,138,Warung SORASEM — Es Teh,UNVERIFIED,UNVERIFIED,"sumber publik agregator; perlu pemeriksaan admin (harga delivery vs dine-in, porsi)"

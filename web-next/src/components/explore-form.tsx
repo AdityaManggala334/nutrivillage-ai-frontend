@@ -32,6 +32,7 @@ import {
   ExploreFormSchema,
   ExploreMemberSchema,
   MEAL_SLOT_OPTIONS,
+  defaultMealSlots,
   totalMembers,
   type ExploreFormData,
   type ExploreMember,
@@ -198,7 +199,7 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
   const [members, setMembers] = useState<ExploreMember[]>([]);
   const [preferences, setPreferences] = useState<string[]>(["Sayur"]);
   const [allergies, setAllergies] = useState<string[]>([]);
-  const [mealSlots, setMealSlots] = useState<MealSlotValue[]>(["sarapan", "makan_siang", "makan_malam"]);
+  const [mealSlots, setMealSlots] = useState<MealSlotValue[]>(() => defaultMealSlots(3));
   const [includeSusu, setIncludeSusu] = useState(true);
   const [errors, setErrors] = useState<FormErrors>({});
   const [dialog, setDialog] = useState<{ index: number | null; draft: MemberDraft } | null>(null);
@@ -230,9 +231,10 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
     setBudgetInput(String(profile.dailyBudget));
     setPreferences(profile.preferences);
     setAllergies(profile.avoidedIngredients);
-    // Profil tidak menyimpan slot; gunakan default + mealsPerDay profil sebagai jumlah slot pertama.
-    const semuaSlot = MEAL_SLOT_OPTIONS.map((o) => o.value);
-    setMealSlots(semuaSlot.slice(0, Math.min(Math.max(profile.mealsPerDay, 1), 5)));
+    // Profil tidak menyimpan slot; "Pakai data keluarga" adalah permintaan
+    // eksplisit untuk memakai default slot profil, bukan menimpa pilihan manual
+    // saat pengguna hanya mengubah jumlah waktu makan.
+    setMealSlots(defaultMealSlots(profile.mealsPerDay));
     setIncludeSusu(profile.includeSusu);
     setErrors({});
   };
@@ -262,7 +264,7 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
     setMembers([]);
     setPreferences(["Sayur"]);
     setAllergies([]);
-    setMealSlots(["sarapan", "makan_siang", "makan_malam"]);
+    setMealSlots(defaultMealSlots(3));
     setIncludeSusu(true);
     setErrors({});
   };

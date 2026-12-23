@@ -9,12 +9,13 @@ import {
 
 /** Pemetaan resep dari backend (snake_case) ke model frontend. */
 export function toRecipe(payload: BackendRecipe): Recipe {
+  // Jangan mengubah NULL gizi menjadi 0; payload lama tetap kompatibel.
   const nutrition = payload.nutrition ?? {
-    calories: 0,
-    protein: 0,
-    carbohydrates: 0,
-    fat: 0,
-    fiber: 0,
+    calories: null,
+    protein: null,
+    carbohydrates: null,
+    fat: null,
+    fiber: null,
   };
   return RecipeSchema.parse({
     id: String(payload.id),
@@ -22,6 +23,7 @@ export function toRecipe(payload: BackendRecipe): Recipe {
     category: payload.category,
     description: payload.description?.trim() ? payload.description : payload.name,
     servings: payload.servings,
+    cookingTimeMin: payload.cooking_time_min,
     cookingSteps:
       payload.steps && payload.steps.length > 0
         ? payload.steps
@@ -34,11 +36,12 @@ export function toRecipe(payload: BackendRecipe): Recipe {
       estimatedPrice: Number(item.estimated_price),
     })),
     nutrition: {
-      calories: Number(nutrition.calories),
-      protein: Number(nutrition.protein),
-      carbohydrates: Number(nutrition.carbohydrates),
-      fat: Number(nutrition.fat),
-      fiber: Number(nutrition.fiber),
+      calories: nutrition.calories == null ? null : Number(nutrition.calories),
+      protein: nutrition.protein == null ? null : Number(nutrition.protein),
+      carbohydrates:
+        nutrition.carbohydrates == null ? null : Number(nutrition.carbohydrates),
+      fat: nutrition.fat == null ? null : Number(nutrition.fat),
+      fiber: nutrition.fiber == null ? null : Number(nutrition.fiber),
     },
     estimatedCost: Number(payload.estimated_cost),
     imageAlt: payload.image_alt ?? `Foto ${payload.name}`,
@@ -54,6 +57,19 @@ export function toRecipe(payload: BackendRecipe): Recipe {
     isVegetarian: payload.is_vegetarian,
     tags: payload.tags ?? [],
     priceUpdatedAt: payload.price_updated_at ?? new Date().toISOString(),
+    nutritionQuality: payload.nutrition_quality,
+    allergenQuality: payload.allergen_quality,
+    availabilityMeta: payload.availability_meta,
+    sourceMeta: payload.source_meta,
+    ingredientQuality: payload.ingredient_quality,
+    costTransparency: payload.cost_transparency ?? undefined,
+    warungPrices: payload.warung_prices ?? undefined,
+    eligibilityResep: payload.eligibility_resep ?? null,
+    eligibilityReason: payload.eligibility_reason ?? null,
+    statusKualitasResep: payload.status_kualitas_resep_final ?? null,
+    directServingCategory: payload.direct_serving_category ?? null,
+    basisPorsiStatus: payload.basis_porsi_status ?? null,
+    yieldStatus: payload.yield_status ?? null,
   });
 }
 

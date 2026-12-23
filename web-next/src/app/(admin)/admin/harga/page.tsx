@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdminMasterManager } from "@/components/admin-master-manager";
+import { AdminScrapedPrices } from "@/components/admin-scraped-prices";
 
 export const metadata: Metadata = {
   title: "Verifikasi Harga",
@@ -12,5 +13,10 @@ export const metadata: Metadata = {
  * menghapus, dan memverifikasi sebelum harga dipakai Recommendation Engine.
  */
 export default function AdminPricesPage() {
-  return <AdminMasterManager resource="prices" />;
+  return (
+    <div>
+      <AdminScrapedPrices />
+      <AdminMasterManager resource="prices" />
+    </div>
+  );
 }

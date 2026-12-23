@@ -1,0 +1,12 @@
+dari_status,ke_status,pemicu,syarat_bukti,aktor,efek_tampilan_publik
+(baru),UNVERIFIED,Entri observasi harga baru,"Harga rupiah > 0, tanggal pengamatan valid, menu & penyedia ada, deskripsi porsi terisi, source_reference terisi, evidence_reference terisi",Data steward / admin,Tidak tampil sebagai harga terkini; hanya antrean internal
+UNVERIFIED,REVIEWED,Tinjauan kelengkapan & kewajaran oleh peninjau,Identitas penyedia/menu diperiksa; porsi dijelaskan; bukan duplikat diketahui; sumber & bukti ada; bukan campuran paket/komponen,Admin/peninjau,Tampil dengan label REVIEWED (bukan harga terverifikasi)
+REVIEWED,VERIFIED,Verifikasi independen,Bukti primer/kontak ulang/dokumentasi resmi diperiksa; harga & porsi cocok; tanggal masih dalam masa berlaku,Verifikator/approver berbeda dari pencatat (usulan),Tampil dengan label VERIFIED
+UNVERIFIED,REJECTED,Tolak: data tidak valid/tidak dapat ditelusuri/duplikat/keliru identitas,Alasan penolakan + referensi bukti bila ada,Admin/peninjau,Tidak tampil publik; disimpan untuk audit
+REVIEWED,REJECTED,Tolak setelah tinjauan,"Alasan penolakan; mis. komposisi tidak cocok, bukti tidak cukup",Admin/peninjau,Tidak tampil publik; disimpan untuk audit
+VERIFIED,REJECTED,Pembatalan verifikasi (mis. bukti terbukti salah),Alasan + bukti pembatalan; bukan penghapusan,Admin/approver,Tidak tampil sebagai harga terverifikasi; riwayat status tetap
+REVIEWED,EXPIRED,Masa berlaku habis atau menu/penyedia dinyatakan tutup/berubah,Tanggal kedaluwarsa atau catatan penutupan/perubahan menu,Sistem (kebijakan) / admin,"Tampil hanya sebagai riwayat berlabel EXPIRED, tidak sebagai harga terkini"
+VERIFIED,EXPIRED,Masa berlaku habis atau menu/penyedia dinyatakan tutup/berubah,Tanggal kedaluwarsa atau catatan penutupan/perubahan menu,Sistem (kebijakan) / admin,"Tampil hanya sebagai riwayat berlabel EXPIRED, tidak sebagai harga terkini"
+EXPIRED,REJECTED,Koreksi bahwa data lama tidak sah,Alasan pembatalan; tidak menghapus baris,Admin/approver,Tidak tampil publik; audit tetap
+(baru),NOT_AVAILABLE,Tidak ada observasi yang memenuhi syarat,Tidak ada baris tersimpan; status turunan tampilan,Sistem/UI,"Tampilkan ""Belum tersedia"""
+EXPIRED,REVIEWED/VERIFIED,Tidak diizinkan memperpanjang baris lama,Perpanjangan dilakukan dengan observasi baru,-,Observasi baru dengan tanggal baru; baris lama tetap EXPIRED

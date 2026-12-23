@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { BrandLogo } from "@/components/brand-mark";
 
 const LINKS = [
   { label: "Beranda", href: "/landing-v3/#beranda" },
@@ -42,10 +43,7 @@ export function V3Nav() {
     >
       <div className="landing-container flex h-20 items-center justify-between">
         <Link href="/landing-v3" className="flex items-center gap-2.5" aria-label="NutriVillage AI, kembali ke beranda">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-brand text-sm font-bold text-white">NV</span>
-          <span className="font-body text-base font-bold tracking-wide text-cream">
-            NutriVillage <span className="text-gold">AI</span>
-          </span>
+          <BrandLogo markClassName="h-10 w-10" textClassName="font-body tracking-wide" onDark />
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden items-center gap-7 lg:flex">

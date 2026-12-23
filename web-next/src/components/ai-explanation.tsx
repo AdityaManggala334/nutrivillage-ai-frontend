@@ -71,11 +71,17 @@ export function AiExplanation({
   });
 
   return (
-    <div className="rounded-2xl border border-brand-100 bg-brand-50/50 p-4 dark:border-brand-900 dark:bg-brand-950/30">
+    <section
+      aria-labelledby="penjelasan-menu-heading"
+      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-stone-800 dark:text-stone-100">
-          <Sparkles className="size-4 text-brand-600" aria-hidden="true" /> Penjelasan menu
-        </p>
+        <h2
+          id="penjelasan-menu-heading"
+          className="flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-slate-50"
+        >
+          <Sparkles className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> Penjelasan menu
+        </h2>
         {sumber ? (
           <span className="text-[11px] text-stone-400">
             {LABEL_SUMBER[sumber]}
@@ -119,6 +125,6 @@ export function AiExplanation({
           {mutasi.error instanceof Error ? mutasi.error.message : "Gagal memuat penjelasan."}
         </p>
       ) : null}
-    </div>
+    </section>
   );
 }

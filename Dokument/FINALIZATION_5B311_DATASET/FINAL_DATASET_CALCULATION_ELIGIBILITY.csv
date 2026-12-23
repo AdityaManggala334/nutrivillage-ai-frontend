@@ -1,0 +1,21 @@
+eligibility_id,domain,file,classification,jumlah,total,persentase,aturan_penggunaan,contoh_id
+FEL001,NUTRISI,03b_status_nutrisi_per_atribut.csv,ELIGIBLE_FOR_CALCULATION,53,1314,4.0%,Boleh kalkulasi dengan basis 100 g + catatan BDD/yield,
+FEL002,NUTRISI,03b_status_nutrisi_per_atribut.csv,DISPLAY_ESTIMATE_ONLY,8,1314,0.6%,Hanya tampilan estimasi berlabel,
+FEL003,NUTRISI,03b_status_nutrisi_per_atribut.csv,NEEDS_HUMAN_REVIEW,657,1314,50.0%,Perlu review/sumber primer; jangan klaim final,
+FEL004,NUTRISI,03b_status_nutrisi_per_atribut.csv,QUARANTINED,184,1314,14.0%,Tidak untuk kalkulasi/rekomendasi final,
+FEL005,NUTRISI,03b_status_nutrisi_per_atribut.csv,NOT_AVAILABLE,412,1314,31.4%,NULL; jangan isi 0,
+FEL006,HARGA,05_harga_bahan.csv,PRODUCTION_CALCULATION,9,73,12.3%,Hanya VERIFIED + MADIUN_LOCAL,
+FEL007,HARGA,05_harga_bahan.csv,DEVELOPMENT_CALCULATION,13,73,17.8%,REVIEWED + MADIUN_LOCAL dengan catatan,
+FEL008,HARGA,05_harga_bahan.csv,DISPLAY_ONLY,51,73,69.9%,UNVERIFIED/proxy; tidak untuk biaya final,
+FEL009,RESEP_BARIS,04_resep_bahan.csv,DEVELOPMENT_CALCULATION,14,625,2.2%,Eligibility resep dihitung per menu S351; baris komponen mengikuti menu,
+FEL010,HIDANGAN,04c_katalog_hidangan_final.csv,DEVELOPMENT_CALCULATION,3,120,2.5%,Status menu S351; tidak ada resep PRODUCTION_CALCULATION,
+FEL011,RESEP_BARIS,04_resep_bahan.csv,DISPLAY_ONLY,11,625,1.8%,Eligibility resep dihitung per menu S351; baris komponen mengikuti menu,
+FEL012,HIDANGAN,04c_katalog_hidangan_final.csv,DISPLAY_ONLY,8,120,6.7%,Status menu S351; tidak ada resep PRODUCTION_CALCULATION,
+FEL013,RESEP_BARIS,04_resep_bahan.csv,QUARANTINED,600,625,96.0%,Eligibility resep dihitung per menu S351; baris komponen mengikuti menu,
+FEL014,HIDANGAN,04c_katalog_hidangan_final.csv,QUARANTINED,109,120,90.8%,Status menu S351; tidak ada resep PRODUCTION_CALCULATION,
+FEL015,ALERGEN,07_alergen_bahan.csv,NO_KNOWN_ALLERGEN,59,73,80.8%,Bukan eligibility kalkulasi gizi; wajib ditampilkan sesuai status; NO_KNOWN bukan bebas; cross-contact UNKNOWN 73/73,
+FEL016,ALERGEN,07_alergen_bahan.csv,CONTAINS,13,73,17.8%,Bukan eligibility kalkulasi gizi; wajib ditampilkan sesuai status; NO_KNOWN bukan bebas; cross-contact UNKNOWN 73/73,
+FEL017,ALERGEN,07_alergen_bahan.csv,UNKNOWN,1,73,1.4%,Bukan eligibility kalkulasi gizi; wajib ditampilkan sesuai status; NO_KNOWN bukan bebas; cross-contact UNKNOWN 73/73,BP0032
+FEL018,LOKAL,06_ketersediaan_bahan_lokal.csv,REVIEWED,10,10,100.0%,Bukti produksi lokal REVIEWED; 1/10 FK; produksi bukan bukti pasar/musim,LOC010
+FEL019,LOKAL,06b_ketersediaan_musiman.csv,DISPLAY_ONLY,1,74,1.4%,Hanya indikasi musiman media sekunder,BP0001
+FEL020,LOKAL,06b_ketersediaan_musiman.csv,NOT_AVAILABLE,72,74,97.3%,Tidak ada bukti musiman terverifikasi,72 bahan

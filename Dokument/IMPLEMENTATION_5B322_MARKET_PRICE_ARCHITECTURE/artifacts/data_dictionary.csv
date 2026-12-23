@@ -1,0 +1,71 @@
+entity,field,type,nullable,description,rule_or_allowed_values,notes
+market_vendors,vendor_id,UUID/CHAR(36),TIDAK,ID unik penyedia,Primary key,Jangan pakai data pribadi sebagai ID
+market_vendors,vendor_name,VARCHAR(160),TIDAK,Nama penyedia seperti teramati/disebut,Teks apa adanya; tidak dikarang,Bukan nama pemilik/orang
+market_vendors,vendor_type,VARCHAR(32),TIDAK,Jenis penyedia,Enum vendor_types.csv; default UNKNOWN,Jangan asumsikan dari nama
+market_vendors,kabupaten_kota,VARCHAR(64),TIDAK,Wilayah administratif sebenarnya,"Enum/daftar kode wilayah resmi; contoh KABUPATEN_MADIUN, KOTA_MADIUN","Simpan asal administratif, bukan hanya operasional"
+market_vendors,kode_wilayah,VARCHAR(16),YA,Kode wilayah administratif (BPS/Kemendagri),Referensi master wilayah,NULL bila belum terverifikasi
+market_vendors,kecamatan,VARCHAR(96),YA,Kecamatan lokasi penyedia,Teks resmi bila diketahui,Tidak menebak
+market_vendors,desa_kelurahan,VARCHAR(96),YA,Desa/kelurahan lokasi penyedia,Teks resmi bila diketahui,Tidak menebak
+market_vendors,address,VARCHAR(255),YA,Alamat lokasi usaha yang boleh disimpan,Hanya lokasi usaha; tanpa data pribadi sensitif,Dilarang menyimpan NIK/telepon pribadi tanpa dasar
+market_vendors,wilayah_operasional,VARCHAR(32),TIDAK,Klasifikasi operasional turunan,MADIUN_LOCAL untuk Kab./Kota Madiun; PROXY_JAWA_TIMUR; PROXY_LUAR_JAWA_TIMUR; UNKNOWN,"Diturunkan dari kabupaten_kota, tidak menimpa asal"
+market_vendors,source_reference,VARCHAR(255),TIDAK,Referensi sumber penemuan penyedia,Path/ID bukti atau deskripsi sumber,Tanpa data pribadi
+market_vendors,verification_status,VARCHAR(24),TIDAK,Status verifikasi identitas penyedia,"UNVERIFIED, REVIEWED, VERIFIED, REJECTED",Mengikuti kebijakan verifikasi
+market_vendors,vendor_status,VARCHAR(24),TIDAK,Status operasional teramati,"ACTIVE_OBSERVED, REPORTED_CLOSED, UNKNOWN",Dasar penandaan EXPIRED menu/observasi
+market_vendors,created_at,TIMESTAMP,TIDAK,Waktu dibuat,UTC/WIB konsisten,Audit
+market_vendors,updated_at,TIMESTAMP,TIDAK,Waktu diperbarui,UTC/WIB konsisten,Audit; tidak menimpa histori
+market_menus,market_menu_id,UUID/CHAR(36),TIDAK,ID unik menu penyedia,Primary key,
+market_menus,vendor_id,UUID/CHAR(36),TIDAK,FK ke market_vendors,FK; on delete restrict,Vendor tidak dihapus keras
+market_menus,vendor_menu_name,VARCHAR(160),TIDAK,Nama menu dari penjual,Teks asli dipertahankan,Tidak dinormalisasi menggantikan nama asli
+market_menus,standardized_menu_name,VARCHAR(120),YA,Nama menu standar pembanding,Teks dari taksonomi/katalog standar; NULL bila tidak ada padanan,Tidak memaksa mapping
+market_menus,menu_category,VARCHAR(32),TIDAK,Kategori menu,Enum menu_taxonomy.csv,UNKNOWN bila tidak yakin
+market_menus,menu_form,VARCHAR(24),TIDAK,Bentuk menu,"KOMPONEN_TUNGGAL, PAKET_LENGKAP, PAKET_SEBAGIAN, UNKNOWN",Wajib untuk aturan pembandingan
+market_menus,serving_description,VARCHAR(255),TIDAK,Deskripsi penyajian/porsi dari pengamatan,"Teks faktual (mis. ""1 porsi nasi + 1 potong ayam + sayur"")",Jangan tulis asumsi
+market_menus,package_components,JSON/TEXT,YA,Daftar komponen paket bila diketahui,JSON array; atau tabel anak market_menu_components,NULL bila tidak diketahui
+market_menus,portion_weight_g,"NUMERIC(8,1)",YA,Berat porsi dalam gram bila diukur,Positif; NULL bila tidak diukur,Dilarang mengubah NULL jadi 0
+market_menus,portion_weight_basis,VARCHAR(64),YA,Dasar/cara penimbangan,"mis. ditimbang langsung, label penyedia, tidak diukur",Jelaskan asal angka
+market_menus,recipe_mapping_id,FK recipes.id,YA,Resep NutriVillage yang dipetakan,Hanya bila mapping valid; NULL bila tidak ada,Jangan pakai ID resep lama tanpa pemetaan valid
+market_menus,mapping_status,VARCHAR(24),TIDAK,Status pemetaan resep,"UNMAPPED, CANDIDATE, VERIFIED_MATCH, REJECTED_DIFFERENT_COMPOSITION",Wajib bukti untuk VERIFIED_MATCH
+market_menus,mapping_evidence,TEXT/VARCHAR(255),YA,Bukti/alasan pemetaan,Referensi bukti komposisi,Wajib bila CANDIDATE/VERIFIED_MATCH/REJECTED
+market_menus,verification_status,VARCHAR(24),TIDAK,Status verifikasi menu,"UNVERIFIED, REVIEWED, VERIFIED, REJECTED",
+market_menus,first_observed_at,DATE,TIDAK,Tanggal pertama menu teramati,Tanggal pengamatan nyata,
+market_menus,last_observed_at,DATE,TIDAK,Tanggal terakhir menu teramati,Tanggal pengamatan nyata,
+market_menus,created_at,TIMESTAMP,TIDAK,Waktu dibuat,Audit,
+market_menus,updated_at,TIMESTAMP,TIDAK,Waktu diperbarui,Audit,
+market_price_observations,observation_id,UUID/CHAR(36),TIDAK,ID unik observasi harga,Primary key; append-only,Satu pengamatan = satu baris
+market_price_observations,market_menu_id,UUID/CHAR(36),TIDAK,FK ke market_menus,FK; restrict,
+market_price_observations,observed_price_idr,INTEGER/BIGINT,TIDAK,Harga teramati dalam Rupiah,> 0; bilangan bulat rupiah,Dilarang 0/negatif
+market_price_observations,observed_at,DATE,TIDAK,Tanggal harga diamati,Tidak boleh masa depan,Wajib
+market_price_observations,observation_method,VARCHAR(32),TIDAK,Metode pengamatan,"DIRECT_SURVEY, SELLER_PROVIDED, OFFICIAL_POSTER, PHONE_CONFIRMATION, PUBLIC_SOURCE, SECONDARY_SOURCE, OTHER",
+market_price_observations,source_type,VARCHAR(32),TIDAK,Jenis sumber,"PRIMARY_SURVEY, SELLER_STATEMENT, OFFICIAL_DOCUMENT, PUBLIC_WEB, SECONDARY_PUBLICATION",
+market_price_observations,source_reference,VARCHAR(255),TIDAK,Referensi sumber yang dapat ditelusuri,Path/ID dokumen atau deskripsi sumber,Tanpa data pribadi
+market_price_observations,portion_description,VARCHAR(255),TIDAK,Deskripsi porsi pada saat pengamatan,"Teks faktual; mis. ""1 porsi sedang, nasi 1 centong""",Wajib; bukan tebakan
+market_price_observations,portion_weight_g,"NUMERIC(8,1)",YA,Berat porsi bila diukur,Positif; NULL bila tidak diketahui,Jangan isi 0
+market_price_observations,price_status,VARCHAR(24),TIDAK,Status kualitas efektif observasi,"UNVERIFIED, REVIEWED, VERIFIED, REJECTED, EXPIRED",NOT_AVAILABLE bukan status baris
+market_price_observations,verification_status,VARCHAR(24),TIDAK,Status alur verifikasi,"UNVERIFIED, REVIEWED, VERIFIED, REJECTED",Tidak pernah EXPIRED; invarian dengan price_status
+market_price_observations,evidence_reference,VARCHAR(255),TIDAK,Referensi bukti,FK market_price_evidence.evidence_id atau referensi arsip,Wajib
+market_price_observations,notes,TEXT,YA,Catatan faktual,Tanpa data pribadi,
+market_price_observations,correction_of_observation_id,UUID/CHAR(36),YA,Observasi yang dikoreksi,Self-FK; koreksi = observasi baru,Baris lama tidak diubah/dihapus
+market_price_observations,recorded_by,FK users.id,TIDAK,Pengguna yang mencatat,Dari token server,Aktor audit
+market_price_observations,created_at,TIMESTAMP,TIDAK,Waktu pencatatan,Audit,Nilai harga tidak diubah setelah submit
+market_price_observations,updated_at,TIMESTAMP,TIDAK,Waktu perubahan status terakhir,Hanya metadata/status; harga tidak ditimpa,
+market_price_evidence,evidence_id,UUID/CHAR(36),TIDAK,ID unik bukti,Primary key,
+market_price_evidence,evidence_type,VARCHAR(32),TIDAK,Jenis bukti,"FOTO_PAPAN_MENU, CATATAN_SURVEI, STRUK, DAFTAR_HARGA_RESMI, TANGKAPAN_LAYAR_PUBLIK, LAINNYA",
+market_price_evidence,file_reference,VARCHAR(255),TIDAK,Lokasi penyimpanan bukti,Object storage privat/path arsip,Bukan URL publik berisi data pribadi
+market_price_evidence,sha256,CHAR(64),TIDAK,Hash integritas berkas,SHA-256,Deteksi perubahan
+market_price_evidence,captured_at,DATE/TIMESTAMP,YA,Waktu bukti diambil,Sesuai bukti; NULL bila tidak diketahui,Jangan mengarang
+market_price_evidence,captured_by,FK users.id,YA,Petugas pengambil bukti,Dari sesi server,
+market_price_evidence,contains_personal_data,BOOLEAN,TIDAK,Penanda data pribadi,default true sampai ditinjau; wajib redaksi,Privasi
+market_price_evidence,redaction_status,VARCHAR(24),TIDAK,Status redaksi,"PENDING, REDACTED, NOT_NEEDED, REJECTED",Tidak menampilkan wajah/plat/identitas pribadi
+market_menu_components,component_id,UUID/CHAR(36),TIDAK,ID komponen paket,Primary key,Opsional-normalisasi dari package_components
+market_menu_components,market_menu_id,UUID/CHAR(36),TIDAK,FK menu,FK,
+market_menu_components,component_role,VARCHAR(32),TIDAK,Peran komponen,"MAKANAN_POKOK, LAUK_HEWANI, LAUK_NABATI, SAYUR, BUAH, MINUMAN, LAINNYA",
+market_menu_components,component_name_raw,VARCHAR(120),TIDAK,Nama komponen di paket,Teks pengamatan,
+market_menu_components,quantity_description,VARCHAR(80),YA,Jumlah/porsi komponen,"mis. 1 potong, 1 centong",NULL bila tidak diketahui
+market_price_status_history,history_id,BIGINT,TIDAK,ID audit status,Primary key,Append-only
+market_price_status_history,observation_id,UUID/CHAR(36),TIDAK,FK observasi,FK,
+market_price_status_history,from_status,VARCHAR(24),YA,Status sebelumnya,NULL untuk status awal,
+market_price_status_history,to_status,VARCHAR(24),TIDAK,Status baru,Enum status,
+market_price_status_history,reason,VARCHAR(255),TIDAK,Alasan perubahan,Wajib,
+market_price_status_history,evidence_reference,VARCHAR(255),YA,Bukti pendukung perubahan,Wajib untuk VERIFIED/REJECTED/EXPIRED,
+market_price_status_history,changed_by,FK users.id,YA,Aktor perubahan,NULL untuk job sistem,
+market_price_status_history,changed_at,TIMESTAMP,TIDAK,Waktu perubahan,Audit,

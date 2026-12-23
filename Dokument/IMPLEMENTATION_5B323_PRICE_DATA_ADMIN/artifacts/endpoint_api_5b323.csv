@@ -1,0 +1,16 @@
+method,path,rbac,keterangan
+GET,/api/v1/admin/prices,Admin,Daftar harga bahan + metadata verifikasi
+POST,/api/v1/admin/prices,Admin,Tambah harga bahan (normalisasi server; default pending/UNVERIFIED)
+PATCH,/api/v1/admin/prices/{id},Admin,Ubah harga/metadata/status; tidak konversi ganda
+POST,/api/v1/admin/prices/{id}/verify,Admin,Setujui/tolak; approval butuh normalized kg/liter; default REVIEWED
+DELETE,/api/v1/admin/prices/{id},Admin,"Nonaktifkan (soft): is_active=false, status=rejected, riwayat tetap"
+GET,/api/v1/admin/scraped-prices,Admin,Daftar harga pasar SISKAPERBAPO + metadata normalisasi
+POST,/api/v1/admin/scraped-prices/{id}/verify,Admin,Setujui/tolak scraped; sinkron ke prices + metadata
+POST,/api/v1/admin/scraped-prices/refresh,Admin,Ambil data SISKAPERBAPO (fitur existing)
+GET/POST,/api/v1/admin/market-vendors,Admin,Daftar/tambah warung (hanya WARUNG_MAKAN)
+PATCH/DELETE,/api/v1/admin/market-vendors/{id},Admin,Ubah/nonaktifkan warung (soft)
+GET/POST,/api/v1/admin/market-menus,Admin,Daftar/tambah menu (kategori 9)
+PATCH/DELETE,/api/v1/admin/market-menus/{id},Admin,Ubah/nonaktifkan menu (soft)
+GET/POST,/api/v1/admin/market-observations,Admin,Daftar/tambah observasi harga siap santap (per penyajian)
+PATCH/DELETE,/api/v1/admin/market-observations/{id},Admin,Ubah status/harga; nonaktif=REJECTED (baris tetap)
+GET,/api/v1/admin/market-observations/{id}/history,Admin,Histori status append-only

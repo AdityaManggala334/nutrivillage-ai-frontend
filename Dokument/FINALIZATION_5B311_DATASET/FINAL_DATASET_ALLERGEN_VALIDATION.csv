@@ -1,0 +1,8 @@
+validation_id,domain,check,expected,actual,result,notes
+FVL001,ALERGEN,Jumlah alergen utama,73 ID unik,73,PASS,07_alergen_bahan satu baris/ID
+FVL002,ALERGEN,Status alergen,CONTAINS/UNKNOWN/NO_KNOWN_ALLERGEN,13/1/59,PASS,BP0032 UNKNOWN
+FVL003,ALERGEN,BP0030/BP0044 multi-komponen,Komponen dipertahankan,BP0030: kedelai + gandum/sulfit; BP0044: gluten + telur; 07b 79 baris,PASS,Tidak ada komponen dihapus
+FVL004,ALERGEN,BP0009/BP0010,Ada eksplisit,ada - NO_KNOWN_ALLERGEN REVIEWED,PASS,Tidak dianggap bebas
+FVL005,ALERGEN,Cross-contact,UNKNOWN 73/73,73/73 UNKNOWN,PASS,0 NO_CROSS_CONTACT_RISK
+FVL006,ALERGEN,Not guaranteed free,ya 73/73,73/73,PASS,NO_KNOWN_ALLERGEN bukan jaminan
+FVL007,ALERGEN,09 historis,Tidak aktif,arsip deprecated,PASS,Tidak dipakai untuk klaim alergen

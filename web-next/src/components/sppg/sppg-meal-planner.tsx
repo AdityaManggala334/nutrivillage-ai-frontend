@@ -69,7 +69,8 @@ function candidatesFor(recipes: readonly Recipe[], component: SppgComponent): Re
   });
 }
 
-const perPortionOf = (recipe: Recipe): number => recipe.estimatedCost / recipe.servings;
+// Backend menyimpan estimatedCost sebagai biaya per porsi, bukan per resep.
+const perPortionOf = (recipe: Recipe): number => recipe.estimatedCost;
 
 /** Satu hari paket MBG: 6 komponen, biaya, dan gizi dibanding target AKG. */
 function DayCard({
@@ -105,11 +106,24 @@ function DayCard({
     (total, component) => total + perPortionOf(entries[component]!.recipe),
     0,
   );
-  const kcal = filled.reduce((total, component) => total + entries[component]!.recipe.nutrition.calories, 0);
-  const protein = filled.reduce(
-    (total, component) => total + entries[component]!.recipe.nutrition.protein,
-    0,
-  );
+  const kcalLengkap =
+    filled.length > 0 &&
+    filled.every((component) => entries[component]!.recipe.nutrition.calories !== null);
+  const proteinLengkap =
+    filled.length > 0 &&
+    filled.every((component) => entries[component]!.recipe.nutrition.protein !== null);
+  const kcal = kcalLengkap
+    ? filled.reduce(
+        (total, component) => total + (entries[component]!.recipe.nutrition.calories ?? 0),
+        0,
+      )
+    : null;
+  const protein = proteinLengkap
+    ? filled.reduce(
+        (total, component) => total + (entries[component]!.recipe.nutrition.protein ?? 0),
+        0,
+      )
+    : null;
   const overBudget = budgetPerPortion !== null && costPerPortion > budgetPerPortion;
   const complete = missing.length === 0;
 
@@ -209,8 +223,13 @@ function DayCard({
         <p className="flex justify-between text-stone-500 tabular-nums">
           <span>Gizi</span>
           <span>
-            {Math.round(kcal)}/{Math.round(targetKcal)} kkal • {protein.toFixed(1)}/
-            {targetProtein.toFixed(1)} g
+            {kcal === null
+              ? "Kalori belum tersedia"
+              : `${Math.round(kcal)}/${Math.round(targetKcal)} kkal`}{" "}
+            •{" "}
+            {protein === null
+              ? "protein belum tersedia"
+              : `${protein.toFixed(1)}/${targetProtein.toFixed(1)} g`}
           </span>
         </p>
         {canFillFromPlan ? (
@@ -532,7 +551,9 @@ export function SppgMealPlanner() {
                           </span>
                           <span className="block text-xs text-stone-500">
                             {formatRupiah(Math.round(perPortion))}/porsi •{" "}
-                            {recipe.nutrition.protein} g protein
+                            {recipe.nutrition.protein === null
+                              ? "Protein belum tersedia"
+                              : `${recipe.nutrition.protein} g protein`}
                           </span>
                         </span>
                         <Badge tone={over ? "danger" : "brand"}>

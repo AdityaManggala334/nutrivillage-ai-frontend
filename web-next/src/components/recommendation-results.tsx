@@ -55,7 +55,7 @@ export function RecommendationResults({ payload }: RecommendationResultsProps) {
     return (
       <div aria-busy="true" aria-live="polite" className="space-y-4">
         <Skeleton className="h-28 w-full" />
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="flex flex-col gap-4">
           {/* Jumlah skeleton mengikuti frekuensi makan yang dipilih, supaya
               tata letak tidak melompat saat data tiba. */}
           {Array.from({ length: payload.mealsPerDay }).map((_, index) => (

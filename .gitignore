@@ -9,5 +9,30 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 .DS_Store
-Prompting/
-LAPORAN_MODUL8*
+# Env & rahasia
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+web-next/.env
+web-next/.env.*
+!web-next/.env.example
+
+# Python / backend runtime
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.tsbuildinfo
+
+# Database lokal (hanya salinan sanitized rilis yang diizinkan)
+*.db
+*.sqlite
+*.sqlite3
+!Dokument/GITHUB_RELEASE/database_backup/nv_demo_sanitized_*.db
+
+# Log sementara
+*.log

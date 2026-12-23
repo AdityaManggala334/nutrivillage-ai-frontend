@@ -1,0 +1,12 @@
+kriteria_id,kriteria,sumber_kriteria,status_saat_ini,bukti_dokumen,disetujui_oleh,tanggal_persetujuan,catatan
+K-01,DEC-01 s.d. DEC-05 sudah mendapatkan persetujuan,Stage 8 butir 1,BELUM_TERPENUHI,artifacts/decision_matrix.csv,,,Semua masih NEEDS_USER_APPROVAL
+K-02,DEC-06 s.d. DEC-08 sudah memiliki keputusan operasional,Stage 8 butir 2,BELUM_TERPENUHI,artifacts/decision_matrix.csv,,,Semua masih NEEDS_USER_APPROVAL
+K-03,Formulir survei telah disetujui,Stage 8 butir 3,DRAF_TERSEDIA_BELUM_DISETUJUI,06_FIELD_SURVEY_FORM.md; artifacts/survey_form_template.csv,,,Draf tersedia; persetujuan pengguna diperlukan
+K-04,Metode sampling telah disetujui,Stage 8 butir 4,DRAF_TERSEDIA_BELUM_DISETUJUI,04_WARUNG_AND_MENU_SAMPLING.md; 13_PILOT_DESIGN_OPTIONS.md,,,Opsi pilot dan jumlah sampel final belum dipilih
+K-05,Wilayah pilot telah ditentukan,Stage 8 butir 5,SEBAGIAN_DITETAPKAN,04; 13,,,Lingkup Kabupaten Madiun + Kota Madiun sudah; kecamatan/lokasi final belum disetujui
+K-06,Prosedur privasi telah disetujui,Stage 8 butir 6,BELUM_TERPENUHI,12_PRIVACY_AND_ETHICS.md; artifacts/privacy_checklist.csv,,,Butuh persetujuan DEC-03 dan prosedur retensi
+K-07,Peran pencatat dan verifikator jelas,Stage 8 butir 7,BELUM_TERPENUHI,02; 10; usulan matriks RBAC,,,Usulan tersedia; penunjukan personel dan RBAC final belum disetujui
+K-08,Metode bukti telah ditentukan,Stage 8 butir 8,DRAF_TERSEDIA_BELUM_DISETUJUI,05; 08; 12,,,Usulan: catatan/foto dengan izin; perlu persetujuan formulir
+K-09,Mekanisme penyimpanan data disepakati,Stage 8 butir 9,BELUM_TERPENUHI,02 DEC-03/DEC-04; 17,,,Penyimpanan bukti dan tabel database belum disetujui/diimplementasikan
+K-10,Data lokal dan proxy dapat dibedakan,Stage 8 butir 10,RANCANGAN_TERSEDIA_BELUM_DIVALIDASI,04; 07; 11,,,Aturan turunan wilayah tersedia; perlu disetujui dan diuji saat implementasi
+K-11,Tidak ada perubahan pada mesin SAW,Stage 8 butir 11,TERPENUHI_SAAT_INI,logs/baseline_5b3221.json; logs/final_state_5b3221.json,,,Tidak ada kode/DB berubah; wajib dipertahankan

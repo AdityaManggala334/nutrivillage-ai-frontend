@@ -1,0 +1,7 @@
+validation_id,domain,check,expected,actual,result,notes
+FVL001,HARGA,Jumlah harga,73,73,PASS,50 S36 updated/51 UNVERIFIED
+FVL002,HARGA,Status bukti,VERIFIED/REVIEWED/UNVERIFIED,9/13/51,PASS_WITH_CAVEATS,Tidak ada kenaikan status tanpa bukti
+FVL003,HARGA,Wilayah operasional,MADIUN_LOCAL=Kab+Kota; PROXY_JAWA_TIMUR,MADIUN_LOCAL 23; PROXY_JAWA_TIMUR 50,PASS,BP0066 Kota Madiun = MADIUN_LOCAL
+FVL004,HARGA,Satuan,kg/liter,kg 71; liter 2,PASS,Tidak ada konversi tanpa density
+FVL005,HARGA,Eligibility,Ketat sesuai status,PRODUCTION_CALCULATION 9; DEVELOPMENT_CALCULATION 13; DISPLAY_ONLY 51,PASS_WITH_CAVEATS,UNVERIFIED tidak untuk biaya final
+FVL006,HARGA,Provenance,Tidak hilang,73/73 sumber/url/status ada,PASS,S36 standard

@@ -1,0 +1,8 @@
+validation_id,domain,check,expected,actual,result,notes
+FVL001,NUTRISI,Jumlah bahan,73,73,PASS,03 berisi 73 id_bahan unik
+FVL002,NUTRISI,Sel kosong dipertahankan,412 sel kosong tetap kosong,412,PASS,Tidak ada imputasi nol
+FVL003,NUTRISI,Nilai negatif,0,0,PASS,Tidak ada nilai nutrien negatif
+FVL004,NUTRISI,Status kualitas,VERIFIED/ESTIMATED/UNVERIFIED,3/26/44,PASS,S33; tidak ada estimasi dilabeli VERIFIED
+FVL005,NUTRISI,Eligibility atribut,Matriks 73x18,ELIGIBLE_FOR_CALCULATION 53; DISPLAY_ESTIMATE_ONLY 8; QUARANTINED 184; NEEDS_HUMAN_REVIEW 657; NOT_AVAILABLE 412,PASS_WITH_CAVEATS,Gunakan 03b per atribut
+FVL006,NUTRISI,Bahan karantina S33,29,29,PASS,Karantina dipertahankan
+FVL007,NUTRISI,BDD kosong BP0012,Tetap kosong,kosong,PASS,Tidak diisi 0/100

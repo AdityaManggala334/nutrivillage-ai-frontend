@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  AllergenQualitySchema,
+  AvailabilityMetaSchema,
+  QualityMapSchema,
+} from "./quality";
+import { IngredientQualitySchema } from "./ingredient-quality";
 
 /* ------------------------------------------------------------------ */
 /* Enums domain (SKPL: kelompok usia, slot makan, hari, tujuan gizi)   */
@@ -54,11 +60,12 @@ export type RecommendationGoal = z.infer<typeof RecommendationGoalSchema>;
 /* ------------------------------------------------------------------ */
 
 export const NutritionInfoSchema = z.object({
-  calories: z.number().nonnegative(),
-  protein: z.number().nonnegative(),
-  carbohydrates: z.number().nonnegative(),
-  fat: z.number().nonnegative(),
-  fiber: z.number().nonnegative(),
+  // NULL berarti belum tersedia, bukan nol.
+  calories: z.number().nonnegative().nullable(),
+  protein: z.number().nonnegative().nullable(),
+  carbohydrates: z.number().nonnegative().nullable(),
+  fat: z.number().nonnegative().nullable(),
+  fiber: z.number().nonnegative().nullable(),
 });
 
 export const RecipeIngredientSchema = z.object({
@@ -69,12 +76,105 @@ export const RecipeIngredientSchema = z.object({
   estimatedPrice: z.number().nonnegative(),
 });
 
+export const CostTransparencyIngredientSchema = z
+  .object({
+    ingredient_id: z.number().int().nullable().optional(),
+    name: z.string(),
+    quantity: z.number(),
+    unit: z.string(),
+    quantity_per_portion: z.number().nullable().optional(),
+    bdd_percent: z.number().nullable().optional(),
+    price_id: z.number().int().nullable().optional(),
+    price_usable: z.boolean(),
+    price_status: z.string().nullable().optional(),
+    verification_status: z.string().nullable().optional(),
+    price_value: z.number().nullable().optional(),
+    price_unit: z.string().nullable().optional(),
+    price_original_value: z.number().nullable().optional(),
+    price_original_unit: z.string().nullable().optional(),
+    price_source_name: z.string().nullable().optional(),
+    price_source: z.string().nullable().optional(),
+    price_source_url: z.string().nullable().optional(),
+    price_source_date: z.string().nullable().optional(),
+    price_location: z.string().nullable().optional(),
+    price_eligibility: z.string().nullable().optional(),
+    conversion: z.string().nullable().optional(),
+    bdd_applied: z.boolean().optional(),
+    billed_amount: z.number().nullable().optional(),
+    billed_unit: z.string().nullable().optional(),
+    cost_per_portion: z.number().nullable().optional(),
+    cost_total_recipe: z.number().nullable().optional(),
+    cost_status: z.string().optional(),
+    reason: z.string().nullable().optional(),
+    oil_retention_note: z.string().nullable().optional(),
+  })
+  .passthrough();
+
+export const CostTransparencySchema = z
+  .object({
+    currency: z.string(),
+    per: z.string(),
+    servings: z.number().int().positive(),
+    complete: z.boolean(),
+    status: z.string(),
+    status_label: z.string(),
+    computed_total_per_portion: z.number().nullable(),
+    computed_total_per_portion_rounded: z.number().int().nullable(),
+    valid_count: z.number().int().nonnegative(),
+    invalid_count: z.number().int().nonnegative(),
+    total_ingredients: z.number().int().nonnegative(),
+    missing_ingredients: z.array(z.string()),
+    price_reference_dates: z.array(z.string()),
+    price_reference_date_latest: z.string().nullable(),
+    existing_recipe_estimated_cost: z.number().nullable().optional(),
+    matches_existing_estimate: z.boolean().nullable().optional(),
+    oil_retention_note: z.string().nullable(),
+    disclaimer: z.string(),
+    ingredients: z.array(CostTransparencyIngredientSchema),
+  })
+  .passthrough();
+
+export const WarungPriceSchema = z
+  .object({
+    id: z.number().int(),
+    vendor_id: z.number().int(),
+    vendor_name: z.string(),
+    vendor_type: z.string(),
+    kabupaten_kota: z.string().nullable().optional(),
+    location: z.string().nullable().optional(),
+    vendor_menu_name: z.string(),
+    standardized_menu_name: z.string().nullable().optional(),
+    menu_category: z.string(),
+    menu_form: z.string(),
+    serving_description: z.string().nullable().optional(),
+    observed_price_idr: z.number().int().nonnegative(),
+    original_unit: z.string(),
+    normalized_price: z.number().nullable().optional(),
+    normalized_unit: z.string().nullable().optional(),
+    source_name: z.string(),
+    source_url: z.string().nullable().optional(),
+    source_type: z.string(),
+    source_date: z.string().nullable().optional(),
+    collected_at: z.string().nullable().optional(),
+    verification_status: z.string(),
+    effective_status: z.string().nullable().optional(),
+    expires_at: z.string().nullable().optional(),
+    notes: z.string().nullable().optional(),
+  })
+  .passthrough();
+
+export type CostTransparencyIngredient = z.infer<typeof CostTransparencyIngredientSchema>;
+export type CostTransparency = z.infer<typeof CostTransparencySchema>;
+export type WarungPrice = z.infer<typeof WarungPriceSchema>;
+
 export const RecipeSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   category: z.string().min(1),
   description: z.string().min(1),
   servings: z.number().int().positive(),
+  /** Waktu memasak dari backend (menit); opsional untuk data lama. */
+  cookingTimeMin: z.number().int().nonnegative().optional(),
   cookingSteps: z.array(z.string().min(1)).min(1),
   ingredients: z.array(RecipeIngredientSchema).min(1),
   nutrition: NutritionInfoSchema,
@@ -101,6 +201,20 @@ export const RecipeSchema = z.object({
   tags: z.array(z.string()),
   /** FR-33 / NFR-06: tanggal verifikasi harga oleh admin (ISO-8601). */
   priceUpdatedAt: z.string().min(1),
+  /** Metadata kualitas per nutrien (additif). */
+  nutritionQuality: QualityMapSchema.optional(),
+  allergenQuality: AllergenQualitySchema.optional(),
+  availabilityMeta: AvailabilityMetaSchema.optional(),
+  sourceMeta: z.record(z.string(), z.unknown()).optional(),
+  ingredientQuality: z.array(IngredientQualitySchema).optional(),
+  costTransparency: CostTransparencySchema.optional(),
+  warungPrices: z.array(WarungPriceSchema).optional(),
+  eligibilityResep: z.string().nullable().optional(),
+  eligibilityReason: z.string().nullable().optional(),
+  statusKualitasResep: z.string().nullable().optional(),
+  directServingCategory: z.string().nullable().optional(),
+  basisPorsiStatus: z.string().nullable().optional(),
+  yieldStatus: z.string().nullable().optional(),
 });
 
 export type NutritionInfo = z.infer<typeof NutritionInfoSchema>;

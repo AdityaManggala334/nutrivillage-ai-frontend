@@ -1,0 +1,8 @@
+validation_id,domain,check,expected,actual,result,notes
+FVL001,RESEP,Jumlah resep/komponen,120 resep/625 baris,120/625,PASS,ID dan jumlah sama
+FVL002,RESEP,Perubahan kuantitas,Tidak ada perubahan kuantitas tanpa dasar,0 kuantitas diubah; 9 kandidat di 04b,PASS_WITH_CAVEATS,Basis 1 porsi belum terbukti; kandidat tidak diterapkan
+FVL003,RESEP,Metode dari sumber,38 metode S35 direview S351,38,PASS_WITH_CAVEATS,17 VALIDATED/21 VALIDATED_WITH_CAVEAT
+FVL004,RESEP,Yield/berat porsi,Tidak dikarang,yield_status UNKNOWN 625/625; tidak ada berat porsi,PASS_WITH_CAVEATS,Tidak ada angka yield/berat porsi yang dibuat
+FVL005,RESEP,Kelayakan menu,Tidak ada produksi tanpa dasar,"B=3, C=8, D=109; DEVELOPMENT_CALCULATION=3; DISPLAY_ONLY=8; QUARANTINED=109",PASS_WITH_CAVEATS,"Menu B tetap DEVELOPMENT, bukan PRODUCTION_CALCULATION"
+FVL006,RESEP,Direct serving,Kategori evaluasi,DIRECT_SERVING_NO_RECIPE_REQUIRED=17; RESEP_DIPERLUKAN=103,PASS,15 buah + M01/M02
+FVL007,RESEP,Satuan/kuantitas,Satuan valid; positif,g/ml valid; tidak ada kuantitas nonpositif,PASS,Tidak ada konversi ml ke g

@@ -1,0 +1,52 @@
+id,ingredient_id,ingredient_name,price,unit,status,verification_status,source,source_name,source_url,source_date,location,recorded_date,expires_at,eligibility_harga,dataset_version
+122,123,Asam jawa,45000,kg,pending,UNVERIFIED,estimasi uji; asam jawa,estimasi uji; asam jawa,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+106,107,Balungan sapi,30000,kg,pending,UNVERIFIED,estimasi uji; tulang sapi,estimasi uji; tulang sapi,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+123,124,Bawang daun,18000,kg,pending,UNVERIFIED,estimasi uji; bawang daun,estimasi uji; bawang daun,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+88,89,Bayam,12000,kg,pending,UNVERIFIED,estimasi uji; bayam,estimasi uji; bayam,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+107,108,Belimbing wuluh,18000,kg,pending,UNVERIFIED,estimasi uji; belimbing wuluh,estimasi uji; belimbing wuluh,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+74,75,Beras jagung putih,10000,kg,pending,UNVERIFIED,estimasi uji; beras jagung,estimasi uji; beras jagung,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+138,139,Beras untuk kuah menir,16050,kg,pending,UNVERIFIED,"PIHPS BI via panganindonesia.com, 2026-12-09; harga beras umum, bukan beras menir","PIHPS BI via panganindonesia.com, 2026-12-09; harga beras umum, bukan beras menir",https://panganindonesia.com/harga/kota/madiun/,2026-12-09,Kota Madiun (proxy beras),2026-12-09,2027-03-09,DISPLAY_ONLY,FINAL_5B311
+76,77,Bihun,18000,kg,pending,UNVERIFIED,estimasi uji; bihun kering,estimasi uji; bihun kering,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+124,125,Cabai,50000,kg,pending,UNVERIFIED,estimasi uji; cabai generik,estimasi uji; cabai generik,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+126,127,Daun jeruk,35000,kg,pending,UNVERIFIED,estimasi uji; daun jeruk,estimasi uji; daun jeruk,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+127,128,Daun salam,30000,kg,pending,UNVERIFIED,estimasi uji; daun salam,estimasi uji; daun salam,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+103,104,Gula aren,35000,kg,pending,UNVERIFIED,estimasi uji; gula aren,estimasi uji; gula aren,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+84,85,Ikan teri,80000,kg,pending,UNVERIFIED,"SISKAPERBAPO Jatim: Ikan Asin Teri, Kabupaten Madiun, 2026-12-21",SISKAPERBAPO Jatim,https://siskaperbapo.jatimprov.go.id/harga/tabel,2026-12-21,Kabupaten Madiun,2026-12-21,2027-03-21,DISPLAY_ONLY,FINAL_5B311
+109,110,Jagung muda,12000,kg,pending,UNVERIFIED,estimasi uji; jagung muda,estimasi uji; jagung muda,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+96,97,Jahe,30000,kg,pending,UNVERIFIED,estimasi uji; jahe,estimasi uji; jahe,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+140,141,Jeruk manis,18000,kg,pending,UNVERIFIED,estimasi uji; jeruk manis,estimasi uji; jeruk manis,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+130,131,Jeruk nipis,25000,kg,pending,UNVERIFIED,estimasi uji; jeruk nipis,estimasi uji; jeruk nipis,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+131,132,Jinten,90000,kg,pending,UNVERIFIED,estimasi uji; jinten,estimasi uji; jinten,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+110,111,Kacang panjang,16000,kg,pending,UNVERIFIED,estimasi uji; kacang panjang,estimasi uji; kacang panjang,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+111,112,Kangkung,10000,kg,pending,UNVERIFIED,estimasi uji; kangkung,estimasi uji; kangkung,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+102,103,Kecap,25000,kg,pending,UNVERIFIED,estimasi uji; kecap curah,estimasi uji; kecap curah,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+112,113,Kelapa parut,18000,kg,pending,UNVERIFIED,estimasi uji; kelapa parut,estimasi uji; kelapa parut,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+87,88,Kembang turi / bunga turi,25000,kg,pending,UNVERIFIED,estimasi uji; bunga turi,estimasi uji; bunga turi,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+132,133,Kemiri,55000,kg,pending,UNVERIFIED,estimasi uji; kemiri,estimasi uji; kemiri,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+133,134,Kencur,25000,kg,pending,UNVERIFIED,estimasi uji; kencur,estimasi uji; kencur,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+99,100,Ketumbar,80000,kg,pending,UNVERIFIED,estimasi uji; ketumbar kering,estimasi uji; ketumbar kering,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+114,115,Kikil sapi,45000,kg,pending,UNVERIFIED,estimasi uji; kikil sapi,estimasi uji; kikil sapi,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+100,101,Kluwek,50000,kg,pending,UNVERIFIED,estimasi uji; kluwek,estimasi uji; kluwek,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+97,98,Kunyit,25000,kg,pending,UNVERIFIED,estimasi uji; kunyit,estimasi uji; kunyit,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+89,90,Labu siam,10000,kg,pending,UNVERIFIED,estimasi uji; labu siam,estimasi uji; labu siam,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+98,99,Lengkuas,25000,kg,pending,UNVERIFIED,estimasi uji; lengkuas,estimasi uji; lengkuas,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+115,116,Mentimun,10000,kg,pending,UNVERIFIED,estimasi uji; mentimun,estimasi uji; mentimun,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+134,135,Merica,80000,kg,pending,UNVERIFIED,estimasi uji; merica,estimasi uji; merica,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+116,117,Mie telur,22000,kg,pending,UNVERIFIED,estimasi uji; mi telur basah,estimasi uji; mi telur basah,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+117,118,Nanas,16000,kg,pending,UNVERIFIED,estimasi uji; nanas,estimasi uji; nanas,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+142,143,"Nanas, segar",16000,kg,pending,UNVERIFIED,estimasi uji; nanas segar,estimasi uji; nanas segar,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+101,102,Petis udang pasta,60000,kg,pending,UNVERIFIED,estimasi uji; petis udang,estimasi uji; petis udang,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+139,140,Pisang kepok,15000,kg,pending,UNVERIFIED,estimasi uji; pisang kepok,estimasi uji; pisang kepok,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+118,119,Pisang kluthuk,12000,kg,pending,UNVERIFIED,estimasi uji; pisang kluthuk,estimasi uji; pisang kluthuk,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+104,105,Santan dengan air,20000,liter,pending,UNVERIFIED,estimasi uji; santan cair,estimasi uji; santan cair,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+119,120,Selada,18000,kg,pending,UNVERIFIED,estimasi uji; selada,estimasi uji; selada,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+135,136,Seledri,18000,kg,pending,UNVERIFIED,estimasi uji; seledri,estimasi uji; seledri,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+141,142,Semangka,12000,kg,pending,UNVERIFIED,estimasi uji; semangka,estimasi uji; semangka,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+136,137,Serai,20000,kg,pending,UNVERIFIED,estimasi uji; serai,estimasi uji; serai,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+143,144,Susu sapi,18000,kg,pending,UNVERIFIED,"estimasi uji; susu sapi segar, harga ekuivalen per kg untuk konsistensi unit","estimasi uji; susu sapi segar, harga ekuivalen per kg untuk konsistensi unit",,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+79,80,Tahu,14000,kg,pending,UNVERIFIED,estimasi uji; tahu,estimasi uji; tahu,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+86,87,Taoge,18000,kg,pending,UNVERIFIED,estimasi uji; taoge,estimasi uji; taoge,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+78,79,Tempe kedelai murni,18000,kg,pending,UNVERIFIED,estimasi uji; tempe,estimasi uji; tempe,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+137,138,Temu kunci,30000,kg,pending,UNVERIFIED,estimasi uji; temu kunci,estimasi uji; temu kunci,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+75,76,Tepung gaplek,12000,kg,pending,UNVERIFIED,estimasi uji; tepung gaplek,estimasi uji; tepung gaplek,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311
+120,121,Tomat hijau,14000,kg,pending,UNVERIFIED,estimasi uji; tomat hijau,estimasi uji; tomat hijau,,2026-12-13,Jawa Timur (proxy),2026-12-13,2027-03-13,DISPLAY_ONLY,FINAL_5B311

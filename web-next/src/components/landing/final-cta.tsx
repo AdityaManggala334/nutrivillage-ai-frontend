@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-mark";
 import { Reveal } from "@/components/motion/reveal";
 
 const MENU_LINKS = [
@@ -64,14 +65,7 @@ export function FinalCta() {
         <div className="landing-container">
           <div className="grid gap-10 lg:grid-cols-4">
             <div className="lg:col-span-2">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-brand text-sm font-bold text-white">
-                  NV
-                </span>
-                <span className="font-body text-base font-bold text-cream">
-                  NutriVillage <span className="text-gold">AI</span>
-                </span>
-              </div>
+              <BrandLogo markClassName="h-10 w-10" textClassName="font-body" onDark />
               <p className="mt-4 max-w-sm font-body text-sm leading-relaxed text-cream/60">
                 Aplikasi rekomendasi menu bergizi berbasis pangan lokal Kabupaten Madiun —
                 membantu keluarga dan dapur SPPG menyusun menu sehat tanpa menguras anggaran.

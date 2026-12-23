@@ -8,7 +8,6 @@ import {
   Heart,
   History,
   Home,
-  Leaf,
   LogOut,
   Menu,
   School,
@@ -21,6 +20,7 @@ import * as Popover from "@radix-ui/react-popover";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { BrandLogo } from "@/components/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useNotifications, useUnreadNotificationCount } from "@/hooks/use-notifications";
 import { initialsOf, useSession } from "@/hooks/use-session";
@@ -208,13 +208,7 @@ export function DashboardSidebar() {
       >
         <div className="flex h-[88px] items-center px-7">
           <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white">
-              <Leaf className="size-6" aria-hidden="true" />
-            </div>
-            <div>
-              <p className="text-[16px] font-bold tracking-tight text-stone-900">NutriVillage</p>
-              <p className="text-[10px] font-medium text-stone-400">AI</p>
-            </div>
+            <BrandLogo markClassName="h-10 w-10" />
           </Link>
         </div>
 
@@ -473,12 +467,6 @@ function AccountMenu({ compact }: { readonly compact?: boolean }) {
 /** Topbar dashboard — versi mobile + desktop. */
 export function DashboardTopbar() {
   const setSidebarOpen = useUIStore((state) => state.setSidebarOpen);
-  const pathname = usePathname();
-  const activeLink = [...FAMILY_NAV, ...SPPG_NAV, ...LAPANGAN_NAV]
-    .flatMap((group) => group.links)
-    .filter((link) => pathname === link.href || pathname.startsWith(`${link.href}/`))
-    .sort((a, b) => b.href.length - a.href.length)[0];
-  const PageIcon = activeLink?.icon ?? Compass;
 
   return (
     <>
@@ -493,10 +481,6 @@ export function DashboardTopbar() {
           >
             <Menu className="size-5" aria-hidden="true" />
           </button>
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
-            <Leaf className="size-4" aria-hidden="true" />
-          </div>
-          <span className="text-sm font-bold text-stone-900">NutriVillage AI</span>
         </div>
         <div className="flex items-center gap-3">
           <NotificationBell />
@@ -505,14 +489,7 @@ export function DashboardTopbar() {
       </header>
 
       {/* Desktop topbar */}
-      <header className="glass sticky top-0 z-30 hidden h-[72px] items-center justify-between border-x-0 border-t-0 border-b border-white/50 px-8 lg:flex dark:border-white/10">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-stone-50 text-stone-500">
-            <PageIcon className="size-[18px]" aria-hidden="true" />
-          </div>
-          <p className="text-sm text-stone-500">{activeLink?.label ?? "Dashboard"}</p>
-        </div>
-
+      <header className="glass sticky top-0 z-30 hidden h-[72px] items-center justify-end border-x-0 border-t-0 border-b border-white/50 px-8 lg:flex dark:border-white/10">
         <div className="flex items-center gap-5">
           <NotificationBell />
           <div className="h-6 w-px bg-stone-200" />

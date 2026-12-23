@@ -1,0 +1,11 @@
+file,change
+app/models/catalog.py,"Tambah kolom versi/aktif/status/eligibility/wilayah pada Ingredient, NutritionFact, LocalProductionRecord; bdd_percent nullable"
+app/models/recipe.py,Tambah kolom status/eligibility/direct serving/versi pada Recipe/RecipeIngredient
+app/models/price.py,Tambah kolom source_url/wilayah administratif-operasional/basis/eligibility/versi
+app/models/final_dataset.py,"Model baru mapping, final attributes, nutrition attribute status, allergen evidence, seasonal evidence, import batch"
+app/models/__init__.py,Import model baru
+scripts/migrate_p5_final_dataset_schema.py,Migration additive SQLite + rebuild nutrition_facts bdd nullable
+app/services/final_dataset_import.py,Importer final baru dry-run/idempotent/validasi/multi-alergen
+scripts/import_final_dataset.py,CLI importer final
+app/services/engine_data.py,Pilih bahan/resep final aktif; exclude QUARANTINED; NULL BDD tidak dianggap 100
+app/services/recommender.py,Gate ranking hanya DEVELOPMENT_CALCULATION jika final dataset aktif

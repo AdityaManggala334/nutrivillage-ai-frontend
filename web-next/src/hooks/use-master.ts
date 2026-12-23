@@ -14,7 +14,10 @@ export type MasterResource =
   | "regions"
   | "prices"
   | "food-safety"
-  | "articles";
+  | "articles"
+  | "market-vendors"
+  | "market-menus"
+  | "market-observations";
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
@@ -43,11 +46,12 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 
 const key = (resource: MasterResource) => ["admin-master", resource] as const;
 
-export function useMasterList(resource: MasterResource) {
+export function useMasterList(resource: MasterResource, enabled = true) {
   return useQuery({
     queryKey: key(resource),
     queryFn: ({ signal }) => request<MasterRow[]>(`/api/admin/${resource}`, { signal }),
     staleTime: 1000 * 60,
+    enabled,
   });
 }
 

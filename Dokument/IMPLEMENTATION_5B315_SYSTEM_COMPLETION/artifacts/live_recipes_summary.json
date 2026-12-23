@@ -1,0 +1,16 @@
+{
+  "count": 120,
+  "statuses": {
+    "('QUARANTINED', 'D_karantina')": 109,
+    "('DISPLAY_ONLY', 'C_draft_rekonstruksi')": 8,
+    "('DEVELOPMENT_CALCULATION', 'B_siap_dengan_catatan')": 3
+  },
+  "sample": {
+    "id": 154,
+    "name": "Acar Kuning Timun Wortel",
+    "eligibility_resep": "QUARANTINED",
+    "status_kualitas_resep_final": "D_karantina",
+    "direct_serving_category": "RESEP_DIPERLUKAN",
+    "eligibility_reason": "Resep dalam karantina; tidak memenuhi syarat rekomendasi aktif."
+  }
+}

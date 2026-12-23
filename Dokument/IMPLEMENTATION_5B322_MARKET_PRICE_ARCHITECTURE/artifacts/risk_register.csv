@@ -1,0 +1,18 @@
+risk_id,risiko,kemungkinan,dampak,uraian_dampak,mitigasi,status
+R-01,Data harga tidak representatif,Tinggi,Tinggi,Sampel hanya beberapa warung di satu kecamatan disajikan seolah mewakili Madiun,Tampilkan jumlah penyedia & sebaran wilayah; larang klaim generalisasi; label cakupan sampel; agregasi hanya kelompok sebanding,TERBUKA
+R-02,Perbedaan porsi,Tinggi,Tinggi,Harga satu potong vs satu porsi dibandingkan langsung,Wajib portion_description; menu_form; kelompok bandingkan per definisi porsi; weight NULL dibiarkan,TERBUKA
+R-03,Nama menu ambigu,Sedang,Tinggi,Menu bernama mirip tetapi komposisi/bentuk berbeda dianggap sama,vendor_menu_name asli + standardized_menu_name; mapping wajib bukti & status; tolak mapping komposisi beda,TERBUKA
+R-04,Harga tidak mutakhir,Tinggi,Sedang,Harga lama tampil sebagai harga terkini,Kebijakan masa berlaku + status EXPIRED; tampilkan tanggal survei; label riwayat,TERBUKA (perlu persetujuan masa berlaku)
+R-05,Sumber tidak dapat diverifikasi,Sedang,Tinggi,Harga dari mulut ke mulut tanpa bukti,evidence_reference wajib; status UNVERIFIED/REVIEWED dibatasi; REJECTED bila bukti tidak cukup,TERBUKA
+R-06,Penjual tutup/pindah,Sedang,Sedang,Outlet tutup namun harga tetap tampil,vendor_status + laporan lapangan; EXPIRED saat laporan tutup; verifikasi ulang berkala,TERBUKA
+R-07,Paket menu berubah,Sedang,Tinggi,Isi paket berubah tetapi harga dianggap sebanding,package_components + perubahan menu baru; observasi baru saat komposisi berubah,TERBUKA
+R-08,Duplikasi observasi,Sedang,Sedang,Satu survei tercatat berkali-kali memengaruhi rentang/agregat,Kunci duplikat kandidat + review manual; dedup hanya untuk bukti identik; jangan gabung variasi berbeda,TERBUKA
+R-09,Kebocoran data pribadi,Rendah-Sedang,Tinggi,"Foto/struk memuat wajah, plat, nomor telepon, atau identitas pemilik",Penyimpanan bukti terbatas; redaksi wajib; larang menyimpan data pribadi tidak perlu; akses berbasis peran,TERBUKA (perlu kebijakan retensi)
+R-10,Bias geografis,Tinggi,Sedang,"Hanya Kota Madiun yang tersurvei, Kabupaten Madiun terabaikan",Pisahkan asal kab/kota; target sampel per wilayah; tampilkan cakupan; jangan klaim representatif,TERBUKA
+R-11,Presisi semu dari rata-rata,Sedang,Sedang,Rata-rata dari sedikit observasi heterogen,"Tampilkan observasi individual & rentang; mean/median hanya dengan metode, n, homogenitas jelas; usulan awal tanpa mean/median",TERBUKA
+R-12,Kontaminasi data proxy ke lokal,Sedang,Tinggi,Harga luar Madiun dicampur ke rentang lokal,wilayah_operasional eksplisit; query default MADIUN_LOCAL; label PROXY_JAWA_TIMUR; larang penggabungan,TERBUKA
+R-13,Salah mapping ke resep/SAW,Rendah,Tinggi,Harga siap santap masuk input SAW/biaya resep/ranking,Arsitektur terpisah; status DISPLAY_ONLY; tidak ada FK ke perhitungan biaya; review kode saat implementasi,TERBUKA (gate desain)
+R-14,Kesalahan input harga/satuan,Sedang,Sedang,Harga 15.000 tercatat 150.000 atau salah porsi,Validasi rentang wajar & review dua mata; konfirmasi ulang; audit status,TERBUKA
+R-15,Bukti usang/tidak dapat diaudit,Sedang,Sedang,Hash/berkas bukti hilang atau berubah,sha256 + penyimpanan append-only; retensi arsip; audit berkala,TERBUKA
+R-16,Status ganda tidak konsisten,Rendah,Sedang,price_status dan verification_status saling bertentangan,Invarian status: price_status = verification_status atau EXPIRED; perubahan lewat transisi tervalidasi + audit,TERBUKA (uji saat implementasi)
+R-17,Penyalahgunaan peran petugas,Rendah,Tinggi,Petugas SPPG/umum menulis atau memverifikasi harga tanpa kewenangan,RBAC: tulis/verifikasi hanya peran terotorisasi; pemisahan pencatat vs verifikator; audit trail,TERBUKA (perlu persetujuan peran)

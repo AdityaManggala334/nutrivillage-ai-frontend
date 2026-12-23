@@ -53,11 +53,40 @@ const FOOD_SAFETY_VERIFICATION: Record<string, string> = {
   rejected: "Ditolak",
 };
 
+const VERIFICATION_OPTIONS = [
+  { value: "UNVERIFIED", label: "UNVERIFIED — belum diperiksa" },
+  { value: "REVIEWED", label: "REVIEWED — sudah ditinjau" },
+  { value: "VERIFIED", label: "VERIFIED — terverifikasi" },
+  { value: "REJECTED", label: "REJECTED — ditolak" },
+  { value: "EXPIRED", label: "EXPIRED — kedaluwarsa" },
+  { value: "NOT_AVAILABLE", label: "NOT_AVAILABLE — belum tersedia" },
+];
+const MENU_CATEGORY_OPTIONS = [
+  "MAKANAN_LENGKAP", "MAKANAN_POKOK", "LAUK_HEWANI", "LAUK_NABATI",
+  "SAYURAN", "BUAH", "MAKANAN_RINGAN", "MINUMAN", "OTHER",
+].map((c) => ({ value: c, label: c }));
+const READY_UNIT_OPTIONS = ["porsi", "paket", "gelas", "botol", "potong", "buah", "bungkus"].map(
+  (u) => ({ value: u, label: u }),
+);
+const SOFT_DELETE_RESOURCES: readonly MasterResource[] = [
+  "prices", "market-vendors", "market-menus", "market-observations",
+];
+
+function VerifikasiBadge({ value, effective }: { readonly value: string; readonly effective?: string }) {
+  const shown = effective && effective !== value ? effective : value;
+  const tone = shown === "VERIFIED" ? "brand" : shown === "REVIEWED" ? "harvest" : shown === "REJECTED" || shown === "EXPIRED" ? "danger" : "neutral";
+  return <Badge tone={tone}>{shown || "UNVERIFIED"}</Badge>;
+}
+
 type Ctx = {
   readonly ingredientName: (id: unknown) => string;
   readonly regionName: (id: unknown) => string;
+  readonly vendorName: (id: unknown) => string;
+  readonly menuName: (id: unknown) => string;
   readonly ingredients: MasterRow[];
   readonly regions: MasterRow[];
+  readonly vendors: MasterRow[];
+  readonly menus: MasterRow[];
 };
 
 type Field = {
@@ -220,36 +249,213 @@ const FLAT_CONFIG: Partial<Record<MasterResource, FlatConfig>> = {
   prices: {
     title: "Harga Pangan",
     description:
-      "Data harga bahan. Masukkan harga manual atau hasil scraper, lalu verifikasi agar boleh dipakai Recommendation Engine.",
+      "Data harga bahan. Masukkan harga asli + satuan (mis. kg, 400 gr/dos, 1 liter); server menormalkan ke kg/liter. Verifikasi agar boleh dipakai Recommendation Engine dan nonaktifkan tanpa menghapus riwayat.",
     columns: [
       { header: "Bahan", render: (r) => <span className="font-medium">{String(r.ingredient_name)}</span> },
       {
-        header: "Harga",
+        header: "Harga / satuan",
         align: "right",
-        render: (r) => <span className="tabular-nums">{formatRupiah(Number(r.price))} / {String(r.unit)}</span>,
+        render: (r) => (
+          <span className="tabular-nums">
+            {r.original_price != null
+              ? `${formatRupiah(Number(r.original_price))} / ${String(r.original_unit ?? r.unit)}`
+              : `${formatRupiah(Number(r.price))} / ${String(r.unit)}`}
+          </span>
+        ),
       },
-      { header: "Sumber", render: (r) => <SumberBadge value={String(r.source_type ?? "manual")} note={String(r.source ?? "")} /> },
-      { header: "Tanggal", render: (r) => formatDateId(String(r.recorded_date)) },
-      { header: "Status", align: "center", render: (r) => <AdminStatusBadge status={String(r.status) as AdminStatus} /> },
+      {
+        header: "Ternormalisasi",
+        align: "right",
+        render: (r) =>
+          r.normalized_price != null ? (
+            <span className="tabular-nums">{formatRupiah(Number(r.normalized_price))} / {String(r.normalized_unit)}</span>
+          ) : (
+            <span className="text-xs text-amber-700 dark:text-amber-400">Belum terkonversi</span>
+          ),
+      },
+      {
+        header: "Sumber",
+        render: (r) => (
+          <div className="min-w-0">
+            <SumberBadge value={String(r.source_type ?? "manual")} />
+            <p className="mt-0.5 max-w-xs truncate text-xs text-stone-500" title={String(r.source_name ?? r.source ?? "")}>
+              {String(r.source_name ?? r.source ?? "")}
+            </p>
+            {r.source_url ? (
+              <a href={String(r.source_url)} target="_blank" rel="noreferrer" className="text-xs text-brand-700 underline dark:text-brand-300">
+                buka sumber
+              </a>
+            ) : null}
+          </div>
+        ),
+      },
+      { header: "Tanggal sumber", render: (r) => (r.source_date ? formatDateId(String(r.source_date)) : "—") },
+      {
+        header: "Verifikasi",
+        align: "center",
+        render: (r) => (
+          <div className="space-y-1">
+            <VerifikasiBadge value={String(r.verification_status ?? "UNVERIFIED")} effective={r.effective_status ? String(r.effective_status) : undefined} />
+            {r.is_active === false ? <Badge tone="danger">NONAKTIF</Badge> : null}
+            {r.expires_at ? <p className="text-[10px] text-stone-500">exp {formatDateId(String(r.expires_at))}</p> : null}
+          </div>
+        ),
+      },
+      { header: "Status engine", align: "center", render: (r) => <AdminStatusBadge status={String(r.status) as AdminStatus} /> },
     ],
     fields: [
       { name: "ingredient_id", label: "Bahan", type: "select", required: true, options: [] },
-      { name: "price", label: "Harga (Rp)", type: "number", required: true },
-      { name: "unit", label: "Satuan", type: "text", placeholder: "kg / ikat / liter", required: true },
-      { name: "source", label: "Sumber data", type: "text", required: true, placeholder: "Pasar Madiun / Portal Pasar" },
+      { name: "price", label: "Harga asli (Rp)", type: "number", required: true, help: "Untuk baris baru: harga asli. Untuk baris lama: harga per satuan di kolom satuan." },
+      { name: "unit", label: "Satuan asli", type: "text", placeholder: "kg / liter / 400 gr/dos / ikat", required: true },
+      { name: "source", label: "Sumber data", type: "text", required: true, placeholder: "SISKAPERBAPO Jatim / Survei pasar" },
+      { name: "source_name", label: "Nama sumber (opsional)", type: "text", placeholder: "SISKAPERBAPO Jatim" },
+      { name: "source_url", label: "URL sumber (opsional)", type: "text" },
+      { name: "source_date", label: "Tanggal sumber (opsional; kosong = belum diketahui)", type: "date" },
+      { name: "location", label: "Lokasi (opsional)", type: "text", placeholder: "Kabupaten Madiun" },
+      { name: "verification_status", label: "Status verifikasi", type: "select", options: VERIFICATION_OPTIONS },
       { name: "recorded_date", label: "Tanggal pencatatan", type: "date" },
+      { name: "normalization_note", label: "Catatan normalisasi (opsional)", type: "textarea" },
+      { name: "is_active", label: "Aktif", type: "checkbox" },
     ],
     empty: {
       ingredient_id: "",
       price: 0,
       unit: "kg",
       source: "",
+      source_name: "",
+      source_url: "",
+      source_date: "",
+      location: "",
+      verification_status: "UNVERIFIED",
       recorded_date: new Date().toISOString().slice(0, 10),
+      normalization_note: "",
+      is_active: true,
     },
     idOf: (r) => Number(r.id),
     extraActions: (r) => (
       <AdminPriceActions id={Number(r.id)} status={String(r.status) as PriceStatus} />
     ),
+  },
+  "market-vendors": {
+    title: "Warung Makan",
+    description:
+      "Penyedia makanan siap santap. Kategori penjual hanya WARUNG_MAKAN. Data DISPLAY_ONLY — tidak masuk rekomendasi, biaya resep, SAW, atau GGL.",
+    columns: [
+      { header: "Nama warung", render: (r) => <span className="font-medium">{String(r.vendor_name)}</span> },
+      { header: "Kategori", render: (r) => <Badge tone="neutral">{String(r.vendor_type)}</Badge> },
+      { header: "Kab/Kota", render: (r) => String(r.kabupaten_kota ?? "—") },
+      { header: "Alamat", render: (r) => <span className="text-xs text-stone-500">{String(r.address ?? r.location ?? "—")}</span> },
+      { header: "Sumber", render: (r) => <span className="text-xs text-stone-500">{String(r.source_name)}</span> },
+      { header: "Tanggal", render: (r) => (r.source_date ? formatDateId(String(r.source_date)) : "—") },
+      {
+        header: "Status",
+        align: "center",
+        render: (r) => (
+          <div className="space-y-1">
+            <VerifikasiBadge value={String(r.verification_status ?? "UNVERIFIED")} />
+            {r.is_active === false ? <Badge tone="danger">NONAKTIF</Badge> : null}
+          </div>
+        ),
+      },
+    ],
+    fields: [
+      { name: "vendor_name", label: "Nama warung", type: "text", required: true },
+      { name: "vendor_type", label: "Kategori penjual", type: "select", required: true, options: [{ value: "WARUNG_MAKAN", label: "WARUNG_MAKAN" }] },
+      { name: "kabupaten_kota", label: "Kabupaten/Kota", type: "text", placeholder: "Kabupaten Madiun / Kota Madiun" },
+      { name: "kecamatan", label: "Kecamatan", type: "text" },
+      { name: "address", label: "Alamat", type: "text" },
+      { name: "location", label: "Lokasi ringkas", type: "text" },
+      { name: "source_name", label: "Nama sumber", type: "text", required: true },
+      { name: "source_url", label: "URL sumber", type: "text" },
+      { name: "source_type", label: "Jenis sumber", type: "text", required: true, placeholder: "PUBLIC_WEB_AGGREGATOR" },
+      { name: "source_date", label: "Tanggal sumber", type: "date" },
+      { name: "verification_status", label: "Status verifikasi", type: "select", options: VERIFICATION_OPTIONS },
+      { name: "notes", label: "Catatan", type: "textarea" },
+    ],
+    empty: {
+      vendor_name: "", vendor_type: "WARUNG_MAKAN", kabupaten_kota: "", kecamatan: "",
+      address: "", location: "", source_name: "", source_url: "",
+      source_type: "PUBLIC_WEB_AGGREGATOR", source_date: "", verification_status: "UNVERIFIED", notes: "",
+    },
+    idOf: (r) => Number(r.id),
+  },
+  "market-menus": {
+    title: "Menu Siap Santap",
+    description:
+      "Menu yang dijual warung. Kategori menu tetap 9; berat porsi NULL bila tidak diukur (jangan isi 0).",
+    columns: [
+      { header: "Menu", render: (r) => <span className="font-medium">{String(r.vendor_menu_name)}</span> },
+      { header: "Warung", render: (r) => String(r.vendor_name ?? "—") },
+      { header: "Kategori", render: (r) => <Badge tone="neutral">{String(r.menu_category)}</Badge> },
+      { header: "Bentuk", render: (r) => String(r.menu_form) },
+      { header: "Ketersediaan", render: (r) => String(r.availability_status ?? "AVAILABLE") },
+      {
+        header: "Status",
+        align: "center",
+        render: (r) => (
+          <div className="space-y-1">
+            <VerifikasiBadge value={String(r.verification_status ?? "UNVERIFIED")} />
+            {r.is_active === false ? <Badge tone="danger">NONAKTIF</Badge> : null}
+          </div>
+        ),
+      },
+    ],
+    fields: [
+      { name: "vendor_id", label: "Warung", type: "select", required: true, options: [] },
+      { name: "vendor_menu_name", label: "Nama menu dari penjual", type: "text", required: true },
+      { name: "menu_category", label: "Kategori menu", type: "select", required: true, options: MENU_CATEGORY_OPTIONS },
+      { name: "menu_form", label: "Bentuk menu", type: "select", required: true, options: ["KOMPONEN_TUNGGAL", "PAKET_LENGKAP", "PAKET_SEBAGIAN", "UNKNOWN"].map((v) => ({ value: v, label: v })) },
+      { name: "serving_description", label: "Deskripsi penyajian/porsi", type: "textarea", placeholder: "1 porsi nasi + sayur + peyek" },
+      { name: "availability_status", label: "Ketersediaan", type: "select", options: ["AVAILABLE", "NOT_AVAILABLE", "UNKNOWN"].map((v) => ({ value: v, label: v })) },
+      { name: "source_name", label: "Nama sumber", type: "text", required: true },
+      { name: "source_url", label: "URL sumber", type: "text" },
+      { name: "source_type", label: "Jenis sumber", type: "text", required: true },
+      { name: "source_date", label: "Tanggal sumber", type: "date" },
+      { name: "verification_status", label: "Status verifikasi", type: "select", options: VERIFICATION_OPTIONS },
+      { name: "notes", label: "Catatan", type: "textarea" },
+    ],
+    empty: {
+      vendor_id: "", vendor_menu_name: "", menu_category: "OTHER", menu_form: "UNKNOWN",
+      serving_description: "", availability_status: "AVAILABLE", source_name: "", source_url: "",
+      source_type: "PUBLIC_WEB_AGGREGATOR", source_date: "", verification_status: "UNVERIFIED", notes: "",
+    },
+    idOf: (r) => Number(r.id),
+  },
+  "market-observations": {
+    title: "Observasi Harga Siap Santap",
+    description:
+      "Harga pengamatan per penyajian (porsi/gelas/paket). DISPLAY_ONLY: tidak masuk biaya resep, SAW, atau GGL. Harga per porsi tidak dikonversi ke per 100 g; kedaluwarsa 90 hari tetap disimpan sebagai riwayat.",
+    columns: [
+      { header: "Menu", render: (r) => <span className="font-medium">{String(r.vendor_menu_name)}</span> },
+      { header: "Warung", render: (r) => String(r.vendor_name ?? "—") },
+      { header: "Kategori", render: (r) => <Badge tone="neutral">{String(r.menu_category)}</Badge> },
+      { header: "Harga", align: "right", render: (r) => <span className="tabular-nums">{formatRupiah(Number(r.observed_price_idr))} / {String(r.original_unit)}</span> },
+      { header: "Ternormalisasi", align: "right", render: (r) => r.normalized_price != null ? <span className="tabular-nums">{formatRupiah(Number(r.normalized_price))} / {String(r.normalized_unit)}</span> : <span className="text-xs text-amber-700">—</span> },
+      { header: "Sumber", render: (r) => <span className="text-xs text-stone-500">{String(r.source_name)}</span> },
+      { header: "Tanggal", render: (r) => (r.source_date ? formatDateId(String(r.source_date)) : "—") },
+      {
+        header: "Status",
+        align: "center",
+        render: (r) => <VerifikasiBadge value={String(r.verification_status)} effective={r.effective_status ? String(r.effective_status) : undefined} />,
+      },
+    ],
+    fields: [
+      { name: "market_menu_id", label: "Menu warung", type: "select", required: true, options: [] },
+      { name: "observed_price_idr", label: "Harga (Rp, bilangan bulat)", type: "number", required: true },
+      { name: "original_unit", label: "Satuan penyajian", type: "select", required: true, options: READY_UNIT_OPTIONS },
+      { name: "source_name", label: "Nama sumber", type: "text", required: true },
+      { name: "source_url", label: "URL sumber", type: "text" },
+      { name: "source_type", label: "Jenis sumber", type: "text", required: true },
+      { name: "source_date", label: "Tanggal sumber (opsional)", type: "date" },
+      { name: "location", label: "Lokasi", type: "text" },
+      { name: "verification_status", label: "Status verifikasi", type: "select", options: VERIFICATION_OPTIONS.filter((o) => o.value !== "NOT_AVAILABLE") },
+      { name: "notes", label: "Catatan", type: "textarea" },
+    ],
+    empty: {
+      market_menu_id: "", observed_price_idr: 0, original_unit: "porsi", source_name: "", source_url: "",
+      source_type: "PUBLIC_WEB_AGGREGATOR", source_date: "", location: "", verification_status: "UNVERIFIED", notes: "",
+    },
+    idOf: (r) => Number(r.id),
   },
   "food-safety": {
     title: "Keamanan Pangan",
@@ -368,7 +574,11 @@ function FieldInput({
       ? ctx.ingredients.map((i) => ({ value: String(i.id), label: String(i.name) }))
       : field.name === "region_id"
         ? ctx.regions.map((r) => ({ value: String(r.id), label: String(r.name) }))
-        : field.options ?? [];
+        : field.name === "vendor_id"
+          ? ctx.vendors.map((v) => ({ value: String(v.id), label: String(v.vendor_name) }))
+          : field.name === "market_menu_id"
+            ? ctx.menus.map((m) => ({ value: String(m.id), label: `${String(m.vendor_menu_name)} — ${String(m.vendor_name ?? "")}` }))
+            : field.options ?? [];
     return (
       <Select value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} required={field.required}>
         <option value="">— pilih —</option>
@@ -431,9 +641,12 @@ export function AdminMasterManager({
   /** Konten tambahan (mis. catatan kebijakan) di bawah judul halaman. */
   readonly note?: ReactNode;
 }) {
+  const isMarket = resource.startsWith("market-");
   const listQuery = useMasterList(resource);
-  const ingredientsQuery = useMasterList("ingredients");
-  const regionsQuery = useMasterList("regions");
+  const ingredientsQuery = useMasterList("ingredients", !isMarket);
+  const regionsQuery = useMasterList("regions", !isMarket);
+  const vendorsQuery = useMasterList("market-vendors", isMarket);
+  const menusQuery = useMasterList("market-menus", resource === "market-observations");
 
   const createMutation = useMasterCreate(resource);
   const updateMutation = useMasterUpdate(resource, FLAT_CONFIG[resource]?.upsert);
@@ -451,8 +664,12 @@ export function AdminMasterManager({
   const ctx: Ctx = {
     ingredients: ingredientsQuery.data ?? [],
     regions: regionsQuery.data ?? [],
+    vendors: vendorsQuery.data ?? [],
+    menus: menusQuery.data ?? [],
     ingredientName: (id) => String((ingredientsQuery.data ?? []).find((i) => i.id === id)?.name ?? "—"),
     regionName: (id) => String((regionsQuery.data ?? []).find((r) => r.id === id)?.name ?? "—"),
+    vendorName: (id) => String((vendorsQuery.data ?? []).find((v) => v.id === id)?.vendor_name ?? "—"),
+    menuName: (id) => String((menusQuery.data ?? []).find((m) => m.id === id)?.vendor_menu_name ?? "—"),
   };
 
   const config = FLAT_CONFIG[resource];
@@ -502,10 +719,15 @@ export function AdminMasterManager({
     const body: Record<string, unknown> = {};
     for (const field of config.fields) {
       const raw = values[field.name];
-      body[field.name] =
-        field.type === "number" ? Number(raw ?? 0)
-        : field.name.endsWith("_id") ? (raw === "" ? null : Number(raw))
-        : raw;
+      if (field.type === "number") {
+        body[field.name] = raw === "" || raw === undefined || raw === null ? (field.required ? 0 : null) : Number(raw);
+      } else if (field.type === "date") {
+        body[field.name] = raw === "" || raw === undefined || raw === null ? null : raw;
+      } else if (field.name.endsWith("_id")) {
+        body[field.name] = raw === "" || raw === undefined || raw === null ? null : Number(raw);
+      } else {
+        body[field.name] = raw;
+      }
     }
     try {
       if (config.upsert) {
@@ -524,9 +746,10 @@ export function AdminMasterManager({
 
   async function remove(row: MasterRow) {
     if (!config) return;
+    const soft = SOFT_DELETE_RESOURCES.includes(resource);
     try {
       await deleteMutation.mutateAsync(config.idOf(row));
-      toast.notify("success", "Data berhasil dihapus.");
+      toast.notify("success", soft ? "Data dinonaktifkan; riwayat tetap tersimpan." : "Data berhasil dihapus.");
     } catch (error) {
       toast.notify("danger", error instanceof Error ? error.message : "Gagal menghapus.");
     } finally {
@@ -620,8 +843,12 @@ export function AdminMasterManager({
       <ConfirmDialog
         open={confirmRow !== null}
         onOpenChange={(b) => (b ? setConfirmRow(confirmRow) : setConfirmRow(null))}
-        title="Hapus data ini?"
-        description={`Data "${String(confirmRow?.name ?? "")}" akan dihapus permanen dan tidak dapat dibatalkan.`}
+        title={SOFT_DELETE_RESOURCES.includes(resource) ? "Nonaktifkan data ini?" : "Hapus data ini?"}
+        description={
+          SOFT_DELETE_RESOURCES.includes(resource)
+            ? `Data "${String(confirmRow?.vendor_name ?? confirmRow?.vendor_menu_name ?? confirmRow?.ingredient_name ?? "data")}" akan dinonaktifkan. Baris & riwayat tidak dihapus.`
+            : `Data "${String(confirmRow?.name ?? "")}" akan dihapus permanen dan tidak dapat dibatalkan.`
+        }
         loading={deleteMutation.isPending}
         onConfirm={() => confirmRow && void remove(confirmRow)}
       />

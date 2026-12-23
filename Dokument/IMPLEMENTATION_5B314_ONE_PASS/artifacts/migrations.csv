@@ -1,0 +1,2 @@
+migration,script,status,notes
+p5_final_dataset_schema,scripts/migrate_p5_final_dataset_schema.py,APPLIED,25 kolom additive; nutrition_facts.bdd_percent nullable via rebuild; 7 tabel baru; legacy dipertahankan

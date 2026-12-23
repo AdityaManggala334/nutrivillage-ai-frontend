@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ButtonLink } from "@/components/ui";
 
@@ -12,12 +13,7 @@ export function SiteHeader() {
           className="flex items-center gap-2 rounded-lg"
           aria-label="NutriVillage AI, kembali ke beranda"
         >
-          <span className="press flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-sm font-bold text-white">
-            NV
-          </span>
-          <span className="text-base font-bold text-stone-900 dark:text-stone-50">
-            NutriVillage <span className="text-brand-600 dark:text-brand-400">AI</span>
-          </span>
+          <BrandLogo markClassName="h-9 w-9" />
         </Link>
         <nav aria-label="Navigasi utama" className="flex items-center gap-1">
           <ThemeToggle />

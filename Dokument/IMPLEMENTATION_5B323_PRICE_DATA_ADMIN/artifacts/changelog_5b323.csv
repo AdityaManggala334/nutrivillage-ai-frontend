@@ -1,0 +1,26 @@
+aksi,file,keterangan
+ADDED,nutrivillage-ai-backend-main/app/models/market.py,Model MarketVendor/MarketMenu/MarketPriceObservation/MarketPriceStatusHistory
+ADDED,nutrivillage-ai-backend-main/app/services/price_normalization.py,Normalisasi Decimal harga bahan & siap santap
+MODIFIED,nutrivillage-ai-backend-main/app/models/price.py,Kolom metadata/normalisasi/expiry pada Price & ScrapedPrice
+MODIFIED,nutrivillage-ai-backend-main/app/models/enums.py,Enum VerificationStatus & MarketMenuCategory (9)
+MODIFIED,nutrivillage-ai-backend-main/app/models/__init__.py,Registrasi model market_*
+MODIFIED,nutrivillage-ai-backend-main/app/schemas/market.py,Skema Price/Scraped + skema market_*
+MODIFIED,nutrivillage-ai-backend-main/app/routers/market.py,"CRUD admin market_*, soft delete, metadata harga bahan, normalisasi, histori"
+MODIFIED,nutrivillage-ai-backend-main/app/routers/lapangan.py,Isi metadata & normalisasi harga lapangan
+MODIFIED,nutrivillage-ai-backend-main/app/routers/master.py,Isi metadata/normalisasi koreksi harga admin
+MODIFIED,nutrivillage-ai-backend-main/app/services/siskaperbapo.py,Isi metadata/normalisasi saat scraping
+MODIFIED,nutrivillage-ai-backend-main/app/services/scraped_price_verification.py,Normalisasi paket + metadata saat approve scraped
+ADDED,nutrivillage-ai-backend-main/scripts/migrate_5b323_price_admin.py,Migrasi additive + backfill
+ADDED,nutrivillage-ai-backend-main/scripts/import_5b323_market_prices.py,Impor idempoten kedua domain
+ADDED,nutrivillage-ai-backend-main/tests/test_5b323_price_admin.py,8 uji backend stage 5B.3.23
+ADDED,nutrivillage-ai-frontend-main/web-next/src/app/(admin)/admin/harga-siap-santap/page.tsx,Halaman admin harga siap santap
+ADDED,nutrivillage-ai-frontend-main/web-next/src/components/admin-market-manager.tsx,Tab observasi/menu/warung
+MODIFIED,nutrivillage-ai-frontend-main/web-next/src/components/admin-master-manager.tsx,Kolom/field metadata harga + resource market + soft delete
+MODIFIED,nutrivillage-ai-frontend-main/web-next/src/components/admin-nav.tsx,Menu Harga Siap Santap
+MODIFIED,nutrivillage-ai-frontend-main/web-next/src/hooks/use-master.ts,Resource market_* + enabled
+MODIFIED,nutrivillage-ai-frontend-main/web-next/src/server/backend-api.ts,Tipe resource market_*
+MODIFIED,nutrivillage-ai-frontend-main/web-next/src/app/api/admin/[resource]/route.ts,Allowlist resource market_*
+MODIFIED,nutrivillage-ai-frontend-main/web-next/src/app/api/admin/[resource]/[id]/route.ts,Allowlist resource market_*
+MODIFIED,nutrivillage-ai-frontend-main/web-next/src/app/api/admin/prices/[id]/route.ts,Schema edit/verifikasi metadata baru
+MODIFIED,DB aktif ~/.nutrivillage/nv_demo.db,Tambah kolom/tabel + backfill + impor 7 warung/138 menu/138 observasi; 147 prices & 105 scraped utuh
+ADDED,Dokument/IMPLEMENTATION_5B323_PRICE_DATA_ADMIN/,18 laporan + artefak + log

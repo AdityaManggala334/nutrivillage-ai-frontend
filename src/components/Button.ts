@@ -2,7 +2,7 @@ import { type VariantProps, cva } from 'class-variance-authority';
 import { cn, escapeHtml } from './utils';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-150 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-60',
+  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-[background-color,color,box-shadow,transform] duration-150 focus-visible:outline-none active:scale-[0.96] disabled:pointer-events-none disabled:opacity-60',
   {
     variants: {
       intent: {

@@ -254,9 +254,14 @@ export function HistoryList({ lockedFilter }: HistoryListProps) {
                         {entry.recipe.name}
                       </Link>
                       <p className="mt-0.5 text-xs text-stone-600 dark:text-stone-300">
-                        {entry.recipe.nutrition.calories} kkal ·{" "}
-                        {entry.recipe.nutrition.protein} g protein ·{" "}
-                        {formatRupiah(entry.recipe.estimatedCost)}
+                        {entry.recipe.nutrition.calories === null
+                          ? "Kalori belum tersedia"
+                          : `${entry.recipe.nutrition.calories} kkal`}{" "}
+                        ·{" "}
+                        {entry.recipe.nutrition.protein === null
+                          ? "protein belum tersedia"
+                          : `${entry.recipe.nutrition.protein} g protein`}{" "}
+                        · {formatRupiah(entry.recipe.estimatedCost)}
                       </p>
                     </div>
 

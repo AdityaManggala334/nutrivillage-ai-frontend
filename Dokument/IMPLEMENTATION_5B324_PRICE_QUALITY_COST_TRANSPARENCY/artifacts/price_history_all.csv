@@ -1,0 +1,4 @@
+id,price_id,ingredient_id,ingredient_name,price,unit,recorded_date,source,source_type,status,action,changed_by,changed_at
+1,146,74,Beras giling,13175,kg,2026-12-21,"SISKAPERBAPO Jatim: Beras Medium, Kabupaten Madiun, 2026-12-21",scraper,approved,new,2,2026-12-22 09:43:56
+2,147,109,Buncis,10750,kg,2026-12-21,"SISKAPERBAPO Jatim: BUNCIS, Kabupaten Madiun, 2026-12-21",scraper,approved,new,2,2026-12-22 09:46:28
+3,84,85,Ikan teri,80000,kg,2026-12-21,"SISKAPERBAPO Jatim: Ikan Asin Teri, Kabupaten Madiun, 2026-12-21",manual,pending,changed,,2026-12-22 17:18:52

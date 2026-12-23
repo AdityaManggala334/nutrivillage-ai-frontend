@@ -1,0 +1,148 @@
+id,ingredient_id,ingredient_name,price,unit,status,verification_status,effective_status,normalized_price,normalized_unit,source_name,source_url,source_date,location,expires_at,is_active,eligibility_harga,dataset_version,recorded_date
+1,1,"Beras giling, mentah",12967,kg,approved,REVIEWED,REVIEWED,12967,kg,SP2KP,,,,,1,,LEGACY,2026-09-28
+2,2,"Beras jagung putih, kering, mentah",18000,kg,approved,REVIEWED,REVIEWED,18000,kg,Survei lapangan — identifikasi langsung harga pasar/toko lokal Madiun,,,,,1,,LEGACY,2026-12-10
+3,3,Tepung gaplek,19999,kg,approved,REVIEWED,REVIEWED,19999,kg,Marketplace seller Kab. Madiun,,,,,1,,LEGACY,2026-12-10
+4,4,"Bihun, mentah",25000,kg,approved,REVIEWED,REVIEWED,25000,kg,"Dokumen kegiatan/anggaran Desa Duren, Kabupaten Madiun",,,,,1,,LEGACY,2026-12-10
+5,5,Tepung terigu,12000,kg,approved,REVIEWED,REVIEWED,12000,kg,SP2KP,,,,,1,,LEGACY,2026-09-28
+6,6,"Tempe kedelai murni, mentah",18000,kg,approved,REVIEWED,REVIEWED,18000,kg,Survei lapangan — identifikasi langsung harga pasar/toko lokal Madiun,,,,,1,,LEGACY,2026-12-10
+7,7,"Tahu, mentah",15000,kg,approved,REVIEWED,REVIEWED,15000,kg,Survei lapangan — identifikasi langsung harga pasar/toko lokal Madiun,,,,,1,,LEGACY,2026-12-10
+8,8,"Telur ayam ras, segar",24000,kg,approved,REVIEWED,REVIEWED,24000,kg,SP2KP,,,,,1,,LEGACY,2026-09-28
+9,9,"Ayam, daging, segar",38000,kg,approved,REVIEWED,REVIEWED,38000,kg,SP2KP,,,,,1,,LEGACY,2026-09-28
+10,10,"Sapi, daging, kurus, segar",125000,kg,approved,REVIEWED,REVIEWED,125000,kg,SP2KP,,,,,1,,LEGACY,2026-09-28
+11,11,"Ikan mas, segar",35000,kg,approved,REVIEWED,REVIEWED,35000,kg,Dokumen harga/tarif Pemerintah Kabupaten Madiun,,,,,1,,LEGACY,2026-12-10
+12,12,"Ikan teri, kering, mentah",78213,kg,approved,REVIEWED,REVIEWED,78213,kg,SISKAPERBAPO Jawa Timur,,,,,1,,LEGACY,2026-09-28
+13,13,"Kacang tanah, kering",39094,kg,approved,REVIEWED,REVIEWED,39094,kg,SISKAPERBAPO Jawa Timur,,,,,1,,LEGACY,2026-09-28
+14,14,"Taoge, segar",6000,kg,approved,REVIEWED,REVIEWED,6000,kg,Survei lapangan — identifikasi langsung harga pasar/toko lokal Madiun,,,,,1,,LEGACY,2026-12-10
+15,15,"Kembang turi / bunga turi, segar",15000,kg,approved,REVIEWED,REVIEWED,15000,kg,Survei lapangan — identifikasi langsung harga pasar/toko lokal Madiun,,,,,1,,LEGACY,2026-12-10
+16,16,"Bayam, segar",6000,kg,approved,REVIEWED,REVIEWED,6000,kg,Survei lapangan — identifikasi langsung harga pasar/toko lokal Madiun,,,,,1,,LEGACY,2026-12-10
+17,17,"Labu siam, segar",12000,kg,approved,REVIEWED,REVIEWED,12000,kg,"Marketplace seller Kepel, Kabupaten Madiun",,,,,1,,LEGACY,2026-12-10
+18,18,"Kubis, segar",8438,kg,approved,REVIEWED,REVIEWED,8438,kg,SISKAPERBAPO Jawa Timur,,,,,1,,LEGACY,2026-09-28
+19,19,"Tomat merah, segar",7789,kg,approved,REVIEWED,REVIEWED,7789,kg,SISKAPERBAPO Jawa Timur,,,,,1,,LEGACY,2026-09-28
+20,20,"Cabai merah, segar",35000,kg,approved,REVIEWED,REVIEWED,35000,kg,SP2KP - Cabai Merah Keriting,,,,,1,,LEGACY,2026-09-28
+21,21,"Cabai rawit, segar",64333,kg,approved,REVIEWED,REVIEWED,64333,kg,SP2KP - Cabai Rawit Merah,,,,,1,,LEGACY,2026-09-28
+22,22,"Bawang merah, segar",20333,kg,approved,REVIEWED,REVIEWED,20333,kg,SP2KP,,,,,1,,LEGACY,2026-09-28
+23,23,"Bawang putih, segar",28667,kg,approved,REVIEWED,REVIEWED,28667,kg,SP2KP - Bawang Putih Honan,,,,,1,,LEGACY,2026-09-28
+24,24,"Jahe, segar",23000,kg,approved,REVIEWED,REVIEWED,23000,kg,Marketplace seller Kabupaten Madiun,,,,,1,,LEGACY,2026-12-10
+25,25,"Kunyit, segar",22000,kg,approved,REVIEWED,REVIEWED,22000,kg,Marketplace seller Kabupaten Madiun,,,,,1,,LEGACY,2026-12-10
+26,26,"Lengkuas, segar",7250,kg,approved,REVIEWED,REVIEWED,7250,kg,Marketplace seller Kabupaten Madiun,,,,,1,,LEGACY,2026-12-10
+27,27,"Ketumbar, kering",27000,kg,approved,REVIEWED,REVIEWED,27000,kg,Supplier Kab. Madiun,,,,,1,,LEGACY,2026-12-10
+28,28,Kluwek,50000,kg,approved,REVIEWED,REVIEWED,50000,kg,Marketplace seller Kabupaten Madiun,,,,,1,,LEGACY,2026-12-10
+29,29,Petis udang pasta,35000,kg,approved,REVIEWED,REVIEWED,35000,kg,Survei lapangan — identifikasi langsung harga regional Jawa Timur,,,,,1,,LEGACY,2026-12-10
+30,30,Kecap,25000,kg,approved,REVIEWED,REVIEWED,25000,kg,Survei lapangan — identifikasi langsung harga regional Jawa Timur,,,,,1,,LEGACY,2026-12-10
+31,31,Gula aren,25000,kg,approved,REVIEWED,REVIEWED,25000,kg,Marketplace seller Kabupaten Madiun,,,,,1,,LEGACY,2026-12-10
+32,32,Santan dengan air,60000,liter,approved,REVIEWED,REVIEWED,60000,liter,Survei lapangan — identifikasi langsung harga regional Jawa Timur,,,,,1,,LEGACY,2026-12-10
+33,33,Minyak kelapa sawit,18500,liter,approved,REVIEWED,REVIEWED,18500,liter,SP2KP - Minyak Goreng Sawit Curah,,,,,1,,LEGACY,2026-09-28
+34,34,Balungan sapi,60000,kg,approved,REVIEWED,REVIEWED,60000,kg,Survei lapangan — identifikasi langsung harga pasar/toko lokal Madiun,,,,,1,,LEGACY,2026-12-10
+35,35,Belimbing wuluh,45000,kg,approved,REVIEWED,REVIEWED,45000,kg,Retail regional — listing belimbing wuluh segar 1 kg pada marketplace,,,,,1,,LEGACY,2026-06-13
+36,36,Buncis,14547,kg,approved,REVIEWED,REVIEWED,14547,kg,SISKAPERBAPO Jawa Timur,,,,,1,,LEGACY,2026-09-26
+37,37,Jagung muda,20000,kg,approved,REVIEWED,REVIEWED,20000,kg,Survei lapangan — identifikasi langsung harga pasar/toko lokal Madiun,,,,,1,,LEGACY,2026-12-10
+38,38,Kacang panjang,12000,kg,approved,REVIEWED,REVIEWED,12000,kg,"Portal resmi Mas Pandhita — Dinas Koperasi, Usaha Mikro, Perindustrian dan Perdagangan Kabupaten Semarang",,,,,1,,LEGACY,2026-09-23
+39,39,Kangkung,5000,kg,approved,REVIEWED,REVIEWED,5000,kg,"Portal resmi Mas Pandhita — Dinas Koperasi, Usaha Mikro, Perindustrian dan Perdagangan Kabupaten Semarang",,,,,1,,LEGACY,2026-09-23
+40,40,Kelapa parut,16300,kg,approved,REVIEWED,REVIEWED,16300,kg,"Dokumen JDIH pemerintah daerah — standar harga satuan tahun anggaran 2026, komoditas kelapa parut 1 kg",,,,,1,,LEGACY,2026-12-10
+41,41,Kentang,15539,kg,approved,REVIEWED,REVIEWED,15539,kg,SISKAPERBAPO Jawa Timur,,,,,1,,LEGACY,2026-09-26
+42,42,Kikil sapi,70000,kg,approved,REVIEWED,REVIEWED,70000,kg,Monitoring harga daging RPH Surabaya — Pasar Balongsari,,,,,1,,LEGACY,2026-07-22
+43,43,Mentimun,9500,kg,approved,REVIEWED,REVIEWED,9500,kg,"Portal resmi Mas Pandhita — Dinas Koperasi, Usaha Mikro, Perindustrian dan Perdagangan Kabupaten Semarang",,,,,1,,LEGACY,2026-09-23
+44,44,Mie telur,25000,kg,approved,REVIEWED,REVIEWED,25000,kg,Survei lapangan — identifikasi langsung harga pasar/toko lokal Madiun,,,,,1,,LEGACY,2026-12-10
+45,45,Nanas,9000,kg,approved,REVIEWED,REVIEWED,9000,kg,"Dokumen Purchase Order SPPG Tugurejo, Kabupaten Kediri — harga nanas 1 kg",,,,,1,,LEGACY,2026-04-02
+46,46,Pisang kluthuk mentah,26000,kg,approved,REVIEWED,REVIEWED,26000,kg,Retail regional — listing pisang batu/kluthuk segar pada marketplace,,,,,1,,LEGACY,2026-06-13
+47,47,Selada,30000,kg,approved,REVIEWED,REVIEWED,30000,kg,Survei lapangan — identifikasi langsung harga pasar/toko lokal Madiun,,,,,1,,LEGACY,2026-12-10
+48,48,Tomat hijau,7000,kg,approved,REVIEWED,REVIEWED,7000,kg,e-Pasar Pemerintah Kota Cimahi,,,,,1,,LEGACY,2026-09-24
+49,49,Wortel,14349,kg,approved,REVIEWED,REVIEWED,14349,kg,SISKAPERBAPO Jawa Timur,,,,,1,,LEGACY,2026-09-26
+50,50,Asam jawa,25000,kg,approved,REVIEWED,REVIEWED,25000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+51,51,Bawang daun,15333,kg,approved,REVIEWED,REVIEWED,15333,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+52,52,Cabai,49600,kg,approved,REVIEWED,REVIEWED,49600,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+53,53,Cabai hijau,23333,kg,approved,REVIEWED,REVIEWED,23333,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+54,54,Daun jeruk,20000,kg,approved,REVIEWED,REVIEWED,20000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+55,55,Daun salam,20000,kg,approved,REVIEWED,REVIEWED,20000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+56,56,Garam,11500,kg,approved,REVIEWED,REVIEWED,11500,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+57,57,Gula pasir,18364,kg,approved,REVIEWED,REVIEWED,18364,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+58,58,Jeruk nipis,20000,kg,approved,REVIEWED,REVIEWED,20000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+59,59,Jinten,60000,kg,approved,REVIEWED,REVIEWED,60000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+60,60,Kemiri,56667,kg,approved,REVIEWED,REVIEWED,56667,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+61,61,Kencur,45000,kg,approved,REVIEWED,REVIEWED,45000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+62,62,Merica,90000,kg,approved,REVIEWED,REVIEWED,90000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+63,63,Seledri,20000,kg,approved,REVIEWED,REVIEWED,20000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+64,64,Serai,12500,kg,approved,REVIEWED,REVIEWED,12500,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+65,65,Temu kunci,30000,kg,approved,REVIEWED,REVIEWED,30000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+66,66,Beras untuk kuah menir,12967,kg,approved,REVIEWED,REVIEWED,12967,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+67,67,"Pisang kepok, segar",22500,kg,approved,REVIEWED,REVIEWED,22500,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+68,68,"Jeruk manis, segar",23333,kg,approved,REVIEWED,REVIEWED,23333,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+69,69,"Semangka, segar",9000,kg,approved,REVIEWED,REVIEWED,9000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+70,70,"Nanas, segar",9000,kg,approved,REVIEWED,REVIEWED,9000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+71,72,Susu bubuk,9000,kg,approved,REVIEWED,REVIEWED,9000,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+72,71,"Susu sapi, segar",12143,kg,approved,REVIEWED,REVIEWED,12143,kg,asumsi_awal,,,,,1,,LEGACY,2026-12-10
+73,74,Beras giling,13175,kg,approved,REVIEWED,REVIEWED,13175,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+74,75,Beras jagung putih,10000,kg,pending,UNVERIFIED,UNVERIFIED,10000,kg,estimasi uji; beras jagung,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+75,76,Tepung gaplek,12000,kg,pending,UNVERIFIED,UNVERIFIED,12000,kg,estimasi uji; tepung gaplek,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+76,77,Bihun,18000,kg,pending,UNVERIFIED,UNVERIFIED,18000,kg,estimasi uji; bihun kering,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+77,78,Tepung terigu,12000,kg,approved,REVIEWED,REVIEWED,12000,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+78,79,Tempe kedelai murni,18000,kg,pending,UNVERIFIED,UNVERIFIED,18000,kg,estimasi uji; tempe,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+79,80,Tahu,14000,kg,pending,UNVERIFIED,UNVERIFIED,14000,kg,estimasi uji; tahu,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+80,81,Telur ayam ras,27250,kg,approved,VERIFIED,VERIFIED,27250,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,PRODUCTION_CALCULATION,FINAL_5B311,2026-12-19
+81,82,"Ayam, daging",36900,kg,approved,REVIEWED,REVIEWED,36900,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+82,83,"Sapi, daging, kurus",140000,kg,approved,REVIEWED,REVIEWED,140000,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+83,84,Ikan mas,34000,kg,approved,VERIFIED,VERIFIED,34000,kg,"FishInfo Jatim (Dinas Kelautan dan Perikanan Provinsi Jawa Timur), harga pedagang 2026-12-13 s.d. 2026-12-19",https://fishinfojatim.net/HargaPedagang?sel_ikan=617&sel_kota=3519&tgl_mulai=2026-12-13&tgl_sampai=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,PRODUCTION_CALCULATION,FINAL_5B311,2026-12-19
+84,85,Ikan teri,80000,kg,pending,UNVERIFIED,UNVERIFIED,80000,kg,SISKAPERBAPO Jatim,https://siskaperbapo.jatimprov.go.id/harga/tabel,2026-12-21,Kabupaten Madiun,2027-03-21,1,DISPLAY_ONLY,FINAL_5B311,2026-12-21
+85,86,Kacang tanah,36750,kg,approved,REVIEWED,REVIEWED,36750,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+86,87,Taoge,18000,kg,pending,UNVERIFIED,UNVERIFIED,18000,kg,estimasi uji; taoge,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+87,88,Kembang turi / bunga turi,25000,kg,pending,UNVERIFIED,UNVERIFIED,25000,kg,estimasi uji; bunga turi,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+88,89,Bayam,12000,kg,pending,UNVERIFIED,UNVERIFIED,12000,kg,estimasi uji; bayam,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+89,90,Labu siam,10000,kg,pending,UNVERIFIED,UNVERIFIED,10000,kg,estimasi uji; labu siam,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+90,91,Kubis,9250,kg,approved,VERIFIED,VERIFIED,9250,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,PRODUCTION_CALCULATION,FINAL_5B311,2026-12-19
+91,92,Tomat merah,10500,kg,approved,VERIFIED,VERIFIED,10500,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,PRODUCTION_CALCULATION,FINAL_5B311,2026-12-19
+92,93,Cabai merah,68250,kg,approved,REVIEWED,REVIEWED,68250,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+93,94,Cabai rawit,61000,kg,approved,REVIEWED,REVIEWED,61000,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+94,95,Bawang merah,30000,kg,approved,VERIFIED,VERIFIED,30000,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,PRODUCTION_CALCULATION,FINAL_5B311,2026-12-19
+95,96,Bawang putih,24725,kg,approved,REVIEWED,REVIEWED,24725,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+96,97,Jahe,30000,kg,pending,UNVERIFIED,UNVERIFIED,30000,kg,estimasi uji; jahe,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+97,98,Kunyit,25000,kg,pending,UNVERIFIED,UNVERIFIED,25000,kg,estimasi uji; kunyit,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+98,99,Lengkuas,25000,kg,pending,UNVERIFIED,UNVERIFIED,25000,kg,estimasi uji; lengkuas,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+99,100,Ketumbar,80000,kg,pending,UNVERIFIED,UNVERIFIED,80000,kg,estimasi uji; ketumbar kering,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+100,101,Kluwek,50000,kg,pending,UNVERIFIED,UNVERIFIED,50000,kg,estimasi uji; kluwek,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+101,102,Petis udang pasta,60000,kg,pending,UNVERIFIED,UNVERIFIED,60000,kg,estimasi uji; petis udang,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+102,103,Kecap,25000,kg,pending,UNVERIFIED,UNVERIFIED,25000,kg,estimasi uji; kecap curah,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+103,104,Gula aren,35000,kg,pending,UNVERIFIED,UNVERIFIED,35000,kg,estimasi uji; gula aren,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+104,105,Santan dengan air,20000,liter,pending,UNVERIFIED,UNVERIFIED,20000,liter,estimasi uji; santan cair,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+105,106,Minyak kelapa sawit,20550,kg,approved,REVIEWED,REVIEWED,20550,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+106,107,Balungan sapi,30000,kg,pending,UNVERIFIED,UNVERIFIED,30000,kg,estimasi uji; tulang sapi,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+107,108,Belimbing wuluh,18000,kg,pending,UNVERIFIED,UNVERIFIED,18000,kg,estimasi uji; belimbing wuluh,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+108,109,Buncis,10750,kg,approved,VERIFIED,VERIFIED,10750,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,PRODUCTION_CALCULATION,FINAL_5B311,2026-12-19
+109,110,Jagung muda,12000,kg,pending,UNVERIFIED,UNVERIFIED,12000,kg,estimasi uji; jagung muda,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+110,111,Kacang panjang,16000,kg,pending,UNVERIFIED,UNVERIFIED,16000,kg,estimasi uji; kacang panjang,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+111,112,Kangkung,10000,kg,pending,UNVERIFIED,UNVERIFIED,10000,kg,estimasi uji; kangkung,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+112,113,Kelapa parut,18000,kg,pending,UNVERIFIED,UNVERIFIED,18000,kg,estimasi uji; kelapa parut,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+113,114,Kentang,13750,kg,approved,VERIFIED,VERIFIED,13750,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,PRODUCTION_CALCULATION,FINAL_5B311,2026-12-19
+114,115,Kikil sapi,45000,kg,pending,UNVERIFIED,UNVERIFIED,45000,kg,estimasi uji; kikil sapi,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+115,116,Mentimun,10000,kg,pending,UNVERIFIED,UNVERIFIED,10000,kg,estimasi uji; mentimun,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+116,117,Mie telur,22000,kg,pending,UNVERIFIED,UNVERIFIED,22000,kg,estimasi uji; mi telur basah,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+117,118,Nanas,16000,kg,pending,UNVERIFIED,UNVERIFIED,16000,kg,estimasi uji; nanas,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+118,119,Pisang kluthuk,12000,kg,pending,UNVERIFIED,UNVERIFIED,12000,kg,estimasi uji; pisang kluthuk,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+119,120,Selada,18000,kg,pending,UNVERIFIED,UNVERIFIED,18000,kg,estimasi uji; selada,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+120,121,Tomat hijau,14000,kg,pending,UNVERIFIED,UNVERIFIED,14000,kg,estimasi uji; tomat hijau,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+121,122,Wortel,13500,kg,approved,VERIFIED,VERIFIED,13500,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,PRODUCTION_CALCULATION,FINAL_5B311,2026-12-19
+122,123,Asam jawa,45000,kg,pending,UNVERIFIED,UNVERIFIED,45000,kg,estimasi uji; asam jawa,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+123,124,Bawang daun,18000,kg,pending,UNVERIFIED,UNVERIFIED,18000,kg,estimasi uji; bawang daun,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+124,125,Cabai,50000,kg,pending,UNVERIFIED,UNVERIFIED,50000,kg,estimasi uji; cabai generik,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+125,126,Cabai hijau,37000,kg,approved,REVIEWED,REVIEWED,37000,kg,"Tribun Jatim, 12 Desember 2026 — Pasar Pagotan, Kabupaten Madiun",https://jatim.tribunnews.com/madiun/569296/jelang-nataru-harga-cabai-dan-sayuran-di-pasar-pagotan-madiun-kompak-naik-rawit-tembus-rp76-ribu,2026-12-12,Kabupaten Madiun,2027-03-12,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-12
+126,127,Daun jeruk,35000,kg,pending,UNVERIFIED,UNVERIFIED,35000,kg,estimasi uji; daun jeruk,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+127,128,Daun salam,30000,kg,pending,UNVERIFIED,UNVERIFIED,30000,kg,estimasi uji; daun salam,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+128,129,Garam,11250,kg,approved,REVIEWED,REVIEWED,11250,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+129,130,Gula pasir,17000,kg,approved,VERIFIED,VERIFIED,17000,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,PRODUCTION_CALCULATION,FINAL_5B311,2026-12-19
+130,131,Jeruk nipis,25000,kg,pending,UNVERIFIED,UNVERIFIED,25000,kg,estimasi uji; jeruk nipis,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+131,132,Jinten,90000,kg,pending,UNVERIFIED,UNVERIFIED,90000,kg,estimasi uji; jinten,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+132,133,Kemiri,55000,kg,pending,UNVERIFIED,UNVERIFIED,55000,kg,estimasi uji; kemiri,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+133,134,Kencur,25000,kg,pending,UNVERIFIED,UNVERIFIED,25000,kg,estimasi uji; kencur,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+134,135,Merica,80000,kg,pending,UNVERIFIED,UNVERIFIED,80000,kg,estimasi uji; merica,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+135,136,Seledri,18000,kg,pending,UNVERIFIED,UNVERIFIED,18000,kg,estimasi uji; seledri,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+136,137,Serai,20000,kg,pending,UNVERIFIED,UNVERIFIED,20000,kg,estimasi uji; serai,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+137,138,Temu kunci,30000,kg,pending,UNVERIFIED,UNVERIFIED,30000,kg,estimasi uji; temu kunci,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+138,139,Beras untuk kuah menir,16050,kg,pending,UNVERIFIED,UNVERIFIED,16050,kg,"PIHPS BI via panganindonesia.com, 2026-12-09; harga beras umum, bukan beras menir",https://panganindonesia.com/harga/kota/madiun/,2026-12-09,Kota Madiun (proxy beras),2027-03-09,1,DISPLAY_ONLY,FINAL_5B311,2026-12-09
+139,140,Pisang kepok,15000,kg,pending,UNVERIFIED,UNVERIFIED,15000,kg,estimasi uji; pisang kepok,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+140,141,Jeruk manis,18000,kg,pending,UNVERIFIED,UNVERIFIED,18000,kg,estimasi uji; jeruk manis,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+141,142,Semangka,12000,kg,pending,UNVERIFIED,UNVERIFIED,12000,kg,estimasi uji; semangka,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+142,143,"Nanas, segar",16000,kg,pending,UNVERIFIED,UNVERIFIED,16000,kg,estimasi uji; nanas segar,,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+143,144,Susu sapi,18000,kg,pending,UNVERIFIED,UNVERIFIED,18000,kg,"estimasi uji; susu sapi segar, harga ekuivalen per kg untuk konsistensi unit",,2026-12-13,Jawa Timur (proxy),2027-03-13,1,DISPLAY_ONLY,FINAL_5B311,2026-12-13
+144,145,Susu bubuk,115625,kg,approved,REVIEWED,REVIEWED,115625,kg,"SISKAPERBAPO Jatim (Disperindag Provinsi Jawa Timur), harga konsumen Kabupaten Madiun, 2026-12-19",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-19,2026-12-19,Kabupaten Madiun,2027-03-19,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2026-12-19
+145,146,Air,3.2,liter,approved,REVIEWED,EXPIRED,3.2,liter,"Peraturan Bupati Kabupaten Madiun Nomor 65 Tahun 2022 tentang Tarif Air Minum PERUMDAM Tirta Dharma Purabaya, Lampiran I",http://peraturan.bpk.go.id/Download/306704/Perbup_65_2022_Penetapan%20Tarif%20PDAM_Salinan_sign.pdf,2023-01-01,Kabupaten Madiun,2023-04-01,1,DEVELOPMENT_CALCULATION,FINAL_5B311,2023-01-01
+146,74,Beras giling,13175,kg,approved,REVIEWED,REVIEWED,13175,kg,"SISKAPERBAPO Jatim: Beras Medium, Kabupaten Madiun, 2026-12-21",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-21,2026-12-21,Kabupaten Madiun,2027-03-21,1,,FINAL_5B311,2026-12-21
+147,109,Buncis,10750,kg,approved,REVIEWED,REVIEWED,10750,kg,"SISKAPERBAPO Jatim: BUNCIS, Kabupaten Madiun, 2026-12-21",https://siskaperbapo.jatimprov.go.id/harga/tabel?kabkota=madiunkab&tanggal=2026-12-21,2026-12-21,Kabupaten Madiun,2027-03-21,1,,FINAL_5B311,2026-12-21

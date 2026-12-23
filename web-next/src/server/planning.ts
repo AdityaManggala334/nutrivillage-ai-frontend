@@ -9,6 +9,7 @@ import {
   backendAssignMealPlan,
   backendCopyMealPlanDay,
   backendDeleteShoppingItem,
+  backendAddManualShoppingItem,
   backendGenerateShoppingList,
   backendGetShoppingList,
   backendListMealPlans,
@@ -242,6 +243,33 @@ export async function generateShoppingListDb(input: {
       week_id: input.weekId ?? DEFAULT_WEEK_ID,
       school_id: input.schoolId ? Number(input.schoolId) : null,
       group_id: input.groupId ? Number(input.groupId) : null,
+    }),
+  );
+}
+
+/** FR-06: tambah bahan manual ke daftar belanja aktif. */
+export async function addManualShoppingItemDb(input: {
+  readonly name: string;
+  readonly quantity: number;
+  readonly unit: string;
+  readonly estimatedPrice: number;
+}): Promise<ShoppingList> {
+  const name = input.name.trim();
+  const unit = input.unit.trim() || "kg";
+  if (name.length < 2) throw new BackendError("Nama bahan minimal 2 karakter.", 422);
+  if (!Number.isFinite(input.quantity) || input.quantity <= 0) {
+    throw new BackendError("Jumlah harus angka lebih dari 0.", 422);
+  }
+  if (!Number.isFinite(input.estimatedPrice) || input.estimatedPrice < 0) {
+    throw new BackendError("Harga tidak boleh negatif.", 422);
+  }
+  const token = await accountToken();
+  return toShoppingList(
+    await backendAddManualShoppingItem(token, {
+      name,
+      quantity: input.quantity,
+      unit,
+      estimated_price: input.estimatedPrice,
     }),
   );
 }

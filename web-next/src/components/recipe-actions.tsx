@@ -80,21 +80,21 @@ export function RecipeActions({ recipeId, recipeName }: RecipeActionsProps) {
         <ShoppingCart className="size-4" aria-hidden="true" /> Tambah ke Shopping List
       </Button>
 
-      <div className="space-y-4 rounded-xl border border-stone-200 bg-stone-50 p-5 dark:border-stone-800 dark:bg-stone-900/60">
+      <div className="space-y-4 rounded-xl border border-stone-200 bg-stone-200 p-4 shadow-sm dark:border-stone-700 dark:bg-stone-800">
         <p className="flex items-center gap-2 text-sm font-medium text-stone-700 dark:text-stone-200">
           <CalendarPlus className="size-4 text-brand-600" aria-hidden="true" />
-          Tambahkan ke Meal Planner
+          Jadwalkan ke Meal Planner
         </p>
         <div className="space-y-3">
-          <div className="flex items-center justify-between gap-4">
-            <Label htmlFor="assign-day" className="shrink-0">
+          <div className="space-y-1.5">
+            <Label htmlFor="assign-day" className="block">
               Hari
             </Label>
             <Select
               id="assign-day"
               value={day}
               onChange={(event) => setDay(event.target.value as DayOfWeek)}
-              className="h-10 w-36 shrink-0 sm:w-40"
+              className="h-10 w-full bg-white dark:bg-stone-900"
             >
               {DAYS.map((option) => (
                 <option key={option} value={option}>
@@ -103,15 +103,15 @@ export function RecipeActions({ recipeId, recipeName }: RecipeActionsProps) {
               ))}
             </Select>
           </div>
-          <div className="flex items-center justify-between gap-4">
-            <Label htmlFor="assign-slot" className="shrink-0">
+          <div className="space-y-1.5">
+            <Label htmlFor="assign-slot" className="block">
               Waktu makan
             </Label>
             <Select
               id="assign-slot"
               value={slot}
               onChange={(event) => setSlot(event.target.value as MealSlot)}
-              className="h-10 w-36 shrink-0 sm:w-40"
+              className="h-10 w-full bg-white dark:bg-stone-900"
             >
               {MEAL_SLOTS.map((option) => (
                 <option key={option} value={option}>
@@ -121,11 +121,13 @@ export function RecipeActions({ recipeId, recipeName }: RecipeActionsProps) {
             </Select>
           </div>
         </div>
-        <div className="flex justify-end">
-          <Button onClick={handleAssign} loading={assignMutation.isPending} className="min-w-32">
-            Jadwalkan
-          </Button>
-        </div>
+        <Button
+          onClick={handleAssign}
+          loading={assignMutation.isPending}
+          className="w-full"
+        >
+          Jadwalkan Menu
+        </Button>
       </div>
 
       {/* E2: umpan balik sukses & error (termasuk pesan sesi tamu). */}

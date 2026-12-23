@@ -1,0 +1,38 @@
+{
+ "scraped_total": 105,
+ "scraped_by_wilayah": {
+  "Kabupaten Madiun": 42,
+  "Kota Madiun": 63
+ },
+ "scraped_mapped": 36,
+ "scraped_unmapped": 69,
+ "scraped_by_status": {
+  "approved": 2,
+  "pending": 102,
+  "rejected": 1
+ },
+ "placeholder_total": 51,
+ "placeholder_by_status": {
+  "pending": 51,
+  "unverified": 51
+ },
+ "failed_norm_total": 13,
+ "failed_norm_nonfood": 7,
+ "rte_total": 138,
+ "rte_by_status": {
+  "UNVERIFIED": 138
+ },
+ "rte_completeness": {
+  "nama_menu_lengkap": 138,
+  "harga_valid": 138,
+  "satuan_lengkap": 138,
+  "sumber_lengkap": 138,
+  "tanggal_lengkap": 138,
+  "menu_standar_terpetakan": 0,
+  "berat_porsi_terisi": 0
+ },
+ "prices_total": 147,
+ "prices_approved": 96,
+ "prices_pending": 51,
+ "price_history_rows": 3
+}

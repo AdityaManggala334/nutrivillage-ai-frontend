@@ -19,6 +19,9 @@ const RESOURCES = new Set<string>([
   "prices",
   "food-safety",
   "articles",
+  "market-vendors",
+  "market-menus",
+  "market-observations",
 ]);
 
 interface RouteContext {

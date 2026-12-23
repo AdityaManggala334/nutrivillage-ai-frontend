@@ -1,0 +1,7 @@
+validation_id,domain,check,expected,actual,result,notes
+FVL001,LOKAL,Observasi lokal,10 baris,10,PASS,06 final
+FVL002,LOKAL,Wilayah operasional,MADIUN_LOCAL 10,10,PASS,Kabupaten + Kota = MADIUN_LOCAL
+FVL003,LOKAL,FK lokal,Tidak dipaksakan,1 terpetakan (LOC010 BP0069); 9 kosong + kandidat,PASS_WITH_CAVEATS,LOC010 exact; 9 lainnya belum pasti
+FVL004,LOKAL,LOC010 nilai,Tidak nol/missing,350 kuintal; status REVIEWED,PASS,S01 DDA 2026 Tabel 5.1.4
+FVL005,LOKAL,Pemisahan bukti,Produksi/pasar/musim terpisah,06 produksi; 06b musim; S37 pasar tidak aktif,PASS,Tidak menyamakan produksi pasar musim
+FVL006,LOKAL,Seasonal,Hanya BP0001 DISPLAY_ONLY,1 DISPLAY_ONLY; 72 NOT_AVAILABLE,PASS,Bukan kalender resmi

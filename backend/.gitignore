@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Env & rahasia
+.env
+.env.*
+!.env.example
+
+# Database lokal
+*.db
+*.sqlite3
+
+# Hasil uji
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

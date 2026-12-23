@@ -1,0 +1,11 @@
+check_id,check_type,file_name,key_columns,row_count,unique_key_count,duplicate_key_count,missing_key_count,orphan_count,result_status,priority,notes
+FID001,PRIMARY_KEY,02_master_bahan_pangan.csv,id_bahan,73,73,0,0,0,PASS,P3,73 ID BP0001-BP0073; 11 ambigu dipertahankan
+FID002,PRIMARY_KEY,01_master_hidangan.csv,id_hidangan,120,120,0,0,0,PASS,P3,120 hidangan unik
+FID003,PRIMARY_KEY,03_komposisi_gizi.csv,id_bahan,73,73,0,0,0,PASS,P3,73 bahan; 0 orphan
+FID004,COMPOSITE_ROW,04_resep_bahan.csv,id_resep+id_bahan,625,625,0,0,0,PASS,P3,625 pasangan unik; 120 id_resep; 45 id_bahan
+FID005,PRIMARY_KEY,05_harga_bahan.csv,id_bahan,73,73,0,0,0,PASS,P3,73 harga unik
+FID006,PRIMARY_KEY_AND_OPTIONAL_FK,06_ketersediaan_bahan_lokal.csv,id_observasi,10,10,0,9,0,PASS_WITH_CAVEATS,P3,10 id unik; 1 id_bahan terisi (LOC010 BP0069); 9 kosong disengaja
+FID007,PRIMARY_KEY,07_alergen_bahan.csv,id_bahan,73,73,0,0,0,PASS,P3,73/73 ID unik; BP0009/10 ada; BP0030/44 multi-komponen
+FID008,CHILD_TABLE,07b_alergen_komponen.csv,evidence_id,79,79,0,0,0,PASS,P3,79 baris komponen; FK id_bahan valid
+FID009,ATTRIBUTE_COVERAGE,03b_status_nutrisi_per_atribut.csv,id_bahan+nutrien,1314,1314,0,0,0,PASS,P2,73x18=1314 baris; 412 sel kosong tetap NULL
+FID010,CANDIDATE_FILE,04b_resep_kandidat_perubahan.csv,id_resep+id_bahan,9,9,0,0,0,PASS,P3,9 kandidat unik; tidak diterapkan

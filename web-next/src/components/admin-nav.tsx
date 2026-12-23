@@ -13,6 +13,7 @@ import {
   Tags,
   Upload,
   UserCog,
+  Utensils,
   Wallet,
 } from "lucide-react";
 import Link from "next/link";
@@ -41,6 +42,7 @@ const GROUPS = [
     title: "Harga & Scraper",
     links: [
       { href: "/admin/harga", label: "Verifikasi Harga", icon: Tags },
+      { href: "/admin/harga-siap-santap", label: "Harga Siap Santap", icon: Utensils },
       { href: "/admin/impor", label: "Impor Dataset", icon: Upload },
       { href: "/admin/anggaran", label: "Kebijakan Anggaran", icon: Wallet },
       { href: "/admin/monitoring", label: "Monitoring Scraper", icon: Leaf },

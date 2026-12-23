@@ -118,10 +118,10 @@ const renderNavItem = (
     data-action="${action}"
     class="
       group flex w-full items-center gap-3 rounded-xl px-3 py-2.5
-      text-left text-sm font-medium transition
+      text-left text-sm font-medium transition-[background-color,color,box-shadow]
       ${
         active
-          ? 'bg-emerald-600 text-white shadow-sm'
+          ? 'bg-brand-600 text-white shadow-sm'
           : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
       }
     "
@@ -142,7 +142,19 @@ const renderNavItem = (
   </button>
 `;
 
-const renderSidebar = (): string => `
+const userInitials = (name: string): string =>
+  name
+    .split(' ')
+    .slice(0, 2)
+    .map((part) => part.charAt(0))
+    .join('')
+    .toUpperCase();
+
+const renderSidebar = (session: AuthSession): string => {
+  const userName = session.user.name;
+  const initials = userInitials(userName);
+
+  return `
   <aside
     class="
       fixed inset-y-0 left-0 z-40 hidden w-[245px]
@@ -155,7 +167,7 @@ const renderSidebar = (): string => `
         <div
           class="
             flex h-10 w-10 items-center justify-center
-            rounded-xl bg-emerald-600 text-white
+            rounded-xl bg-brand-600 text-white
           "
         >
           ${icon('leaf', 23)}
@@ -183,7 +195,7 @@ const renderSidebar = (): string => `
         ${renderNavItem('Beranda', 'home', 'navigate-dashboard', true)}
         ${renderNavItem('Explore', 'explore', 'navigate-explore')}
         ${renderNavItem('Meal Planner', 'calendar', 'navigate-meal-planner')}
-        ${renderNavItem('Daftar Belanja', 'cart', 'navigate-shopping-list', false, '0')}
+        ${renderNavItem('Daftar Belanja', 'cart', 'navigate-shopping-list')}
       </div>
 
       <p class="mb-2 mt-8 px-3 text-[10px] font-bold uppercase tracking-wider text-stone-400">
@@ -218,15 +230,15 @@ const renderSidebar = (): string => `
         <div
           class="
             flex h-9 w-9 shrink-0 items-center justify-center
-            rounded-full bg-emerald-100 text-xs font-bold text-emerald-800
+            rounded-full bg-brand-100 text-xs font-bold text-brand-800
           "
         >
-          AM
+          ${initials}
         </div>
 
         <div class="min-w-0 flex-1">
           <p class="truncate text-sm font-semibold text-stone-800">
-            Aditya
+            ${userName}
           </p>
           <p class="text-[11px] text-stone-400">
             Pengguna
@@ -240,6 +252,7 @@ const renderSidebar = (): string => `
     </div>
   </aside>
 `;
+};
 
 /* =========================================================
  * MOBILE NAVBAR
@@ -257,7 +270,7 @@ const renderMobileHeader = (session: AuthSession): string => `
       <div
         class="
           flex h-8 w-8 items-center justify-center
-          rounded-lg bg-emerald-600 text-white
+          rounded-lg bg-brand-600 text-white
         "
       >
         ${icon('leaf', 18)}
@@ -280,15 +293,10 @@ const renderMobileHeader = (session: AuthSession): string => `
       <div
         class="
           flex h-8 w-8 items-center justify-center rounded-full
-          bg-emerald-100 text-[11px] font-bold text-emerald-800
+          bg-brand-100 text-[11px] font-bold text-brand-800
         "
       >
-        ${session.user.name
-          .split(' ')
-          .slice(0, 2)
-          .map((name) => name.charAt(0))
-          .join('')
-          .toUpperCase()}
+        ${userInitials(session.user.name)}
       </div>
     </div>
   </header>
@@ -339,7 +347,7 @@ const renderProfileSummary = (profile: FamilyProfile | null): string => {
 
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-emerald-600">
+            <span class="text-brand-600">
               ${icon('user', 18)}
             </span>
 
@@ -359,7 +367,7 @@ const renderProfileSummary = (profile: FamilyProfile | null): string => {
           data-action="navigate-profile"
           class="
             hidden items-center gap-1 text-xs font-semibold
-            text-emerald-700 hover:text-emerald-900 sm:flex
+            text-brand-700 hover:text-brand-900 sm:flex
           "
         >
           Lihat detail
@@ -446,25 +454,29 @@ const renderProfileSummary = (profile: FamilyProfile | null): string => {
 const renderRecommendationCard = (recommendation: Recommendation): string => {
   const { recipe, scores } = recommendation;
 
+  // Warna skor mengikuti kualitas, bukan selalu hijau.
+  const scoreTone = (total: number): string =>
+    total >= 80 ? 'bg-brand-600' : total >= 60 ? 'bg-harvest-500' : 'bg-red-500';
+
   return `
     <article
       class="
         group flex flex-col overflow-hidden rounded-2xl border
         border-stone-200 bg-white transition
-        hover:border-emerald-300 hover:shadow-sm
+        hover:border-brand-300 hover:shadow-sm
       "
     >
-      <div class="relative flex h-40 items-center justify-center border-b border-stone-100 bg-emerald-50">
-        <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-emerald-600 shadow-sm">
+      <div class="relative flex h-40 items-center justify-center border-b border-stone-100 bg-brand-50">
+        <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-brand-600 shadow-sm">
           ${icon('bowl', 30)}
         </span>
 
-        <span class="absolute left-4 top-4 rounded-full border border-emerald-200 bg-white px-3 py-1 text-[11px] font-semibold text-emerald-700">
+        <span class="absolute left-4 top-4 rounded-full border border-brand-200 bg-white px-3 py-1 text-[11px] font-semibold text-brand-700">
           ${recipe.category}
         </span>
 
         <span
-          class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold tabular-nums text-white"
+          class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold tabular-nums text-white ${scoreTone(scores.total)}"
           aria-label="Skor ${scores.total} dari 100"
         >
           ${scores.total}
@@ -507,7 +519,7 @@ const renderRecommendationCard = (recommendation: Recommendation): string => {
               Estimasi biaya
             </p>
 
-            <p class="mt-0.5 text-sm font-bold tabular-nums text-emerald-700">
+            <p class="mt-0.5 text-sm font-bold tabular-nums text-brand-700">
               ${formatRupiah(recipe.estimatedCost)}
             </p>
           </div>
@@ -518,7 +530,7 @@ const renderRecommendationCard = (recommendation: Recommendation): string => {
             data-recommendation-id="${recipe.id}"
             class="
               flex items-center gap-1 text-xs font-semibold
-              text-stone-600 hover:text-emerald-700
+              text-stone-600 hover:text-brand-700
             "
           >
             Lihat detail
@@ -659,14 +671,14 @@ const renderQuickAction = (
       group flex items-center gap-4 rounded-xl
       border border-stone-200 bg-white p-4
       text-left transition
-      hover:border-emerald-200 hover:bg-emerald-50/40
+      hover:border-brand-200 hover:bg-brand-50/40
     "
   >
     <span
       class="
         flex h-10 w-10 shrink-0 items-center
-        justify-center rounded-lg bg-emerald-50
-        text-emerald-700
+        justify-center rounded-lg bg-brand-50
+        text-brand-700
       "
     >
       ${icon(iconName, 19)}
@@ -686,13 +698,30 @@ const renderQuickAction = (
       class="
         text-stone-300 transition
         group-hover:translate-x-0.5
-        group-hover:text-emerald-600
+        group-hover:text-brand-600
       "
     >
       ${icon('arrow', 16)}
     </span>
   </button>
 `;
+
+/* =========================================================
+ * DAILY TIP (diputar berdasarkan tanggal)
+ * ======================================================= */
+
+const TIPS: readonly string[] = [
+  'Kombinasikan bahan lokal dengan sumber protein agar menu tetap sederhana, terjangkau, dan bergizi.',
+  'Belanja bahan yang sedang musim biasanya lebih murah — cek rekomendasi sebelum ke pasar.',
+  'Masak porsi untuk beberapa hari sekaligus menghemat gas dan waktu tanpa mengurangi gizi.',
+  'Sisihkan budget untuk protein hewani dan nabati bergantian agar gizi keluarga seimbang.',
+  'Simpan menu favorit agar lebih cepat menyusun jadwal minggu berikutnya.',
+];
+
+const todayTip = (): string => {
+  const day = Math.floor(Date.now() / 86_400_000);
+  return TIPS[day % TIPS.length] ?? '';
+};
 
 /* =========================================================
  * DASHBOARD
@@ -703,9 +732,9 @@ export const renderDashboardPage = ({
   profile,
   recommendations,
 }: DashboardPageOptions): string => `
-  <div class="min-h-screen bg-[#fafbf9] text-stone-900">
+  <div class="min-h-screen bg-stone-50 text-stone-900">
 
-    ${renderSidebar()}
+    ${renderSidebar(session)}
 
     <div class="lg:pl-[245px]">
 
@@ -743,13 +772,6 @@ export const renderDashboardPage = ({
             class="relative text-stone-500 hover:text-stone-800"
           >
             ${icon('bell', 20)}
-
-            <span
-              class="
-                absolute right-0.5 top-0.5 h-1.5 w-1.5
-                rounded-full bg-red-500
-              "
-            ></span>
           </button>
 
           <div class="h-6 w-px bg-stone-200"></div>
@@ -762,8 +784,8 @@ export const renderDashboardPage = ({
             <div
               class="
                 flex h-8 w-8 items-center justify-center
-                rounded-full bg-emerald-100
-                text-[10px] font-bold text-emerald-800
+                rounded-full bg-brand-100
+                text-[10px] font-bold text-brand-800
               "
             >
               ${session.user.name
@@ -788,11 +810,7 @@ export const renderDashboardPage = ({
         <!-- Greeting -->
         <section class="mb-7">
 
-          <p class="text-xs font-medium text-emerald-700">
-            Selamat datang kembali
-          </p>
-
-          <div class="mt-1 flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-wrap items-end justify-between gap-4">
 
             <div>
               <h1
@@ -841,7 +859,7 @@ export const renderDashboardPage = ({
                 "
               >
                 <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                  <p class="text-[11px] font-semibold text-brand-700">
                     Untuk keluargamu
                   </p>
 
@@ -862,8 +880,8 @@ export const renderDashboardPage = ({
                   data-action="navigate-explore"
                   class="
                     flex items-center gap-1 text-xs
-                    font-semibold text-emerald-700
-                    hover:text-emerald-900
+                    font-semibold text-brand-700
+                    hover:text-brand-900
                   "
                 >
                   Lihat semua
@@ -963,26 +981,20 @@ export const renderDashboardPage = ({
                   <p class="mt-1 text-xl font-bold text-stone-900">
                     ${profile ? formatRupiah(profile.dailyBudget) : '—'}
                   </p>
+
+                  <p class="mt-1 text-[10px] text-stone-400">
+                    ${profile ? 'Batas pengeluaran menu per hari' : 'Lengkapi profil keluarga'}
+                  </p>
                 </div>
 
                 <span
-                  class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white"
+                  class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white"
                   aria-hidden="true"
                 >
                   ${icon('wallet', 18)}
                 </span>
 
               </div>
-
-              <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-stone-100">
-                <div
-                  class="h-full w-[62%] rounded-full bg-emerald-500"
-                ></div>
-              </div>
-
-              <p class="mt-2 text-[10px] text-stone-400">
-                Estimasi budget berdasarkan profil keluarga
-              </p>
             </section>
 
             <!-- Local food -->
@@ -993,61 +1005,51 @@ export const renderDashboardPage = ({
               "
             >
 
-              <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-brand-700">
+                  ${icon('leaf', 18)}
+                </span>
 
-                <div class="flex items-center gap-2">
-                  <span class="text-emerald-700">
-                    ${icon('leaf', 18)}
-                  </span>
-
-                  <h2 class="text-sm font-bold text-stone-900">
-                    Pangan Lokal
-                  </h2>
-                </div>
-
-                <button
-                  type="button"
-                  data-action="navigate-explore"
-                  class="text-[11px] font-semibold text-emerald-700"
-                >
-                  Lihat semua
-                </button>
-
+                <h2 class="text-sm font-bold text-stone-900">
+                  Pangan Lokal Madiun
+                </h2>
               </div>
 
-              <p class="mt-1 text-[11px] text-stone-400">
-                Bahan yang sedang tersedia di wilayah Madiun.
+              <p class="mt-2 text-[11px] leading-relaxed text-stone-500">
+                Rekomendasi mengutamakan komoditas yang sedang musim
+                di wilayahmu, sehingga harga lebih stabil dan bahan
+                lebih segar.
               </p>
 
               <div class="mt-4 grid grid-cols-3 gap-2">
 
                 <div>
-                  <div class="flex h-20 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                  <div class="flex h-20 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                     ${icon('sprout', 26)}
                   </div>
 
                   <p class="mt-2 text-[11px] font-medium text-stone-700">
-                    Bayam
+                    Sayuran daun
                   </p>
                 </div>
 
                 <div>
-                  <div class="flex h-20 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                    ${icon('leaf', 26)}
+                  <div class="flex h-20 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                    ${icon('bowl', 26)}
                   </div>
 
                   <p class="mt-2 text-[11px] font-medium text-stone-700">
-                    Kangkung
+                    Tempe & tahu
                   </p>
                 </div>
 
                 <div>
-                  <div class="flex h-20 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                  <div class="flex h-20 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                     ${icon('apple', 26)}
                   </div>
 
                   <p class="mt-2 text-[11px] font-medium text-stone-700">
-                    Tomat
+                    Buah musiman
                   </p>
                 </div>
 
@@ -1059,22 +1061,16 @@ export const renderDashboardPage = ({
             <section
               class="
                 overflow-hidden rounded-2xl
-                bg-emerald-800 p-5 text-white
+                bg-brand-800 p-5 text-white
               "
             >
-
-              <p class="text-[10px] font-semibold uppercase tracking-wider text-emerald-200">
+              <p class="text-[11px] font-semibold text-brand-200">
                 Tips hari ini
               </p>
 
               <p class="mt-3 text-sm font-medium leading-relaxed">
-                Kombinasikan bahan lokal dengan sumber protein
-                agar menu tetap sederhana, terjangkau, dan bergizi.
+                ${todayTip()}
               </p>
-
-              <div class="mt-5 flex justify-end text-emerald-300">
-                ${icon('leaf', 28)}
-              </div>
 
             </section>
 

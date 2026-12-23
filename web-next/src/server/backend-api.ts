@@ -6,6 +6,11 @@ import {
   type AuthSession,
   type User,
 } from "@/schemas/auth";
+import type {
+  AllergenQuality,
+  AvailabilityMeta,
+  QualityMap,
+} from "@/schemas/quality";
 
 /**
  * Klien HTTP ke backend FastAPI NutriVillage AI (FR-01).
@@ -76,8 +81,12 @@ function retryAfterMs(response: Response): number | null {
  * tidur (cold start) yang tampak sebagai error koneksi / 502-504, dan Cloudflare
  * di depannya membalas 429 saat permintaan menumpuk.
  */
-async function fetchWithRetry(url: string, init: RequestInit): Promise<Response> {
-  const deadline = Date.now() + TOTAL_BUDGET_MS;
+async function fetchWithRetry(
+  url: string,
+  init: RequestInit,
+  budgetMs: number = TOTAL_BUDGET_MS,
+): Promise<Response> {
+  const deadline = Date.now() + budgetMs;
   let lastError: unknown;
 
   for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1) {
@@ -113,9 +122,11 @@ async function fetchWithRetry(url: string, init: RequestInit): Promise<Response>
   throw new Error("Batas waktu backend habis");
 }
 /** Klien HTTP dasar ke backend; diekspor untuk proxy yang butuh payload bebas. */
-export async function backendFetch<T>(  path: string,
+export async function backendFetch<T>(
+  path: string,
   init: RequestInit = {},
   token?: string,
+  timeoutMs: number = TOTAL_BUDGET_MS,
 ): Promise<T> {
   const isForm = typeof FormData !== "undefined" && init.body instanceof FormData;
   const headers: Record<string, string> = {
@@ -126,11 +137,15 @@ export async function backendFetch<T>(  path: string,
 
   let response: Response;
   try {
-    response = await fetchWithRetry(`${API_BASE_URL}${API_PREFIX}${path}`, {
-      ...init,
-      headers,
-      cache: "no-store",
-    });
+    response = await fetchWithRetry(
+      `${API_BASE_URL}${API_PREFIX}${path}`,
+      {
+        ...init,
+        headers,
+        cache: "no-store",
+      },
+      timeoutMs,
+    );
   } catch {
     throw new BackendError(
       "Server backend sedang tidak dapat dihubungi (mungkin baru menyala). " +
@@ -551,7 +566,10 @@ export type AdminMasterResource =
   | "regions"
   | "prices"
   | "food-safety"
-  | "articles";
+  | "articles"
+  | "market-vendors"
+  | "market-menus"
+  | "market-observations";
 
 export async function backendAdminList(
   token: string,
@@ -706,11 +724,92 @@ export interface BackendRecipeIngredient {
 }
 
 export interface BackendRecipeNutrition {
-  readonly calories: number;
-  readonly protein: number;
-  readonly carbohydrates: number;
-  readonly fat: number;
-  readonly fiber: number;
+  readonly calories: number | null;
+  readonly protein: number | null;
+  readonly carbohydrates: number | null;
+  readonly fat: number | null;
+  readonly fiber: number | null;
+}
+
+export interface BackendRecipeCostIngredient {
+  readonly ingredient_id: number | null;
+  readonly name: string;
+  readonly quantity: number;
+  readonly unit: string;
+  readonly quantity_per_portion: number | null;
+  readonly bdd_percent: number | null;
+  readonly price_id: number | null;
+  readonly price_usable: boolean;
+  readonly price_status: string | null;
+  readonly verification_status: string | null;
+  readonly price_value: number | null;
+  readonly price_unit: string | null;
+  readonly price_original_value: number | null;
+  readonly price_original_unit: string | null;
+  readonly price_source_name: string | null;
+  readonly price_source: string | null;
+  readonly price_source_url: string | null;
+  readonly price_source_date: string | null;
+  readonly price_location: string | null;
+  readonly price_eligibility: string | null;
+  readonly conversion: string | null;
+  readonly bdd_applied: boolean;
+  readonly billed_amount: number | null;
+  readonly billed_unit: string | null;
+  readonly cost_per_portion: number | null;
+  readonly cost_total_recipe: number | null;
+  readonly cost_status: string;
+  readonly reason: string | null;
+  readonly oil_retention_note: string | null;
+}
+
+export interface BackendRecipeCostTransparency {
+  readonly currency: string;
+  readonly per: string;
+  readonly servings: number;
+  readonly complete: boolean;
+  readonly status: string;
+  readonly status_label: string;
+  readonly computed_total_per_portion: number | null;
+  readonly computed_total_per_portion_rounded: number | null;
+  readonly valid_count: number;
+  readonly invalid_count: number;
+  readonly total_ingredients: number;
+  readonly missing_ingredients: string[];
+  readonly price_reference_dates: string[];
+  readonly price_reference_date_latest: string | null;
+  readonly existing_recipe_estimated_cost: number | null;
+  readonly matches_existing_estimate: boolean | null;
+  readonly oil_retention_note: string | null;
+  readonly disclaimer: string;
+  readonly ingredients: BackendRecipeCostIngredient[];
+}
+
+export interface BackendWarungPrice {
+  readonly id: number;
+  readonly vendor_id: number;
+  readonly vendor_name: string;
+  readonly vendor_type: string;
+  readonly kabupaten_kota: string | null;
+  readonly location: string | null;
+  readonly vendor_menu_name: string;
+  readonly standardized_menu_name: string | null;
+  readonly menu_category: string;
+  readonly menu_form: string;
+  readonly serving_description: string | null;
+  readonly observed_price_idr: number;
+  readonly original_unit: string;
+  readonly normalized_price: number | null;
+  readonly normalized_unit: string | null;
+  readonly source_name: string;
+  readonly source_url: string | null;
+  readonly source_type: string;
+  readonly source_date: string | null;
+  readonly collected_at: string | null;
+  readonly verification_status: string;
+  readonly effective_status: string | null;
+  readonly expires_at: string | null;
+  readonly notes: string | null;
 }
 
 export interface BackendRecipe {
@@ -734,6 +833,66 @@ export interface BackendRecipe {
   readonly price_updated_at: string | null;
   readonly nutrition: BackendRecipeNutrition | null;
   readonly ingredients: BackendRecipeIngredient[];
+  readonly nutrition_quality?: QualityMap;
+  readonly allergen_quality?: AllergenQuality;
+  readonly availability_meta?: AvailabilityMeta;
+  readonly source_meta?: Record<string, unknown>;
+  readonly ingredient_quality?: ReadonlyArray<Record<string, unknown>>;
+  readonly eligibility_resep?: string | null;
+  readonly eligibility_reason?: string | null;
+  readonly status_kualitas_resep_final?: string | null;
+  readonly direct_serving_category?: string | null;
+  readonly basis_porsi_status?: string | null;
+  readonly yield_status?: string | null;
+  readonly cost_transparency?: BackendRecipeCostTransparency | null;
+  readonly warung_prices?: BackendWarungPrice[];
+}
+
+export async function backendListPublicMarketPrices(): Promise<BackendWarungPrice[]> {
+  return backendFetch<BackendWarungPrice[]>("/market-prices", { method: "GET" });
+}
+
+export interface BackendPriceHistory {
+  readonly id: number;
+  readonly price_id: number | null;
+  readonly ingredient_id: number;
+  readonly price: number;
+  readonly unit: string;
+  readonly recorded_date: string;
+  readonly source: string;
+  readonly source_type: string;
+  readonly status: string;
+  readonly action: string;
+  readonly changed_by: number | null;
+  readonly changed_at: string;
+}
+
+export async function backendPriceHistory(
+  token: string,
+  priceId: number,
+): Promise<BackendPriceHistory[]> {
+  return backendFetch<BackendPriceHistory[]>(
+    `/admin/prices/${priceId}/history`,
+    { method: "GET" },
+    token,
+  );
+}
+
+export async function backendEditScrapedPrice(
+  token: string,
+  id: number,
+  input: {
+    readonly harga?: number;
+    readonly satuan?: string;
+    readonly ingredient_id?: number | null;
+    readonly note?: string | null;
+  },
+): Promise<BackendScrapedPrice> {
+  return backendFetch<BackendScrapedPrice>(
+    `/admin/scraped-prices/${id}`,
+    { method: "PATCH", body: JSON.stringify(input) },
+    token,
+  );
 }
 
 export async function backendListRecipes(): Promise<BackendRecipe[]> {
@@ -858,6 +1017,112 @@ export interface BackendScraperRun {
 
 export async function backendListScraperRuns(token: string): Promise<BackendScraperRun[]> {
   return backendFetch<BackendScraperRun[]>("/admin/scraper-runs", { method: "GET" }, token);
+}
+
+export interface BackendScrapedPrice {
+  readonly id: number;
+  readonly tanggal: string;
+  readonly wilayah: string;
+  readonly komoditas: string;
+  readonly satuan: string;
+  readonly harga: number;
+  readonly source: string;
+  readonly source_url: string | null;
+  readonly status: "pending" | "approved" | "rejected";
+  readonly ingredient_id: number | null;
+  readonly ingredient_name: string | null;
+  readonly verified_by: number | null;
+  readonly verified_by_name: string | null;
+  readonly verified_at: string | null;
+  readonly verification_note: string | null;
+  readonly price_id: number | null;
+  readonly engine_unit: string | null;
+  readonly used_for_engine: boolean;
+  readonly source_name?: string | null;
+  readonly source_type?: string | null;
+  readonly source_date?: string | null;
+  readonly collected_at?: string | null;
+  readonly original_price?: number | null;
+  readonly original_unit?: string | null;
+  readonly normalized_price?: number | null;
+  readonly normalized_unit?: string | null;
+  readonly location?: string | null;
+  readonly verification_status?: string | null;
+  readonly expires_at?: string | null;
+  readonly normalization_note?: string | null;
+  readonly created_at: string;
+  readonly updated_at: string;
+}
+
+export interface BackendEngineIngredient {
+  readonly id: number;
+  readonly code: string | null;
+  readonly name: string;
+  readonly unit: string;
+}
+
+export interface BackendScrapedPriceList {
+  readonly items: BackendScrapedPrice[];
+  readonly last_updated: string | null;
+  readonly schedule_time: string;
+  readonly schedule_timezone: string;
+  readonly regions: string[];
+  readonly ingredients: BackendEngineIngredient[];
+}
+
+export interface BackendScrapedPriceVerify {
+  readonly item: BackendScrapedPrice;
+  readonly used_for_engine: boolean;
+  readonly price_id: number | null;
+  readonly menus_recalculated: number;
+  readonly message: string;
+}
+
+export async function backendVerifyScrapedPrice(
+  token: string,
+  id: number,
+  input: {
+    readonly status: "approved" | "rejected";
+    readonly ingredient_id?: number | null;
+    readonly note?: string | null;
+  },
+): Promise<BackendScrapedPriceVerify> {
+  return backendFetch<BackendScrapedPriceVerify>(
+    `/admin/scraped-prices/${id}/verify`,
+    { method: "POST", body: JSON.stringify(input) },
+    token,
+  );
+}
+
+export interface BackendScrapeRefresh {
+  readonly run_id: number;
+  readonly status: string;
+  readonly tanggal: string;
+  readonly items_count: number;
+  readonly inserted: number;
+  readonly updated: number;
+  readonly unchanged: number;
+  readonly per_region: Record<string, number>;
+  readonly errors: string[];
+  readonly started_at: string | null;
+  readonly finished_at: string | null;
+  readonly last_updated: string | null;
+}
+
+export async function backendListScrapedPrices(
+  token: string,
+): Promise<BackendScrapedPriceList> {
+  return backendFetch<BackendScrapedPriceList>("/admin/scraped-prices", { method: "GET" }, token);
+}
+
+export async function backendRefreshScrapedPrices(token: string): Promise<BackendScrapeRefresh> {
+  // Retry jaringan bisa memakan puluhan detik; jangan dipotong anggaran 8,5 detik.
+  return backendFetch<BackendScrapeRefresh>(
+    "/admin/scraped-prices/refresh",
+    { method: "POST" },
+    token,
+    60_000,
+  );
 }
 
 export interface BackendAdminStats {
@@ -1123,6 +1388,22 @@ export async function backendGenerateShoppingList(
   );
 }
 
+export async function backendAddManualShoppingItem(
+  token: string,
+  input: {
+    readonly name: string;
+    readonly quantity: number;
+    readonly unit: string;
+    readonly estimated_price: number;
+  },
+): Promise<BackendShoppingList> {
+  return backendFetch<BackendShoppingList>(
+    "/shopping-list/item",
+    { method: "POST", body: JSON.stringify(input) },
+    token,
+  );
+}
+
 export async function backendPatchShoppingList(
   token: string,
   input: { readonly item_id?: number; readonly checked?: boolean; readonly note?: string },
@@ -1193,19 +1474,29 @@ export interface BackendMealItem {
   readonly score_seasonal: number;
   readonly score_local: number;
   readonly score_total: number;
+  readonly gizi_meta?: QualityMap;
+  readonly alergen_meta?: AllergenQuality;
+  readonly ketersediaan_meta?: AvailabilityMeta;
+  readonly sumber_meta?: Record<string, unknown>;
+  readonly komposisi_meta?: Array<Record<string, unknown>>;
 }
 
 export interface BackendMealSummary {
   readonly jumlah_komponen: number;
   readonly total_biaya: number;
-  readonly sisa_anggaran?: number;
-  readonly pemakaian_anggaran?: number;
-  readonly pct_kcal: number;
-  readonly pct_protein: number;
+  readonly sisa_anggaran: number;
+  readonly pemakaian_anggaran: number;
+  readonly total_kcal: number | null;
+  readonly total_protein: number | null;
+  readonly pct_kcal: number | null;
+  readonly pct_protein: number | null;
   readonly gula_g: number;
   readonly natrium_mg: number;
+  readonly gula_pct_energi: number | null;
   readonly patuh_anggaran: boolean;
   readonly patuh_ggl: boolean;
+  readonly gizi_meta?: QualityMap;
+  readonly ketersediaan_meta?: AvailabilityMeta;
 }
 
 export interface BackendMemberTarget {
@@ -1220,9 +1511,100 @@ export interface BackendMemberTarget {
   readonly energi_akg: number;
   readonly protein: number;
   readonly dasar: string;
+  readonly kelompok_akg?: string | null;
+  readonly aktivitas?: string | null;
+  readonly faktor_porsi?: number | null;
+  readonly alergi?: string[];
   readonly z_bb_u?: number | null;
   readonly z_tb_u?: number | null;
   readonly z_imt_u?: number | null;
+}
+
+export type BackendCandidateStatus =
+  | "terpilih"
+  | "tidak_ada_kandidat"
+  | "tidak_ada_kandidat_terjangkau";
+export type BackendBudgetStatus =
+  | "dalam_anggaran"
+  | "melebihi_anggaran"
+  | "tidak_dievaluasi";
+export type BackendEnergyStatus =
+  | "terpenuhi"
+  | "tidak_terpenuhi"
+  | "data_tidak_lengkap"
+  | "tidak_dievaluasi";
+export type BackendNutritionStatus =
+  | "lengkap"
+  | "sebagian"
+  | "tidak_tersedia";
+
+export interface BackendFieldAlokasiSesi {
+  readonly share_energi?: number | null;
+  readonly share_anggaran?: number | null;
+  readonly target_energi_kcal?: number | null;
+  readonly aktual_energi_kcal?: number | null;
+  readonly shortfall_energi_kcal?: number | null;
+  readonly budget_target_slot?: number | null;
+  readonly actual_cost_slot?: number | null;
+  readonly remaining_budget_slot?: number | null;
+  readonly status_kandidat_slot?: BackendCandidateStatus | null;
+  readonly status_anggaran_slot?: BackendBudgetStatus | null;
+  readonly status_energi_slot?: BackendEnergyStatus | null;
+}
+
+export interface BackendWaktuMakan extends BackendFieldAlokasiSesi {
+  readonly jenis_sesi?: "utama" | "selingan" | null;
+  readonly waktu: string;
+  readonly slot: string;
+  readonly anggaran_per_porsi: number;
+  readonly paket: BackendMealItem[];
+  readonly ringkas: BackendMealSummary | null;
+}
+
+export interface BackendSelinganItem extends BackendFieldAlokasiSesi {
+  readonly waktu?: string | null;
+  readonly recipe_id?: number | null;
+  readonly nama_menu?: string | null;
+  readonly slot?: "selingan_pagi" | "selingan_sore" | null;
+  readonly biaya?: number | null;
+  readonly kalori?: number | null;
+  readonly protein?: number | null;
+  readonly jenis_sesi?: "selingan" | null;
+}
+
+export interface BackendNutritionSummary {
+  readonly aktual_energi_kcal?: number | null;
+  readonly aktual_protein_g?: number | null;
+  readonly aktual_karbohidrat_g?: number | null;
+  readonly aktual_lemak_g?: number | null;
+  readonly aktual_serat_g?: number | null;
+  readonly target_energi_harian_kcal?: number | null;
+  readonly target_protein_harian_g?: number | null;
+  readonly persen_energi?: number | null;
+  readonly persen_protein?: number | null;
+  readonly status_energi?: BackendNutritionStatus | null;
+  readonly status_protein?: BackendNutritionStatus | null;
+  readonly status_karbohidrat?: BackendNutritionStatus | null;
+  readonly status_lemak?: BackendNutritionStatus | null;
+  readonly status_serat?: BackendNutritionStatus | null;
+  readonly kualitas_gizi?: QualityMap;
+}
+
+export interface BackendDaftarBelanjaBaris {
+  readonly ingredient_id?: number | null;
+  readonly nama_bahan: string;
+  readonly kategori?: string | null;
+  readonly gram: number;
+  readonly kg: number;
+  readonly biaya: number;
+}
+
+export interface BackendRecommendationShopping {
+  readonly label: string;
+  readonly faktor_porsi: number;
+  readonly baris: ReadonlyArray<BackendDaftarBelanjaBaris>;
+  readonly total_biaya: number;
+  readonly peringatan: string[];
 }
 
 export interface BackendMealPlan {
@@ -1235,26 +1617,14 @@ export interface BackendMealPlan {
   readonly target: {
     readonly energi_harian: number;
     readonly protein_harian: number;
+    readonly porsi_dewasa_per_makan: number;
     readonly energi_per_porsi: number;
     readonly protein_per_porsi: number;
+    readonly andil_waktu_makan: number[];
     readonly anggota: BackendMemberTarget[];
   };
-  readonly waktu_makan: ReadonlyArray<{
-    readonly waktu: string;
-    readonly slot: string;
-    readonly anggaran_per_porsi: number;
-    readonly paket: BackendMealItem[];
-    readonly ringkas: BackendMealSummary;
-  }>;
-  readonly selingan: ReadonlyArray<{
-    readonly waktu: string;
-    readonly recipe_id: number;
-    readonly nama_menu: string;
-    readonly slot: string;
-    readonly biaya: number;
-    readonly kalori: number;
-    readonly protein: number;
-  }>;
+  readonly waktu_makan: ReadonlyArray<BackendWaktuMakan>;
+  readonly selingan: ReadonlyArray<BackendSelinganItem>;
   readonly peringatan: string[];
   readonly penyesuaian: string[];
   readonly variasi: number;
@@ -1265,17 +1635,12 @@ export interface BackendMealPlan {
   readonly saran?: string | null;
   readonly minimum_dibutuhkan?: number | null;
   readonly slot_ditinggalkan?: string[] | null;
+  readonly ringkasan_nutrisi_harian?: BackendNutritionSummary | null;
 }
 
 export interface BackendFamilyResult {
   readonly keluarga: BackendMealPlan | null;
-  readonly belanja: {
-    readonly baris: ReadonlyArray<{
-      readonly nama_bahan: string;
-      readonly gram: number;
-      readonly biaya: number;
-    }>;
-  } | null;
+  readonly belanja: BackendRecommendationShopping | null;
 }
 
 export async function backendFamilyRecommendation(

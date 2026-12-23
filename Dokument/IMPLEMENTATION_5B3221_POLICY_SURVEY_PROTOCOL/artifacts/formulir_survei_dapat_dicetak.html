@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulir Survei Harga Warung — Kosong</title><style>
+:root { --ink:#1c1917; --muted:#57534e; --line:#a8a29e; --soft:#f5f5f4; --brand:#0f766e; --danger:#991b1b; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink); font-family:"Segoe UI",Arial,sans-serif; font-size:12px; line-height:1.45; }
+.page { max-width:190mm; margin:0 auto; padding:12mm 10mm; }
+.top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:12px; }
+h1 { margin:0; font-size:17px; line-height:1.25; }
+h2 { margin:14px 0 6px; font-size:13px; border-bottom:1px solid var(--line); padding-bottom:2px; }
+.badge { display:inline-block; border:1px solid var(--ink); border-radius:999px; padding:2px 8px; font-weight:700; font-size:11px; }
+.small { color:var(--muted); font-size:11px; }
+.warn { background:var(--danger); color:#fff; padding:6px 10px; border-radius:6px; font-weight:700; margin-bottom:10px; }
+.note { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:6px 0 10px; font-size:11px; }
+table { width:100%; border-collapse:collapse; margin:4px 0 8px; }
+th, td { border:1px solid var(--line); padding:4px 6px; vertical-align:top; text-align:left; }
+th { background:var(--soft); font-size:11px; }
+td.field { width:28%; font-weight:600; background:#fafaf9; }
+.blank { height:20px; }
+line { display:block; border-bottom:1px solid var(--line); height:14px; margin:2px 0; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+.box { border:1px solid var(--line); border-radius:6px; padding:6px 8px; min-height:34px; }
+.check { display:inline-block; border:1px solid var(--ink); width:10px; height:10px; margin-right:3px; vertical-align:-1px; }
+.footer { margin-top:14px; border-top:1px solid var(--line); padding-top:6px; color:var(--muted); font-size:10px; }
+@media print { .page { padding:0; max-width:none; } body { font-size:11px; } }
+</style></head>
+<body><div class="page">
+  <div class="top">
+    <div><h1>Formulir Survei Harga Makanan Siap Santap — WARUNG_MAKAN</h1>
+    <div class="small">Kabupaten Madiun dan Kota Madiun — DISPLAY_ONLY — formulir kosong untuk dicetak</div></div>
+    <div class="badge">FORMULIR KOSONG</div>
+  </div>
+  <div class="note"><strong>Petunjuk singkat:</strong> Isi hanya yang teramati/dikonfirmasi. Jangan mengarang nama, harga, porsi, berat, atau bukti. Jika tidak diketahui, kosongkan/NULL, jangan diisi 0. Minta izin sebelum foto; jangan merekam data pribadi. Kategori penjual hanya <strong>WARUNG_MAKAN</strong>. Pakai satu formulir untuk satu observasi: satu menu, satu warung, satu lokasi, satu tanggal/waktu, satu deskripsi porsi, satu harga.</div>
+  <h2>A. Identitas Survei</h2><table>
+<tr><td class="field">observation_code *</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">survey_date * (YYYY-MM-DD)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">survey_time * (HH:MM WIB)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">enumerator_code *</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">observation_method *</td><td>OBSERVASI_LANGSUNG / WAWANCARA_SINGKAT / DOKUMENTASI_DAFTAR_HARGA / KOMBINASI / BUKTI_TRANSAKSI / LAINNYA</td></tr>
+</table>
+  <h2>B. Identitas Warung</h2><table>
+<tr><td class="field">vendor_code *</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">vendor_name (opsional)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">vendor_type *</td><td><strong>WARUNG_MAKAN</strong> (preprinted, hanya nilai ini)</td></tr>
+<tr><td class="field">kabupaten_kota *</td><td>KABUPATEN_MADIUN / KOTA_MADIUN</td></tr>
+<tr><td class="field">kecamatan *</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">desa_kelurahan (opsional)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">location_description (opsional)</td><td><div class="blank"></div></td></tr>
+</table>
+  <h2>C. Identitas Menu</h2><table>
+<tr><td class="field">vendor_menu_name * (nama asli)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">standardized_menu_name (opsional)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">menu_category *</td><td>MAKANAN_LENGKAP / MAKANAN_POKOK / LAUK_HEWANI / LAUK_NABATI / SAYURAN / BUAH / MAKANAN_RINGAN / MINUMAN / OTHER</td></tr>
+<tr><td class="field">menu_description *</td><td><div class="blank"></div><div class="blank"></div></td></tr>
+<tr><td class="field">package_components (opsional)</td><td><div class="blank"></div></td></tr>
+</table>
+  <h2>D. Harga</h2><table>
+<tr><td class="field">observed_price_idr * (Rp, bulat)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">price_unit *</td><td>PER_PORSI / PER_POTONG / PER_BUAH / PER_BUNGKUS / PER_GELAS / PER_BOTOL / PER_PAKET / LAINNYA</td></tr>
+<tr><td class="field">price_condition *</td><td>NORMAL / PROMO / CONDITIONAL / UNKNOWN</td></tr>
+<tr><td class="field">observed_at * (YYYY-MM-DD)</td><td><div class="blank"></div></td></tr>
+</table>
+  <h2>E. Porsi</h2><table>
+<tr><td class="field">portion_name *</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">portion_description *</td><td><div class="blank"></div><div class="blank"></div></td></tr>
+<tr><td class="field">item_count (NULL bila tidak dapat dihitung)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">portion_weight_g (opsional; NULL bila tidak diukur)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">weight_measurement_method *</td><td>TIMBANGAN_LANGSUNG / LABEL_PENJUAL / TIDAK_DIUKUR / LAINNYA</td></tr>
+</table>
+  <h2>F. Bukti</h2><table>
+<tr><td class="field">evidence_type *</td><td>FOTO_PAPAN_MENU / FOTO_MENU / CATATAN_OBSERVASI / STRUK / DOKUMENTASI_HARGA / LAINNYA</td></tr>
+<tr><td class="field">evidence_reference * (kode internal, tanpa data pribadi)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">evidence_date * (YYYY-MM-DD)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">privacy_review_status *</td><td>PENDING / CLEAR / REDACTED / REJECTED</td></tr>
+</table>
+  <h2>G. Verifikasi</h2><table>
+<tr><td class="field">verification_status * (awal: UNVERIFIED)</td><td>UNVERIFIED / REVIEWED / VERIFIED / REJECTED <span class="small">(diisi verifikator)</span></td></tr>
+<tr><td class="field">verifier_code (kondisional)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">verification_date (kondisional)</td><td><div class="blank"></div></td></tr>
+<tr><td class="field">rejection_reason (wajib bila REJECTED)</td><td>HARGA_TIDAK_JELAS / MENU_TIDAK_DAPAT_DIIDENTIFIKASI / LOKASI_TIDAK_JELAS / PORSI_TIDAK_JELAS / SUMBER_TIDAK_DAPAT_DIVERIFIKASI / BUKTI_TIDAK_SESUAI / DUPLIKASI / TANGGAL_TIDAK_VALID / INFORMASI_KONTRADIKTIF / MASALAH_PRIVASI</td></tr>
+<tr><td class="field">notes (tanpa data pribadi)</td><td><div class="blank"></div><div class="blank"></div></td></tr>
+</table>
+  <div class="footer">Formulir kosong — tidak berisi data survei. Tidak ada data nyata yang dikumpulkan pada tahap penyusunan protokol ini. Aturan lengkap: 05_SURVEY_PROTOCOL.md, 06_FIELD_SURVEY_FORM.md, 10_VERIFICATION_SOP.md.</div>
+</div></body></html>

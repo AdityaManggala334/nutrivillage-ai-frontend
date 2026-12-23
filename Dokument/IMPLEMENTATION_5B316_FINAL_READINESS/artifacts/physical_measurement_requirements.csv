@@ -1,0 +1,7 @@
+kebutuhan,id_terkait,metode,satuan,status,catatan
+Densitas santan,BP0032,Timbang volume 100 ml pada suhu ruang; hitung g/ml,g/ml,UNKNOWN,Jangan anggap 1 ml = 1 g
+Densitas air untuk konversi massa,BP0073,Gunakan standar densitas air atau timbang volume terkalibrasi,g/ml,NEEDS_HUMAN_REVIEW,Basis volume 100 ml dipertahankan
+BDD dan berat bersih,585 baris g / 73 bahan,"Timbang berat kotor, trimming, berat bersih; cocokkan TKPI/BDD",gram; %,NEEDS_HUMAN_REVIEW,Jangan terapkan BDD dua kali
+Yield masak & berat porsi,120 resep / 625 komponen,Timbang berat matang satu batch; ukur porsi; catat jumlah porsi,gram; porsi,UNKNOWN,Jangan mengarang yield/berat porsi
+Retensi minyak,77 baris BP0033,Timbang minyak dituangkan vs terserap/tertinggal per metode,gram,UNKNOWN,Biaya pakai jumlah dituangkan; gizi pakai terserap terukur
+Kontaminasi silang fasilitas,73 bahan,Audit label/pemasok pernyataan fasilitas,status,UNKNOWN,Tetap UNKNOWN tanpa bukti pemasok

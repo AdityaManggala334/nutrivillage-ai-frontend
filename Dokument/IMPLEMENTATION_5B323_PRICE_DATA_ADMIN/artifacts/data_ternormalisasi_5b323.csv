@@ -1,0 +1,391 @@
+domain,ref_id,nama,original_price,original_unit,normalized_price,normalized_unit,status_konversi,catatan
+BAHAN_SCRAPED,1,Beras Premium,14975,kg,14975,kg,BERHASIL,
+BAHAN_SCRAPED,2,Beras Medium,13175,kg,13175,kg,BERHASIL,
+BAHAN_SCRAPED,3,Gula Kristal Putih,17000,kg,17000,kg,BERHASIL,
+BAHAN_SCRAPED,4,Minyak Goreng Curah,20550,kg,20550,kg,BERHASIL,
+BAHAN_SCRAPED,5,Minyak Goreng Kemasan Premium,22000,1 liter,22000,liter,BERHASIL,dari 1 liter (1 liter)
+BAHAN_SCRAPED,6,Minyak Goreng MINYAKITA,15700,1 Liter,15700,liter,BERHASIL,dari 1 Liter (1 liter)
+BAHAN_SCRAPED,7,Daging Sapi Paha Belakang,140000,kg,140000,kg,BERHASIL,
+BAHAN_SCRAPED,8,Daging Ayam Ras,36500,kg,36500,kg,BERHASIL,
+BAHAN_SCRAPED,9,Daging Ayam Kampung,56250,ekor,,,TIDAK_TERKONVERSI,satuan 'ekor' tidak memiliki berat/isi diketahui; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,10,Telur Ayam Ras,27250,kg,27250,kg,BERHASIL,
+BAHAN_SCRAPED,11,Telur Ayam Kampung,41250,kg,41250,kg,BERHASIL,
+BAHAN_SCRAPED,12,Susu Kental Manis Merk Bendera,12125,370 gr/kl,32770.2703,kg,BERHASIL,dari 370 gr/kl (370 gr)
+BAHAN_SCRAPED,13,Susu Kental Manis Merk Indomilk,12125,370 gr/kl,32770.2703,kg,BERHASIL,dari 370 gr/kl (370 gr)
+BAHAN_SCRAPED,14,Susu Bubuk Merk Bendera (Instant),48500,400 gr/dos,121250,kg,BERHASIL,dari 400 gr/dos (400 gr)
+BAHAN_SCRAPED,15,Susu Bubuk Merk Indomilk (Instant),44000,400 gr/dos,110000,kg,BERHASIL,dari 400 gr/dos (400 gr)
+BAHAN_SCRAPED,16,Jagung Pipilan Kering,7125,kg,7125,kg,BERHASIL,
+BAHAN_SCRAPED,17,Garam Beryodium Bata,1000,Buah,,,TIDAK_TERKONVERSI,satuan 'Buah' tidak memiliki berat/isi diketahui; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,18,Garam Beryodium Halus,11250,kg,11250,kg,BERHASIL,
+BAHAN_SCRAPED,19,Terigu Protein Sedang (Kemasan),12000,kg,12000,kg,BERHASIL,
+BAHAN_SCRAPED,20,Kedelai Impor,10950,kg,10950,kg,BERHASIL,
+BAHAN_SCRAPED,21,Kedelai Lokal,12750,kg,12750,kg,BERHASIL,
+BAHAN_SCRAPED,22,Indomie Rasa Kari Ayam,3500,Bungkus,,,TIDAK_TERKONVERSI,satuan 'Bungkus' tidak memiliki berat/isi diketahui; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,23,Cabe Merah Keriting,75250,kg,75250,kg,BERHASIL,
+BAHAN_SCRAPED,24,Cabe Merah Besar,70000,kg,70000,kg,BERHASIL,
+BAHAN_SCRAPED,25,Cabe Rawit Merah,60500,kg,60500,kg,BERHASIL,
+BAHAN_SCRAPED,26,Bawang Merah,30000,kg,30000,kg,BERHASIL,
+BAHAN_SCRAPED,27,Bawang Putih Sinco/Honan,24975,kg,24975,kg,BERHASIL,
+BAHAN_SCRAPED,28,Ikan Asin Teri,80000,kg,80000,kg,BERHASIL,
+BAHAN_SCRAPED,29,KACANG HIJAU,27125,kg,27125,kg,BERHASIL,
+BAHAN_SCRAPED,30,KACANG TANAH,36750,kg,36750,kg,BERHASIL,
+BAHAN_SCRAPED,31,KETELA POHON,4375,kg,4375,kg,BERHASIL,
+BAHAN_SCRAPED,32,KOL/KUBIS,9250,kg,9250,kg,BERHASIL,
+BAHAN_SCRAPED,33,KENTANG,13750,kg,13750,kg,BERHASIL,
+BAHAN_SCRAPED,34,Tomat Merah,10500,kg,10500,kg,BERHASIL,
+BAHAN_SCRAPED,35,WORTEL,13500,kg,13500,kg,BERHASIL,
+BAHAN_SCRAPED,36,BUNCIS,10750,kg,10750,kg,BERHASIL,
+BAHAN_SCRAPED,37,Ikan Bandeng,30500,kg,30500,kg,BERHASIL,
+BAHAN_SCRAPED,38,Ikan Kembung,31750,kg,31750,kg,BERHASIL,
+BAHAN_SCRAPED,39,Ikan Tuna,36000,kg,36000,kg,BERHASIL,
+BAHAN_SCRAPED,40,Ikan Tongkol,32000,kg,32000,kg,BERHASIL,
+BAHAN_SCRAPED,41,Ikan Cakalang,33750,kg,33750,kg,BERHASIL,
+BAHAN_SCRAPED,42,GAS ELPIGI 3 Kg,19750,Kg,19750,kg,BERHASIL,
+BAHAN_SCRAPED,43,Beras Premium,14833,kg,14833,kg,BERHASIL,
+BAHAN_SCRAPED,44,Beras Medium,13500,kg,13500,kg,BERHASIL,
+BAHAN_SCRAPED,45,Gula Kristal Putih,17000,kg,17000,kg,BERHASIL,
+BAHAN_SCRAPED,46,Minyak Goreng Curah,18833,kg,18833,kg,BERHASIL,
+BAHAN_SCRAPED,47,Minyak Goreng Kemasan Premium,21833,1 liter,21833,liter,BERHASIL,dari 1 liter (1 liter)
+BAHAN_SCRAPED,48,Minyak Goreng Kemasan Sederhana,17233,1 Liter,17233,liter,BERHASIL,dari 1 Liter (1 liter)
+BAHAN_SCRAPED,49,Minyak Goreng MINYAKITA,15700,1 Liter,15700,liter,BERHASIL,dari 1 Liter (1 liter)
+BAHAN_SCRAPED,50,Daging Sapi Paha Belakang,143333,kg,143333,kg,BERHASIL,
+BAHAN_SCRAPED,51,Daging Ayam Ras,36333,kg,36333,kg,BERHASIL,
+BAHAN_SCRAPED,52,Daging Ayam Kampung,56666,ekor,,,TIDAK_TERKONVERSI,satuan 'ekor' tidak memiliki berat/isi diketahui; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,53,Telur Ayam Ras,25833,kg,25833,kg,BERHASIL,
+BAHAN_SCRAPED,54,Telur Ayam Kampung,43333,kg,43333,kg,BERHASIL,
+BAHAN_SCRAPED,55,Susu Kental Manis Merk Bendera,12666,370 gr/kl,34232.4324,kg,BERHASIL,dari 370 gr/kl (370 gr)
+BAHAN_SCRAPED,56,Susu Kental Manis Merk Indomilk,12666,370 gr/kl,34232.4324,kg,BERHASIL,dari 370 gr/kl (370 gr)
+BAHAN_SCRAPED,57,Jagung Pipilan Kering,10333,kg,10333,kg,BERHASIL,
+BAHAN_SCRAPED,58,Garam Beryodium Bata,2000,Buah,,,TIDAK_TERKONVERSI,satuan 'Buah' tidak memiliki berat/isi diketahui; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,59,Garam Beryodium Halus,9333,kg,9333,kg,BERHASIL,
+BAHAN_SCRAPED,60,Terigu Protein Sedang (Kemasan),11666,kg,11666,kg,BERHASIL,
+BAHAN_SCRAPED,61,Kedelai Impor,12666,kg,12666,kg,BERHASIL,
+BAHAN_SCRAPED,62,Kedelai Lokal,11333,kg,11333,kg,BERHASIL,
+BAHAN_SCRAPED,63,Indomie Rasa Kari Ayam,3500,Bungkus,,,TIDAK_TERKONVERSI,satuan 'Bungkus' tidak memiliki berat/isi diketahui; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,64,Cabe Merah Keriting,66666,kg,66666,kg,BERHASIL,
+BAHAN_SCRAPED,65,Cabe Merah Besar,48333,kg,48333,kg,BERHASIL,
+BAHAN_SCRAPED,66,Cabe Rawit Merah,68333,kg,68333,kg,BERHASIL,
+BAHAN_SCRAPED,67,Bawang Merah,31333,kg,31333,kg,BERHASIL,
+BAHAN_SCRAPED,68,Bawang Putih Sinco/Honan,32000,kg,32000,kg,BERHASIL,
+BAHAN_SCRAPED,69,Ikan Asin Teri,110000,kg,110000,kg,BERHASIL,
+BAHAN_SCRAPED,70,KACANG HIJAU,30333,kg,30333,kg,BERHASIL,
+BAHAN_SCRAPED,71,KACANG TANAH,44000,kg,44000,kg,BERHASIL,
+BAHAN_SCRAPED,72,KETELA POHON,5000,kg,5000,kg,BERHASIL,
+BAHAN_SCRAPED,73,KOL/KUBIS,12666,kg,12666,kg,BERHASIL,
+BAHAN_SCRAPED,74,KENTANG,17000,kg,17000,kg,BERHASIL,
+BAHAN_SCRAPED,75,Tomat Merah,13666,kg,13666,kg,BERHASIL,
+BAHAN_SCRAPED,76,WORTEL,15333,kg,15333,kg,BERHASIL,
+BAHAN_SCRAPED,77,BUNCIS,11000,kg,11000,kg,BERHASIL,
+BAHAN_SCRAPED,78,Semen Gresik,58333,40 Kg,1458.325,kg,BERHASIL,dari 40 Kg (40 kg)
+BAHAN_SCRAPED,79,Semen Tiga Roda,53666,40 Kg,1341.65,kg,BERHASIL,dari 40 Kg (40 kg)
+BAHAN_SCRAPED,80,Semen Padang,49333,40 Kg,1233.325,kg,BERHASIL,dari 40 Kg (40 kg)
+BAHAN_SCRAPED,81,Semen Dynamix,54000,40 Kg,1350,kg,BERHASIL,dari 40 Kg (40 kg)
+BAHAN_SCRAPED,82,Ikan Bandeng,32000,kg,32000,kg,BERHASIL,
+BAHAN_SCRAPED,83,Ikan Kembung,33333,kg,33333,kg,BERHASIL,
+BAHAN_SCRAPED,84,Ikan Tuna,36000,kg,36000,kg,BERHASIL,
+BAHAN_SCRAPED,85,Ikan Tongkol,30666,kg,30666,kg,BERHASIL,
+BAHAN_SCRAPED,86,Ikan Cakalang,31333,kg,31333,kg,BERHASIL,
+BAHAN_SCRAPED,87,KAYU BALOK MERANTI (4 X 10),99666,Btg,,,TIDAK_TERKONVERSI,satuan 'Btg' tidak dikenal; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,88,Papan Meranti (4m X 3cm X 20mm),103666,Lembar,,,TIDAK_TERKONVERSI,satuan 'Lembar' tidak memiliki berat/isi diketahui; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,89,TRIPLEK (6MM),77000,lembar,,,TIDAK_TERKONVERSI,satuan 'lembar' tidak memiliki berat/isi diketahui; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,90,Besi Beton 6 mm (12/9m),30000,Btg,,,TIDAK_TERKONVERSI,satuan 'Btg' tidak dikenal; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,91,Besi Beton 8 mm (12/9m),45333,Btg,,,TIDAK_TERKONVERSI,satuan 'Btg' tidak dikenal; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,92,Besi Beton 10 mm (12/9m),69333,Btg,,,TIDAK_TERKONVERSI,satuan 'Btg' tidak dikenal; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,93,Besi Beton 12 mm (12/9m),93666,Btg,,,TIDAK_TERKONVERSI,satuan 'Btg' tidak dikenal; harga asli disimpan tanpa konversi
+BAHAN_SCRAPED,94,Paku Ukuran 10Cm,17666,Kg,17666,kg,BERHASIL,
+BAHAN_SCRAPED,95,Paku Ukuran 2 Cm,18500,Kg,18500,kg,BERHASIL,
+BAHAN_SCRAPED,96,Paku Ukuran 3Cm,18500,Kg,18500,kg,BERHASIL,
+BAHAN_SCRAPED,97,Paku Ukuran 4Cm,18166,kg,18166,kg,BERHASIL,
+BAHAN_SCRAPED,98,Paku Ukuran 5Cm,17833,Kg,17833,kg,BERHASIL,
+BAHAN_SCRAPED,99,Paku Ukuran 7Cm,17666,Kg,17666,kg,BERHASIL,
+BAHAN_SCRAPED,100,GAS ELPIGI 3 Kg,20666,Kg,20666,kg,BERHASIL,
+BAHAN_SCRAPED,101,Pupuk KCL Non Subsidi,7333,Kg,7333,kg,BERHASIL,
+BAHAN_SCRAPED,102,Pupuk NPK Non Subsidi,8000,Kg,8000,kg,BERHASIL,
+BAHAN_SCRAPED,103,Pupuk SP 35 Non Subsidi,5333,Kg,5333,kg,BERHASIL,
+BAHAN_SCRAPED,104,Pupuk Urea Non Subsidi,5166,Kg,5166,kg,BERHASIL,
+BAHAN_SCRAPED,105,Pupuk ZA Non Subsidi,4833,Kg,4833,kg,BERHASIL,
+BAHAN_PRICES,1,"Beras giling, mentah",12967,kg,12967,kg,BERHASIL,
+BAHAN_PRICES,2,"Beras jagung putih, kering, mentah",18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,3,Tepung gaplek,19999,kg,19999,kg,BERHASIL,
+BAHAN_PRICES,4,"Bihun, mentah",25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,5,Tepung terigu,12000,kg,12000,kg,BERHASIL,
+BAHAN_PRICES,6,"Tempe kedelai murni, mentah",18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,7,"Tahu, mentah",15000,kg,15000,kg,BERHASIL,
+BAHAN_PRICES,8,"Telur ayam ras, segar",24000,kg,24000,kg,BERHASIL,
+BAHAN_PRICES,9,"Ayam, daging, segar",38000,kg,38000,kg,BERHASIL,
+BAHAN_PRICES,10,"Sapi, daging, kurus, segar",125000,kg,125000,kg,BERHASIL,
+BAHAN_PRICES,11,"Ikan mas, segar",35000,kg,35000,kg,BERHASIL,
+BAHAN_PRICES,12,"Ikan teri, kering, mentah",78213,kg,78213,kg,BERHASIL,
+BAHAN_PRICES,13,"Kacang tanah, kering",39094,kg,39094,kg,BERHASIL,
+BAHAN_PRICES,14,"Taoge, segar",6000,kg,6000,kg,BERHASIL,
+BAHAN_PRICES,15,"Kembang turi / bunga turi, segar",15000,kg,15000,kg,BERHASIL,
+BAHAN_PRICES,16,"Bayam, segar",6000,kg,6000,kg,BERHASIL,
+BAHAN_PRICES,17,"Labu siam, segar",12000,kg,12000,kg,BERHASIL,
+BAHAN_PRICES,18,"Kubis, segar",8438,kg,8438,kg,BERHASIL,
+BAHAN_PRICES,19,"Tomat merah, segar",7789,kg,7789,kg,BERHASIL,
+BAHAN_PRICES,20,"Cabai merah, segar",35000,kg,35000,kg,BERHASIL,
+BAHAN_PRICES,21,"Cabai rawit, segar",64333,kg,64333,kg,BERHASIL,
+BAHAN_PRICES,22,"Bawang merah, segar",20333,kg,20333,kg,BERHASIL,
+BAHAN_PRICES,23,"Bawang putih, segar",28667,kg,28667,kg,BERHASIL,
+BAHAN_PRICES,24,"Jahe, segar",23000,kg,23000,kg,BERHASIL,
+BAHAN_PRICES,25,"Kunyit, segar",22000,kg,22000,kg,BERHASIL,
+BAHAN_PRICES,26,"Lengkuas, segar",7250,kg,7250,kg,BERHASIL,
+BAHAN_PRICES,27,"Ketumbar, kering",27000,kg,27000,kg,BERHASIL,
+BAHAN_PRICES,28,Kluwek,50000,kg,50000,kg,BERHASIL,
+BAHAN_PRICES,29,Petis udang pasta,35000,kg,35000,kg,BERHASIL,
+BAHAN_PRICES,30,Kecap,25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,31,Gula aren,25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,32,Santan dengan air,60000,liter,60000,liter,BERHASIL,
+BAHAN_PRICES,33,Minyak kelapa sawit,18500,liter,18500,liter,BERHASIL,
+BAHAN_PRICES,34,Balungan sapi,60000,kg,60000,kg,BERHASIL,
+BAHAN_PRICES,35,Belimbing wuluh,45000,kg,45000,kg,BERHASIL,
+BAHAN_PRICES,36,Buncis,14547,kg,14547,kg,BERHASIL,
+BAHAN_PRICES,37,Jagung muda,20000,kg,20000,kg,BERHASIL,
+BAHAN_PRICES,38,Kacang panjang,12000,kg,12000,kg,BERHASIL,
+BAHAN_PRICES,39,Kangkung,5000,kg,5000,kg,BERHASIL,
+BAHAN_PRICES,40,Kelapa parut,16300,kg,16300,kg,BERHASIL,
+BAHAN_PRICES,41,Kentang,15539,kg,15539,kg,BERHASIL,
+BAHAN_PRICES,42,Kikil sapi,70000,kg,70000,kg,BERHASIL,
+BAHAN_PRICES,43,Mentimun,9500,kg,9500,kg,BERHASIL,
+BAHAN_PRICES,44,Mie telur,25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,45,Nanas,9000,kg,9000,kg,BERHASIL,
+BAHAN_PRICES,46,Pisang kluthuk mentah,26000,kg,26000,kg,BERHASIL,
+BAHAN_PRICES,47,Selada,30000,kg,30000,kg,BERHASIL,
+BAHAN_PRICES,48,Tomat hijau,7000,kg,7000,kg,BERHASIL,
+BAHAN_PRICES,49,Wortel,14349,kg,14349,kg,BERHASIL,
+BAHAN_PRICES,50,Asam jawa,25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,51,Bawang daun,15333,kg,15333,kg,BERHASIL,
+BAHAN_PRICES,52,Cabai,49600,kg,49600,kg,BERHASIL,
+BAHAN_PRICES,53,Cabai hijau,23333,kg,23333,kg,BERHASIL,
+BAHAN_PRICES,54,Daun jeruk,20000,kg,20000,kg,BERHASIL,
+BAHAN_PRICES,55,Daun salam,20000,kg,20000,kg,BERHASIL,
+BAHAN_PRICES,56,Garam,11500,kg,11500,kg,BERHASIL,
+BAHAN_PRICES,57,Gula pasir,18364,kg,18364,kg,BERHASIL,
+BAHAN_PRICES,58,Jeruk nipis,20000,kg,20000,kg,BERHASIL,
+BAHAN_PRICES,59,Jinten,60000,kg,60000,kg,BERHASIL,
+BAHAN_PRICES,60,Kemiri,56667,kg,56667,kg,BERHASIL,
+BAHAN_PRICES,61,Kencur,45000,kg,45000,kg,BERHASIL,
+BAHAN_PRICES,62,Merica,90000,kg,90000,kg,BERHASIL,
+BAHAN_PRICES,63,Seledri,20000,kg,20000,kg,BERHASIL,
+BAHAN_PRICES,64,Serai,12500,kg,12500,kg,BERHASIL,
+BAHAN_PRICES,65,Temu kunci,30000,kg,30000,kg,BERHASIL,
+BAHAN_PRICES,66,Beras untuk kuah menir,12967,kg,12967,kg,BERHASIL,
+BAHAN_PRICES,67,"Pisang kepok, segar",22500,kg,22500,kg,BERHASIL,
+BAHAN_PRICES,68,"Jeruk manis, segar",23333,kg,23333,kg,BERHASIL,
+BAHAN_PRICES,69,"Semangka, segar",9000,kg,9000,kg,BERHASIL,
+BAHAN_PRICES,70,"Nanas, segar",9000,kg,9000,kg,BERHASIL,
+BAHAN_PRICES,71,Susu bubuk,9000,kg,9000,kg,BERHASIL,
+BAHAN_PRICES,72,"Susu sapi, segar",12143,kg,12143,kg,BERHASIL,
+BAHAN_PRICES,73,Beras giling,13175,kg,13175,kg,BERHASIL,
+BAHAN_PRICES,74,Beras jagung putih,10000,kg,10000,kg,BERHASIL,
+BAHAN_PRICES,75,Tepung gaplek,12000,kg,12000,kg,BERHASIL,
+BAHAN_PRICES,76,Bihun,18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,77,Tepung terigu,12000,kg,12000,kg,BERHASIL,
+BAHAN_PRICES,78,Tempe kedelai murni,18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,79,Tahu,14000,kg,14000,kg,BERHASIL,
+BAHAN_PRICES,80,Telur ayam ras,27250,kg,27250,kg,BERHASIL,
+BAHAN_PRICES,81,"Ayam, daging",36900,kg,36900,kg,BERHASIL,
+BAHAN_PRICES,82,"Sapi, daging, kurus",140000,kg,140000,kg,BERHASIL,
+BAHAN_PRICES,83,Ikan mas,34000,kg,34000,kg,BERHASIL,
+BAHAN_PRICES,84,Ikan teri,90000,kg,90000,kg,BERHASIL,
+BAHAN_PRICES,85,Kacang tanah,36750,kg,36750,kg,BERHASIL,
+BAHAN_PRICES,86,Taoge,18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,87,Kembang turi / bunga turi,25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,88,Bayam,12000,kg,12000,kg,BERHASIL,
+BAHAN_PRICES,89,Labu siam,10000,kg,10000,kg,BERHASIL,
+BAHAN_PRICES,90,Kubis,9250,kg,9250,kg,BERHASIL,
+BAHAN_PRICES,91,Tomat merah,10500,kg,10500,kg,BERHASIL,
+BAHAN_PRICES,92,Cabai merah,68250,kg,68250,kg,BERHASIL,
+BAHAN_PRICES,93,Cabai rawit,61000,kg,61000,kg,BERHASIL,
+BAHAN_PRICES,94,Bawang merah,30000,kg,30000,kg,BERHASIL,
+BAHAN_PRICES,95,Bawang putih,24725,kg,24725,kg,BERHASIL,
+BAHAN_PRICES,96,Jahe,30000,kg,30000,kg,BERHASIL,
+BAHAN_PRICES,97,Kunyit,25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,98,Lengkuas,25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,99,Ketumbar,80000,kg,80000,kg,BERHASIL,
+BAHAN_PRICES,100,Kluwek,50000,kg,50000,kg,BERHASIL,
+BAHAN_PRICES,101,Petis udang pasta,60000,kg,60000,kg,BERHASIL,
+BAHAN_PRICES,102,Kecap,25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,103,Gula aren,35000,kg,35000,kg,BERHASIL,
+BAHAN_PRICES,104,Santan dengan air,20000,liter,20000,liter,BERHASIL,
+BAHAN_PRICES,105,Minyak kelapa sawit,20550,kg,20550,kg,BERHASIL,
+BAHAN_PRICES,106,Balungan sapi,30000,kg,30000,kg,BERHASIL,
+BAHAN_PRICES,107,Belimbing wuluh,18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,108,Buncis,10750,kg,10750,kg,BERHASIL,
+BAHAN_PRICES,109,Jagung muda,12000,kg,12000,kg,BERHASIL,
+BAHAN_PRICES,110,Kacang panjang,16000,kg,16000,kg,BERHASIL,
+BAHAN_PRICES,111,Kangkung,10000,kg,10000,kg,BERHASIL,
+BAHAN_PRICES,112,Kelapa parut,18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,113,Kentang,13750,kg,13750,kg,BERHASIL,
+BAHAN_PRICES,114,Kikil sapi,45000,kg,45000,kg,BERHASIL,
+BAHAN_PRICES,115,Mentimun,10000,kg,10000,kg,BERHASIL,
+BAHAN_PRICES,116,Mie telur,22000,kg,22000,kg,BERHASIL,
+BAHAN_PRICES,117,Nanas,16000,kg,16000,kg,BERHASIL,
+BAHAN_PRICES,118,Pisang kluthuk,12000,kg,12000,kg,BERHASIL,
+BAHAN_PRICES,119,Selada,18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,120,Tomat hijau,14000,kg,14000,kg,BERHASIL,
+BAHAN_PRICES,121,Wortel,13500,kg,13500,kg,BERHASIL,
+BAHAN_PRICES,122,Asam jawa,45000,kg,45000,kg,BERHASIL,
+BAHAN_PRICES,123,Bawang daun,18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,124,Cabai,50000,kg,50000,kg,BERHASIL,
+BAHAN_PRICES,125,Cabai hijau,37000,kg,37000,kg,BERHASIL,
+BAHAN_PRICES,126,Daun jeruk,35000,kg,35000,kg,BERHASIL,
+BAHAN_PRICES,127,Daun salam,30000,kg,30000,kg,BERHASIL,
+BAHAN_PRICES,128,Garam,11250,kg,11250,kg,BERHASIL,
+BAHAN_PRICES,129,Gula pasir,17000,kg,17000,kg,BERHASIL,
+BAHAN_PRICES,130,Jeruk nipis,25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,131,Jinten,90000,kg,90000,kg,BERHASIL,
+BAHAN_PRICES,132,Kemiri,55000,kg,55000,kg,BERHASIL,
+BAHAN_PRICES,133,Kencur,25000,kg,25000,kg,BERHASIL,
+BAHAN_PRICES,134,Merica,80000,kg,80000,kg,BERHASIL,
+BAHAN_PRICES,135,Seledri,18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,136,Serai,20000,kg,20000,kg,BERHASIL,
+BAHAN_PRICES,137,Temu kunci,30000,kg,30000,kg,BERHASIL,
+BAHAN_PRICES,138,Beras untuk kuah menir,16050,kg,16050,kg,BERHASIL,
+BAHAN_PRICES,139,Pisang kepok,15000,kg,15000,kg,BERHASIL,
+BAHAN_PRICES,140,Jeruk manis,18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,141,Semangka,12000,kg,12000,kg,BERHASIL,
+BAHAN_PRICES,142,"Nanas, segar",16000,kg,16000,kg,BERHASIL,
+BAHAN_PRICES,143,Susu sapi,18000,kg,18000,kg,BERHASIL,
+BAHAN_PRICES,144,Susu bubuk,115625,kg,115625,kg,BERHASIL,
+BAHAN_PRICES,145,Air,3.2,liter,3.2,liter,BERHASIL,
+BAHAN_PRICES,146,Beras giling,13175,kg,13175,kg,BERHASIL,
+BAHAN_PRICES,147,Buncis,10750,kg,10750,kg,BERHASIL,
+SIAP_SANTAP,1,Nasi Pecel Nasi + Pecel + Peyek/ ( Tempe Jika Masih),9600,buah,9600,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,2,Pecelan Sayur + Sambel + Peyek,9000,buah,9000,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,3,Rawon Kuah + Daging (Tanpa Nasi ),15700,porsi,15700,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,4,Soto Ayam Kuah + Suwir Ayam + Bihun + Cambah,11500,porsi,11500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,5,Nasi,5000,porsi,5000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,6,Es Teh,4500,gelas,4500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,7,Es Jeruk,4500,gelas,4500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,8,Teh Panas,4500,gelas,4500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,9,Jeruk Panas,4500,gelas,4500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,10,Kopi,4500,gelas,4500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,11,Nutrisari,4500,gelas,4500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,12,Tora Susu,4500,gelas,4500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,13,Top Kopi,4500,gelas,4500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,14,Aqua Gelas,1500,gelas,1500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,15,Aqua 600 ML,4500,botol,4500,botol,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,16,Tempe,1250,potong,1250,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,17,Lempeng Isi 10,5000,paket,5000,paket,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,18,Tempe Kripik Isi 8,5000,paket,5000,paket,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,19,Telur Ceplok,4500,potong,4500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,20,Telur Dadar,4500,potong,4500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,21,Krupuk Besar Isi 10,10000,paket,10000,paket,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,22,Heci (Ote Ote),1250,porsi,1250,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,23,Tahu Isi,1500,potong,1500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,24,Krupuk Isi 8,3000,paket,3000,paket,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,25,Sundukan Usus,4500,potong,4500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,26,Sundukan Telur Isi 4,4500,potong,4500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,27,Telur Asin,4500,potong,4500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,28,Peyek Isi 8,7500,paket,7500,paket,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,29,Pisang Goreng,1500,porsi,1500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,30,Nasi Pecel Tempe/Krupuk/Peyek,6000,buah,6000,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,31,Soto Daging + Nasi,12000,porsi,12000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,32,Nasi Putih,3500,porsi,3500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,33,Peyek / Tempe Kripik Isi 10,6000,paket,6000,paket,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,34,Krupuk,600,buah,600,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,35,Tempe/Tahu,1000,potong,1000,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,36,Sayur Soto Minimal 10rb,10000,porsi,10000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,37,Jeruk (Panas / Dingin),4000,gelas,4000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,38,Teh Panas / Dingin,3000,gelas,3000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,39,Kopi,3000,gelas,3000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,40,"Minum Sachet (Panas/Dingin) Etc Nutrisari, White Koffie",4000,gelas,4000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,41,"Soto Ayam + Nasi Putih Soto Ayam di lengkapi dengan potongan telur ayam, bihun, ayam suwir, Jeruk nipis (pisah) dan sambal (pisah) dan tidak ketinggalan untuk nasi hangatnya.",11000,gelas,11000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,42,Soto Ayam + Nasi putih dan Es Jeruk Disajikan  1 Porsi Soto Ayam + Nasi Putih Hangat dan Manisnya Es Jeruk,14000,gelas,14000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,43,Gado Gado dan Es Jeruk Disajikan 1 Porsi Gado Gado + krupuk dan dinginnya Es Jeruk,13000,gelas,13000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,44,"Soto Ayam Soto Ayam di lengkapi dengan potongan telur ayam, bihun, ayam suwir, Jeruk nipis (pisah) dan sambal (pisah). Tanpa Nasi",8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,45,"Gado - Gado Komposisi Lontong,Kentang,Selada,Kol dan Krupuk",10000,paket,10000,paket,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,46,Soto Ayam+Nasi Putih dan Es Teh,13000,gelas,13000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,47,Gado-gado dan Es Teh,12000,gelas,12000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,48,Nasi Putih Hangat,4000,porsi,4000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,49,Es Teh Es Teh Manis/Es Teh Tawar,3000,gelas,3000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,50,Teh Hangat Teh Hangat Manis/Teh Hangat Tawar,3000,gelas,3000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,51,Es Jeruk Es Jeruk Peras,4000,gelas,4000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,52,Jeruk Hangat Jeruk Hangat Peras,4000,gelas,4000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,53,Kopi Hitam,3000,gelas,3000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,54,Krupuk Putih,3500,buah,3500,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,55,Krupuk Kuning,3500,buah,3500,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,56,Nasi Soto Ayam Nasi + soto ayam + sambal + kecap + jeruk nipis,15500,gelas,15500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,57,Nasi Soto Daging Nasi + soto daging + sambal + kecap + jeruk nipis,15500,gelas,15500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,58,Nasi Soto Babat Nasi + soto babat + sambal + kecap + jeruk nipis,15500,gelas,15500,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,59,Nasi Bali Tahu Nasi + tahu bali + sambel terasi,6500,porsi,6500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,60,Nasi Campur Lauk Tahu Bali Nasi + kulupan + sambel pecel + Serundeng + Kering Tempe + Tahu Bumbu Bali,7000,porsi,7000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,61,Nasi Ayam Goreng Nasi + ayam goreng + lalapan + sambal terasi,13000,porsi,13000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,62,Nasi Bali Telur Nasi + telur bali + sambal terasi,10000,porsi,10000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,63,Ayam Goreng Ayam goreng + lalapan + sambal terasi,11500,potong,11500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,64,Nasi Bali Ayam Nasi + ayam bali + sambal terasi,15000,porsi,15000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,65,Nasi Campur Lauk Telur Nasi + kulupan + sambal pecel + Serundeng + Kering Tempe + Telur Bumbu Bali,11000,porsi,11000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,66,Sayur Soto Ayam Soto ayam (Tanpa Nasi) + sambal + kecap + jeruk nipis,11000,gelas,11000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,67,Sayur Soto Daging Soto daging (Tanpa Nasi) + sambal + kecap + jeruk nipis,11000,gelas,11000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,68,Sayur Soto Babat Soto babat (Tanpa Nasi) + sambal + kecap + jeruk nipis,11000,gelas,11000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,69,Nasi Campur Nasi + kulupan + sambal pecel + Serundeng + Kering Tempe + Bumbu Bali,6500,porsi,6500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,70,Nasi Campur Lauk Ayam Nasi + kulupan + sambal pecel + Serundeng + Kering Tempe + Ayam Bumbu Bali,14000,porsi,14000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,71,Nasi Pecel Lauk Telur Nasi + kulupan + sambal pecel + Serundeng + Kering Tempe + telur,10000,porsi,10000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,72,Nasi Pecel Lauk Ayam Nasi + kulupan + sambal pecel + ayam,14000,porsi,14000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,73,Nasi Putih,4000,porsi,4000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,74,Nasi Pecel Nasi + Kulupan + Sambal Pecel + Serundeng + Kering Tempe + Kerupuk / Peyek,6500,buah,6500,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,75,Gorengan Tempe,1000,potong,1000,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,76,Sunduk Jeroan Ayam,4500,potong,4500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,77,Krupuk Bandung,4000,buah,4000,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,78,Babat,7500,potong,7500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,79,Iso,7500,potong,7500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,80,Tempe Keripik,4000,buah,4000,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,81,Perkedel Kentang,1000,potong,1000,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,82,Es Teh,4000,gelas,4000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,83,Teh Hangat,4000,gelas,4000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,84,Es Jeruk,4000,gelas,4000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,85,Jeruk Hangat,4000,gelas,4000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,86,Kopi,4000,gelas,4000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,87,Siomay Siomay +krupuk,14000,buah,14000,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,88,Nasi Pecel Telor Dadar,12000,porsi,12000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,89,Soto Ayam + Nasi Soto Ayam + Nasi,12000,porsi,12000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,90,Kopi Hitam,7000,gelas,7000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,91,Kopi Susu,8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,92,Wedang Jahe,8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,93,Susu Jahe,8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,94,Nasi Pecel Ayam,12000,porsi,12000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,95,Ayam Penyet Nasi +ayam +sambel +lalapan,12000,porsi,12000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,96,Mie Ayam Bakso,10000,porsi,10000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,97,Seblak Special Level: 1 / 2 / 3,12000,porsi,12000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,98,Nasi Ayam Geprek,12000,porsi,12000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,99,Gado-gado Komplit,13000,porsi,13000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,100,Nasi Ayam Bakar Ayam Bakar + Nasi +sambal Lalapan,14000,porsi,14000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,101,Nasi Kuning Ayam Nasi Kuning Ayam,12000,porsi,12000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,102,Nasi Urap-urap +ayam Ayam Bakar/ayam Goreng,12000,porsi,12000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,103,Telor  Penyett +nasi Telor Dipenyet,12000,porsi,12000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,104,Kopi Jahe,8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,105,Es Jeruk/jeruk Anget 8000,8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,106,Ronde,8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,107,Pop Ice Segala Rasa,8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,108,Es Tomat/wedang Tomat 8000,8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,109,Cemoe,8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,110,Nasi Pecel Pedas Nasi+sayuran+sambal+kering+serundeng+ Peyek+ Lalapan,6500,buah,6500,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,111,Ayam Geprek Ngehits Nasi+ayam+sambal+lalapan,7500,porsi,7500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,112,Nasi Pecel Wader Nasi+sambel Sayuran+tempe/peyek+lalapan+serundeng Kering+ikan Wader,10500,buah,10500,buah,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,113,Nasi Wader Sambel Bawang Nasi+ikan Wader+sambal+lalapan+,7500,porsi,7500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,114,Nasi Sambal Paru Nasi. Sambal Paru Lalapan,12500,porsi,12500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,115,Sundukan Telur Puyuh,3500,potong,3500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,116,Sundukan Ati Ampela,3000,potong,3000,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,117,Paru Sapi,5500,potong,5500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,118,Usus Sunduk,2000,potong,2000,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,119,Babat Sapi,5500,potong,5500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,120,Soto Daging Nasi+soto,10500,porsi,10500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,121,Soto Ayam Nasi + Soto Ayam,7500,porsi,7500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,122,Sayur Soto Daging Sayu Saja(tanpa Nasi)Soto Daging+pelengkap,17000,porsi,17000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,123,Sayur Soto Ayam Sayur Kuah Soto Ayam(tanpa Nasi). Pelengkap,13000,porsi,13000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,124,Soto Babat Nasi Soto Babat Campur Jeroan,10500,porsi,10500,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,125,Nasi Paru Pedas Nasi + Paru Pedas + Timun + Kemangi,15000,porsi,15000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,126,Nasi Urap Nasi + Urap + Timun + Kemangi,8000,porsi,8000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,127,Nasi Pecel Nasi + Pecel + Kering Tempe + Serundeng + Timun + Kemangi,8000,porsi,8000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,128,Nasi Jotos Nasi + Kering Tempe + Mie + Telur Dadar + Sambel Teri,8000,porsi,8000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,129,Soto Ayam Nasi + Soto Ayam + Telur + Sambel,13000,porsi,13000,porsi,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,130,Tahu Bacem,1500,potong,1500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,131,Tempe Bacem,1500,potong,1500,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,132,Telur Ceplok,3000,potong,3000,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,133,Ikan Asin,2000,potong,2000,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,134,Ayam Goreng,8000,potong,8000,potong,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,135,Lempeng Isi 3,2000,paket,2000,paket,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,136,Es Cappuccino,8000,gelas,8000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,137,Es Jeruk,5000,gelas,5000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g
+SIAP_SANTAP,138,Es Teh,5000,gelas,5000,gelas,BERHASIL,harga per unit penyajian; tidak dikonversi ke per 100 g

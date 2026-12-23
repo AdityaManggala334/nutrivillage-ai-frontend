@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { MealItemSchema } from "./meal-plan";
+import { QualityMapSchema } from "./quality";
 
 /** Paket MBG per kelompok penerima manfaat (hasil endpoint /recommendations/sppg). */
 
@@ -34,6 +35,7 @@ export const SppgPlanSchema = z.object({
       gglaCompliant: z.boolean().default(true),
       remainingBudget: z.number().default(0),
       budgetUsagePct: z.number().default(0),
+      nutritionQuality: QualityMapSchema.optional(),
     }),
   ),
 });
