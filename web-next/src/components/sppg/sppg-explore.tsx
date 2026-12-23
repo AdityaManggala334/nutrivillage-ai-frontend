@@ -1,14 +1,13 @@
 "use client";
 
 import { Calculator, Lock, Plus, Sparkles, Trash2, Wand2 } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ErrorState } from "@/components/error-state";
 import { GoalWeightStrip } from "@/components/explore/goal-weight-strip";
+import { SppgGroupResultCard } from "@/components/sppg/sppg-group-result-card";
 import { SppgPlanExplanation } from "@/components/sppg/sppg-plan-explanation";
 import { Reveal } from "@/components/motion/reveal";
 import {
-  Badge,
   Button,
   Dialog,
   DialogClose,
@@ -26,6 +25,7 @@ import {
 } from "@/components/ui";
 import { useSppgPlan } from "@/hooks/use-sppg-plan";
 import { useMealPlanEntryMutations } from "@/hooks/use-sppg-meal-plan";
+import { useRecipes } from "@/hooks/use-recipes";
 import { useSchools } from "@/hooks/use-schools";
 import {
   DAYS,
@@ -94,6 +94,11 @@ interface SavedInput {
 /** Explore Menu SPPG — input manual atau template dari Data Sekolah. */
 export function SppgExplore() {
   const schoolsQuery = useSchools();
+  const recipesQuery = useRecipes();
+  const recipeById = useMemo(
+    () => new Map((recipesQuery.data ?? []).map((recipe) => [String(recipe.id), recipe])),
+    [recipesQuery.data],
+  );
   const setContext = useSppgStore((state) => state.setContext);
   const { assign } = useMealPlanEntryMutations(DEFAULT_WEEK_ID);
 
@@ -557,104 +562,14 @@ export function SppgExplore() {
 
             {planQuery.data!.groups.map((group, index) => (
               <Reveal key={`${group.level}-${index}`} delay={index * 70}>
-                <GlassCard className="group relative p-5 transition-shadow duration-150 hover:shadow-lg focus-within:shadow-lg focus-within:ring-2 focus-within:ring-brand-500">
-                  {/* Stretched link: seluruh kartu jadi target klik tanpa membungkus
-                      tombol `+` di dalam anchor (nested interactive). */}
-                  <Link
-                    href={`/sppg/explore/${encodeURIComponent(group.level)}?h=${hashObject(payload)}&g=${index}`}
-                    aria-label={`Buka rincian ${group.label}`}
-                    className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none"
-                  />
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <p className="text-xs text-stone-400">{group.students} siswa</p>
-                      <h3 className="text-base font-bold text-stone-900 dark:text-stone-50">
-                        {group.label}
-                      </h3>
-                      <p className="mt-0.5 text-[11px] text-stone-400">
-                        Rincian gizi &amp; penjelasan
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {group.items.length === 0 ? (
-                        <Badge tone="danger">Anggaran tidak cukup</Badge>
-                      ) : (
-                        <>
-                          <Badge tone={group.withinBudget ? "brand" : "danger"}>
-                            {formatRupiah(group.costPerPortion)} / porsi
-                          </Badge>
-                          <Badge tone="neutral">
-                            {formatRupiah(group.batchCost)} dari {formatRupiah(group.batchBudget)}
-                          </Badge>
-                          <Badge tone={group.energyPct < 80 ? "harvest" : "brand"}>
-                            Energi {Math.round(group.energyPct)}%
-                          </Badge>
-                          <Badge tone={group.proteinPct < 80 ? "harvest" : "brand"}>
-                            Protein {Math.round(group.proteinPct)}%
-                          </Badge>
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  {group.items.length === 0 ? (
-                    <div className="mt-3 space-y-2 rounded-xl bg-red-50 px-3 py-2.5 text-xs leading-relaxed text-red-800 dark:bg-red-950/40 dark:text-red-200">
-                      <p>
-                        Tidak ada paket yang muat di anggaran {formatRupiah(group.budgetPerPortion)}
-                        /porsi untuk kelompok ini. Naikkan anggaran, atau kurangi komponen wajib.
-                        Sistem tidak menurunkan standar gizi secara diam-diam.
-                      </p>
-                      {group.minimumBudget ? (
-                        <Button
-                          type="button"
-                          size="sm"
-                          intent="secondary"
-                          className="relative z-20"
-                          onClick={() =>
-                            pakaiAnggaranMinimum(
-                              group.level as BeneficiaryLevel,
-                              group.minimumBudget ?? group.budgetPerPortion,
-                            )
-                          }
-                        >
-                          Isi anggaran minimum {formatRupiah(Math.ceil(group.minimumBudget))}
-                        </Button>
-                      ) : null}
-                    </div>
-                  ) : (
-                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                    {group.items.map((item) => (
-                      <li key={`${group.level}-${item.recipeId}`} className="flex items-center gap-2">
-                        <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-600 uppercase dark:bg-stone-800 dark:text-stone-300">
-                          {item.slot}
-                        </span>
-                        <span className="min-w-0 flex-1 truncate text-sm text-stone-800 dark:text-stone-100">
-                          {item.name}
-                        </span>
-                        <span className="text-[11px] text-stone-400 tabular-nums">
-                          {formatRupiah(item.cost)}
-                        </span>
-                        <Button
-                          size="sm"
-                          intent="ghost"
-                          className="relative z-20 shrink-0"
-                          aria-label={`Rencanakan ${item.name}`}
-                          onClick={() =>
-                            setAddTarget({
-                              recipeId: String(item.recipeId),
-                              recipeName: item.name,
-                              component: item.slot as SppgComponent,
-                              level: group.level as BeneficiaryLevel,
-                            })
-                          }
-                        >
-                          <Plus className="size-3.5" aria-hidden="true" />
-                        </Button>
-                      </li>
-                    ))}
-                  </ul>
-                  )}
-                </GlassCard>
+                <SppgGroupResultCard
+                  group={group}
+                  index={index}
+                  planHash={hashObject(payload)}
+                  recipeById={recipeById}
+                  onAddItem={(target) => setAddTarget(target)}
+                  onUseMinimum={pakaiAnggaranMinimum}
+                />
               </Reveal>
             ))}
 
