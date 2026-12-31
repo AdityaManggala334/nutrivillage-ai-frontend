@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui";
+import { csrfHeader } from "@/lib/api-client";
 import type { PriceStatus } from "@/schemas/admin";
 
 export interface AdminPriceActionsProps {
@@ -60,7 +61,7 @@ export function AdminPriceActions({ id, status }: AdminPriceActionsProps) {
     try {
       const response = await fetch(`/api/admin/prices/${id}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...csrfHeader() },
         body: JSON.stringify({ status: next }),
       });
       if (!response.ok) {

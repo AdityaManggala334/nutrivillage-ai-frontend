@@ -17,6 +17,7 @@ import {
   PemenuhanBar,
   statusPemenuhan,
 } from "@/components/explore/gizi-bar";
+import { csrfHeader } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
 import type { MealPlan } from "@/schemas/meal-plan";
 
@@ -94,7 +95,7 @@ export function PlanExplanation({ plan }: { readonly plan: MealPlan }) {
       };
       const response = await fetch("/api/ai/explain-plan", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...csrfHeader() },
         body: JSON.stringify(body),
       });
       const data: unknown = await response.json().catch(() => null);

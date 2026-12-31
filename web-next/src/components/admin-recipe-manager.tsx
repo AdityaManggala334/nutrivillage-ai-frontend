@@ -8,6 +8,7 @@ import { AdminActionCell, AdminCell, AdminPageHeader, AdminTable } from "@/compo
 import { AdminPagination } from "@/components/admin-pagination";
 import { Badge, Button, Dialog, DialogContent, DialogHeader, DialogTitle, FieldError, Input, Label, Select, Textarea } from "@/components/ui";
 import { useMasterCreate, useMasterDelete, useMasterList, useMasterUpdate, type MasterRow } from "@/hooks/use-master";
+import { csrfHeader } from "@/lib/api-client";
 import { formatRupiah } from "@/lib/utils";
 
 const RECIPE_CATEGORIES = ["Makanan Utama", "Sayur", "Lauk", "Berkuah", "Camilan", "Minuman"];
@@ -173,7 +174,7 @@ export function AdminRecipeManager() {
   async function kirimFoto(file: File): Promise<{ url: string; fileId?: string }> {
     const body = new FormData();
     body.append("file", file);
-    const response = await fetch("/api/admin/upload", { method: "POST", body });
+    const response = await fetch("/api/admin/upload", { method: "POST", headers: csrfHeader(), body });
     const data = (await response.json().catch(() => null)) as {
       url?: string;
       fileId?: string;

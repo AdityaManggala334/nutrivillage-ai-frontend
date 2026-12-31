@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useToast } from "@/components/toast";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input, Label } from "@/components/ui";
 import { useBudgetPolicies } from "@/hooks/use-schools";
+import { csrfHeader } from "@/lib/api-client";
 import type { BudgetPolicy } from "@/schemas/school";
 
 /** FR-11: admin menetapkan batas anggaran bahan per porsi untuk SPPG. */
@@ -41,7 +42,7 @@ export function AdminBudgetPolicies() {
     try {
       const response = await fetch(`/api/budget-policies?id=${policy.id}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...csrfHeader() },
         body: JSON.stringify({
           amountPerPortion: row.amount.trim() === "" ? null : Number(row.amount),
           source: row.source.trim() || null,

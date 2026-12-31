@@ -18,6 +18,7 @@ import {
   PemenuhanLegend,
   statusPemenuhan,
 } from "@/components/explore/gizi-bar";
+import { csrfHeader } from "@/lib/api-client";
 import { SPPG_COMPONENT_LABELS } from "@/lib/constants";
 import { cn, formatRupiah } from "@/lib/utils";
 import type { SppgComponent } from "@/schemas/domain";
@@ -103,7 +104,7 @@ export function SppgPlanExplanation({ plan, group }: Props) {
           };
       const response = await fetch("/api/ai/explain-plan", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...csrfHeader() },
         body: JSON.stringify(body),
       });
       const data: unknown = await response.json().catch(() => null);

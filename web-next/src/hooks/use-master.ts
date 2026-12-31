@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { csrfHeader } from "@/lib/api-client";
 
 /** Baris data master (bentuk bebas, divalidasi di sisi backend). */
 export type MasterRow = Record<string, unknown>;
@@ -25,6 +26,7 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
     headers: {
       Accept: "application/json",
       ...(init?.body ? { "Content-Type": "application/json" } : {}),
+      ...csrfHeader(),
     },
   });
   if (!response.ok) {

@@ -4,6 +4,7 @@ import { Loader2, Upload } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/components/toast";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input, Label, Select } from "@/components/ui";
+import { csrfHeader } from "@/lib/api-client";
 
 /** FR-30: admin mengunggah CSV dataset (pratinjau lalu terapkan). */
 
@@ -46,7 +47,7 @@ export function AdminImport() {
       for (const file of daftar) body.append("berkas", file);
       body.append("region", region);
       body.append("terapkan", String(terapkan));
-      const response = await fetch("/api/admin/import", { method: "POST", body });
+      const response = await fetch("/api/admin/import", { method: "POST", headers: csrfHeader(), body });
       const data = (await response.json().catch(() => null)) as
         | { message?: string; [key: string]: unknown }
         | null;

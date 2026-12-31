@@ -13,6 +13,7 @@ import {
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { useToast } from "@/components/toast";
 import { Button, Dialog, DialogContent, DialogHeader, DialogTitle, Input, Label, Select } from "@/components/ui";
+import { csrfHeader } from "@/lib/api-client";
 import { formatDateId, formatRupiah, formatTimeId } from "@/lib/utils";
 
 interface ScrapedPriceRow {
@@ -72,7 +73,7 @@ interface RefreshResponse {
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
     ...init,
-    headers: { Accept: "application/json", ...(init?.body ? { "Content-Type": "application/json" } : {}) },
+    headers: { Accept: "application/json", ...(init?.body ? { "Content-Type": "application/json" } : {}), ...csrfHeader() },
   });
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {

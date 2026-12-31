@@ -2,7 +2,7 @@ import { z } from "zod";
 import { CSRF_COOKIE } from "@/lib/constants";
 
 /** Token CSRF dari cookie non-HttpOnly yang diset saat login/refresh. */
-function csrfHeader(): Record<string, string> {
+export function csrfHeader(): Record<string, string> {
   if (typeof document === "undefined") return {};
   const match = document.cookie
     .split(";")

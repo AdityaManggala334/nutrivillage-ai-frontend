@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { useToast } from "@/components/toast";
 import { Button } from "@/components/ui";
+import { csrfHeader } from "@/lib/api-client";
 import type { FoodSafetyVerification } from "@/schemas/admin";
 
 export interface AdminFoodSafetyActionsProps {
@@ -27,7 +28,7 @@ export function AdminFoodSafetyActions({ id, verification }: AdminFoodSafetyActi
     try {
       const response = await fetch(`/api/admin/food-safety/${id}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...csrfHeader() },
         body: JSON.stringify({ verification: next }),
       });
       if (!response.ok) {

@@ -5,6 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { z } from "zod";
 import { Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui";
+import { csrfHeader } from "@/lib/api-client";
 
 const ResponseSchema = z.object({
   explanation: z.string().min(1),
@@ -47,7 +48,7 @@ export function AiExplanation({
     mutationFn: async () => {
       const response = await fetch("/api/ai/explain-by-id", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...csrfHeader() },
         body: JSON.stringify({
           recipe_id: Number(recipeId),
           ...(audience ? { audience } : {}),
