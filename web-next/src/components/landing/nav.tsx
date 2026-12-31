@@ -11,7 +11,7 @@ const LINKS = [
   { label: "Rekomendasi Menu", href: "/#menu" },
   { label: "Untuk Masyarakat", href: "/#masyarakat" },
   { label: "Untuk SPPG", href: "/#sppg" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "Pertanyaan Umum", href: "/#faq" },
 ] as const;
 
 /** Navigasi landing editorial — gelap transparan, berubah solid saat scroll. */
@@ -66,7 +66,7 @@ export function LandingNav() {
 
         <div className="hidden lg:block">
           <Link href="/login" className="landing-btn landing-btn-solid !min-h-0 px-5 py-2.5 text-sm">
-            Login / Daftar
+            Masuk / Daftar
           </Link>
         </div>
 
@@ -105,7 +105,7 @@ export function LandingNav() {
               className="landing-btn landing-btn-solid mt-3"
               onClick={() => setOpen(false)}
             >
-              Login / Daftar
+              Masuk / Daftar
             </Link>
           </nav>
         </div>

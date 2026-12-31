@@ -11,11 +11,11 @@ export default function RecipeNotFound() {
         Resep tidak ditemukan
       </h1>
       <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
-        Menu yang Anda cari mungkin sudah tidak tersedia. Coba kembali ke halaman Explore untuk
+        Menu yang Anda cari mungkin sudah tidak tersedia. Coba kembali ke halaman Jelajahi untuk
         melihat rekomendasi lain.
       </p>
       <div className="mt-6">
-        <ButtonLink href="/explore">Kembali ke Explore</ButtonLink>
+        <ButtonLink href="/explore">Kembali ke Jelajahi</ButtonLink>
       </div>
     </div>
   );

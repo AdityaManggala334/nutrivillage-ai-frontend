@@ -35,9 +35,18 @@ function statusHargaTone(status: string | null | undefined): "brand" | "harvest"
   return "neutral";
 }
 
+const STATUS_HARGA_LABEL: Record<string, string> = {
+  VERIFIED: "Terverifikasi",
+  REVIEWED: "Sudah ditinjau",
+  APPROVED: "Disetujui",
+  REJECTED: "Ditolak",
+  EXPIRED: "Kedaluwarsa",
+  UNVERIFIED: "Belum diperiksa",
+};
+
 function statusRingkas(status: string | null | undefined): string {
-  if (status === "EXPIRED") return "EXPIRED";
-  return status ?? "UNVERIFIED";
+  const key = status?.toUpperCase() ?? "";
+  return STATUS_HARGA_LABEL[key] ?? (status || "Belum diperiksa");
 }
 
 function labelPerbandingan(
@@ -62,7 +71,7 @@ function labelPerbandingan(
   const biaya = transparansi.computed_total_per_portion_rounded;
   const statusWarung = pembanding.some((item) => item.verification_status === "VERIFIED")
     ? "sebagian harga warung sudah terverifikasi"
-    : "harga warung masih UNVERIFIED atau belum diperiksa admin";
+    : "harga warung masih belum terverifikasi atau belum diperiksa admin";
   if (biaya < termurah) {
     return {
       label: "Estimasi biaya bahan lebih rendah",
@@ -206,8 +215,8 @@ export function HargaMenuPanel({ recipe }: HargaMenuPanelProps) {
               Estimasi Biaya Memasak Sendiri
             </h3>
             <p className="text-xs leading-relaxed text-stone-500 dark:text-stone-400">
-              Dihitung dari kuantitas bahan resep aktual dan harga bahan berstatus approved.
-              Harga UNVERIFIED/EXPIRED dan bahan tanpa konversi yang benar tidak dipakai.
+              Dihitung dari kuantitas bahan resep aktual dan harga bahan berstatus disetujui.
+              Harga yang belum terverifikasi/kedaluwarsa dan bahan tanpa konversi yang benar tidak dipakai.
             </p>
             <div className="rounded-lg bg-stone-50 px-3 py-3 dark:bg-stone-800/50">
               <p className="text-base font-bold text-stone-900 dark:text-stone-50">

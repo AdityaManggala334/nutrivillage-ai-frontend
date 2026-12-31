@@ -16,8 +16,8 @@ const TITLES: ReadonlyArray<{ prefix: string; title: string }> = [
   { prefix: "/admin/menu", title: "Menu & Resep" },
   { prefix: "/admin/musim", title: "Musim Komoditas" },
   { prefix: "/admin/lokal", title: "Komoditas Lokal" },
-  { prefix: "/admin/monitoring", title: "Monitoring Scraper" },
-  { prefix: "/admin", title: "Dashboard Admin" },
+  { prefix: "/admin/monitoring", title: "Pemantauan Pengambil Harga" },
+  { prefix: "/admin", title: "Dasbor Admin" },
 ];
 
 /** Topbar panel admin + navigasi mobile. */
@@ -30,7 +30,7 @@ export function AdminTopbar() {
   const current =
     TITLES.find((item) => pathname.startsWith(item.prefix)) ?? {
       prefix: "/admin",
-      title: "Dashboard Admin",
+      title: "Dasbor Admin",
     };
 
   const handleLogout = async () => {

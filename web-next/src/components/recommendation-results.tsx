@@ -94,7 +94,7 @@ export function RecommendationResults({ payload }: RecommendationResultsProps) {
       },
       {
         onSuccess: () => {
-          setSaved(`${target.item.name} masuk ke Meal Planner hari ${DAY_LABELS[day]}.`);
+          setSaved(`${target.item.name} masuk ke Perencana Makan hari ${DAY_LABELS[day]}.`);
           setTarget(null);
         },
       },
@@ -110,7 +110,7 @@ export function RecommendationResults({ payload }: RecommendationResultsProps) {
         >
           <span>{saved}</span>
           <Link href="/meal-planner" className="font-semibold underline underline-offset-4">
-            Buka Meal Planner
+            Buka Perencana Makan
           </Link>
         </p>
       ) : null}
@@ -123,7 +123,7 @@ export function RecommendationResults({ payload }: RecommendationResultsProps) {
             <DialogHeader>
               <DialogTitle>Jadwalkan {target.item.name}</DialogTitle>
               <DialogDescription>
-                Pilih hari. Menu masuk ke slot {target.slot.replace(/_/g, " ")} di Meal Planner
+                Pilih hari. Menu masuk ke slot {target.slot.replace(/_/g, " ")} di Perencana Makan
                 pekan ini, dan daftar belanja bisa dibuat dari sana.
               </DialogDescription>
             </DialogHeader>

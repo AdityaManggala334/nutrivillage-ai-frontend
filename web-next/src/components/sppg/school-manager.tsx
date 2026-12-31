@@ -19,6 +19,7 @@ import {
   Input,
   Label,
   Skeleton,
+  Switch,
 } from "@/components/ui";
 import {
   useCreateSchoolMutation,
@@ -64,6 +65,7 @@ function SchoolDialog({ open, onOpenChange, school }: SchoolDialogProps) {
   const [npsn, setNpsn] = useState(school?.npsn ?? "");
   const [address, setAddress] = useState(school?.address ?? "");
   const [region, setRegion] = useState(school?.region ?? "Kec. Madiun, Kab. Madiun");
+  const [includeSaturday, setIncludeSaturday] = useState(school?.includeSaturday ?? false);
   const [counts, setCounts] = useState<LevelCounts>(() =>
     school ? countsFromGroups(school.groups) : emptyLevelCounts(),
   );
@@ -74,7 +76,14 @@ function SchoolDialog({ open, onOpenChange, school }: SchoolDialogProps) {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const candidate = { name, npsn, address, region, isActive: school?.isActive ?? true };
+    const candidate = {
+      name,
+      npsn,
+      address,
+      region,
+      isActive: school?.isActive ?? true,
+      includeSaturday,
+    };
     const parsed = SchoolFormSchema.safeParse(candidate);
     if (!parsed.success) {
       setErrors(mapIssues(parsed.error.issues));
@@ -89,6 +98,7 @@ function SchoolDialog({ open, onOpenChange, school }: SchoolDialogProps) {
       address: parsed.data.address || undefined,
       region: parsed.data.region,
       isActive: parsed.data.isActive,
+      includeSaturday: parsed.data.includeSaturday,
       groups: groupsFromCounts(counts),
     };
 
@@ -175,6 +185,22 @@ function SchoolDialog({ open, onOpenChange, school }: SchoolDialogProps) {
             <FieldError>{errors.address}</FieldError>
           </div>
 
+          <label className="flex items-center justify-between gap-3 rounded-xl border border-stone-200/70 px-3 py-2.5 dark:border-stone-800">
+            <span>
+              <span className="block text-sm font-medium text-stone-700 dark:text-stone-200">
+                Masuk hari Sabtu
+              </span>
+              <span className="block text-xs text-stone-500 dark:text-stone-400">
+                Aktifkan bila sekolah tetap masuk dan menerima MBG pada hari Sabtu.
+              </span>
+            </span>
+            <Switch
+              checked={includeSaturday}
+              onCheckedChange={setIncludeSaturday}
+              aria-label="Sekolah masuk hari Sabtu"
+            />
+          </label>
+
           <SchoolLevelCounts counts={counts} onChange={setCounts} />
 
           <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
@@ -184,7 +210,7 @@ function SchoolDialog({ open, onOpenChange, school }: SchoolDialogProps) {
               </Button>
             </DialogClose>
             <Button type="submit" loading={pending}>
-              {pending ? "Menyimpan…" : isEdit ? "Simpan Perubahan" : "Simpan Sekolah"}
+              {isEdit ? "Simpan Perubahan" : "Simpan Sekolah"}
             </Button>
           </div>
         </form>
@@ -295,6 +321,7 @@ export function SchoolManager() {
                         <p className="truncate text-xs text-stone-500 dark:text-stone-400">
                           {school.region}
                           {school.npsn ? ` • NPSN ${school.npsn}` : ""}
+                          {school.includeSaturday ? " • Masuk Sabtu" : ""}
                         </p>
                       </div>
                     </div>

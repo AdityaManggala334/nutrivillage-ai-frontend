@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-mark";
 import { Reveal } from "@/components/motion/reveal";
@@ -9,13 +8,13 @@ const NAV_LINKS = [
   { label: "Tentang Kami", href: "/landing-v3/#tentang" },
   { label: "Untuk Masyarakat", href: "/landing-v3/#masyarakat" },
   { label: "Untuk SPPG", href: "/landing-v3/#sppg" },
-  { label: "FAQ", href: "/landing-v3/#faq" },
+  { label: "Pertanyaan Umum", href: "/landing-v3/#faq" },
 ] as const;
 
 const APP_LINKS = [
-  { label: "Explore Menu", href: "/explore" },
+  { label: "Jelajahi Menu", href: "/explore" },
   { label: "Katalog Menu", href: "/katalog" },
-  { label: "Meal Planner", href: "/meal-planner" },
+  { label: "Perencana Makan", href: "/meal-planner" },
   { label: "Artikel Gizi", href: "/artikel" },
   { label: "Masuk / Daftar", href: "/login" },
 ] as const;
@@ -47,8 +46,8 @@ export function V3FinalCta() {
                 dan terjangkau.
               </p>
               <div className="mt-9 flex flex-wrap justify-center gap-4">
-                <Link href="/login" className="landing-btn bg-white font-semibold text-forest hover:bg-cream">
-                  Mulai Sekarang <ArrowRight className="size-4" aria-hidden="true" />
+                <Link href="/login" className="landing-btn landing-btn-cta font-semibold">
+                  Mulai Sekarang
                 </Link>
                 <Link
                   href="/katalog"

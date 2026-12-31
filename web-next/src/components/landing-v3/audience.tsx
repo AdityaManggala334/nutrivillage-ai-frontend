@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 
 const AUDIENCES = [
@@ -14,7 +14,7 @@ const AUDIENCES = [
       "Rekomendasi menu harian",
       "Penyesuaian batas anggaran",
       "Informasi nutrisi per porsi",
-      "Meal Planner & Shopping List",
+      "Perencana Makan & Daftar Belanja",
     ],
     cta: { label: "Jelajahi untuk Masyarakat", href: "/explore" },
     dark: false,
@@ -43,7 +43,7 @@ export function V3Audience() {
   return (
     <section aria-label="Audiens NutriVillage AI" className="pb-24 sm:pb-32">
       <Reveal className="landing-container mb-14 max-w-2xl text-center">
-        <p className="landing-eyebrow">Target Audiens</p>
+        <p className="landing-eyebrow">Sasaran Pengguna</p>
         <h2 className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
           Solusi untuk Kebutuhan Pangan yang Lebih Baik
         </h2>
@@ -85,7 +85,7 @@ export function V3Audience() {
                   ))}
                 </ul>
                 <a href={audience.cta.href} className="landing-btn landing-btn-solid mt-7">
-                  {audience.cta.label} <ArrowRight className="size-4" aria-hidden="true" />
+                  {audience.cta.label}
                 </a>
               </div>
             </article>

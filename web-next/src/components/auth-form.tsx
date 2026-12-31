@@ -5,7 +5,14 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { GuestLoginButton } from "@/components/guest-login-button";
 import { PasswordChecklist } from "@/components/password-checklist";
-import { Button, FieldError, Input, Label, PasswordInput } from "@/components/ui";
+import {
+  Button,
+  FieldError,
+  Input,
+  Label,
+  PasswordInput,
+  buttonVariants,
+} from "@/components/ui";
 import { useLoginMutation, useRegisterMutation } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 import {
@@ -71,9 +78,12 @@ function GoogleIcon() {
 }
 
 /** FR-01, FR-02, FR-03: halaman login, registrasi, dan mode tamu. */
-export function AuthForm() {
-  const [mode, setMode] = useState<AuthMode>("login");
-  const [serverError, setServerError] = useState<string | null>(null);
+export function AuthForm({ initialState = "login", initialError = null }: {
+  readonly initialState?: AuthMode;
+  readonly initialError?: string | null;
+}) {
+  const [mode, setMode] = useState<AuthMode>(initialState);
+  const [serverError, setServerError] = useState<string | null>(initialError);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -128,13 +138,6 @@ export function AuthForm() {
     window.location.assign(
       session.user.role === "petugas_sppg" ? "/onboarding/sppg" : "/onboarding/welcome",
     );
-  };
-
-  /** Login Google baru tersedia sebagai tampilan; OAuth menyusul. */
-  const handleGoogleLogin = () => {
-    setServerError(null);
-    setSuccessMessage(null);
-    setInfoMessage("Login dengan Google belum aktif pada versi ini. Sementara itu, silakan masuk memakai email dan password.");
   };
 
   const handleLogin = (event: React.FormEvent<HTMLFormElement>) => {
@@ -269,17 +272,17 @@ export function AuthForm() {
 
             {mode === "login" ? (
               <form onSubmit={handleLogin} noValidate className="mt-6 space-y-4">
-                <Button
-                  type="button"
-                  intent="outline"
-                  size="lg"
-                  fullWidth
-                  onClick={handleGoogleLogin}
-                  className="justify-center gap-2.5"
+                <a
+                  href="/api/auth/google"
+                  className={buttonVariants({
+                    intent: "outline",
+                    size: "lg",
+                    fullWidth: true,
+                  })}
                 >
                   <GoogleIcon />
                   Masuk dengan Google
-                </Button>
+                </a>
 
                 <div className="flex items-center gap-3" role="presentation">
                   <span className="h-px flex-1 bg-stone-200 dark:bg-stone-700" />
@@ -305,19 +308,19 @@ export function AuthForm() {
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <Label htmlFor="login-password">Password</Label>
+                    <Label htmlFor="login-password">Kata Sandi</Label>
                     <Link
                       href="/lupa-password"
                       className="text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300"
                     >
-                      Lupa password?
+                      Lupa kata sandi?
                     </Link>
                   </div>
                   <PasswordInput
                     id="login-password"
                     name="password"
                     autoComplete="current-password"
-                    placeholder="Masukkan password Anda"
+                    placeholder="Masukkan kata sandi Anda"
                     value={loginPassword}
                     invalid={Boolean(errors.password)}
                     onChange={(event) => setLoginPassword(event.target.value)}
@@ -393,9 +396,7 @@ export function AuthForm() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="register-phone">
-                    Nomor HP {regRole === "user" ? "(opsional)" : ""}
-                  </Label>
+                  <Label htmlFor="register-phone">Nomor HP</Label>
                   <Input
                     id="register-phone"
                     name="phone"
@@ -414,13 +415,13 @@ export function AuthForm() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="register-password">Password</Label>
+                  <Label htmlFor="register-password">Kata Sandi</Label>
                   <PasswordInput
                     id="register-password"
                     name="password"
                     autoComplete="new-password"
                     aria-describedby="register-password-rules"
-                    placeholder="Buat password"
+                    placeholder="Buat kata sandi"
                     value={regPassword}
                     invalid={Boolean(errors.password)}
                     onChange={(event) => setRegPassword(event.target.value)}
@@ -434,35 +435,48 @@ export function AuthForm() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="register-confirm">Konfirmasi Password</Label>
+                  <Label htmlFor="register-confirm">Konfirmasi Kata Sandi</Label>
                   <PasswordInput
                     id="register-confirm"
                     name="confirmPassword"
                     autoComplete="new-password"
-                    placeholder="Ulangi password"
+                    placeholder="Ulangi kata sandi"
                     value={regConfirm}
                     invalid={Boolean(errors.confirmPassword)}
                     onChange={(event) => setRegConfirm(event.target.value)}
                   />
                   {regConfirm.length > 0 && regPassword === regConfirm ? (
                     <p className="flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-300">
-                      <Check className="size-3.5" aria-hidden="true" /> Password sudah sama
+                      <Check className="size-3.5" aria-hidden="true" /> Kata sandi sudah sama
                     </p>
                   ) : null}
                   <FieldError>{errors.confirmPassword}</FieldError>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="flex items-start gap-2.5 text-sm text-stone-600 dark:text-stone-300">
+                  <div className="flex items-start gap-2.5 text-sm text-stone-600 dark:text-stone-300">
                     <input
+                      id="register-terms"
                       type="checkbox"
                       checked={regAcceptTerms}
                       onChange={(event) => setRegAcceptTerms(event.target.checked)}
                       aria-invalid={Boolean(errors.acceptTerms) || undefined}
                       className="mt-0.5 size-4 shrink-0 accent-brand-600"
                     />
-                    <span>Saya menyetujui Syarat &amp; Ketentuan</span>
-                  </label>
+                    <span>
+                      <label htmlFor="register-terms" className="cursor-pointer">
+                        Saya menyetujui
+                      </label>{" "}
+                      <Link
+                        href="/syarat-ketentuan"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800 dark:text-brand-300"
+                      >
+                        Syarat &amp; Ketentuan
+                      </Link>
+                    </span>
+                  </div>
                   <FieldError>{errors.acceptTerms}</FieldError>
                 </div>
 

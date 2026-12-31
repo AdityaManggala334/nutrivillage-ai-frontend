@@ -62,10 +62,10 @@ export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
         </p>
         <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500">
           Rencana ini tidak ditemukan di tab ini. Rincian disimpan sementara per tab agar tidak
-          memakai kuota perhitungan. Buka lagi dari Explore dan klik jenjangnya.
+          memakai kuota perhitungan. Buka lagi dari Jelajahi dan klik jenjangnya.
         </p>
         <ButtonLink href="/sppg/explore" intent="secondary" className="mt-4">
-          Kembali ke Explore
+          Kembali ke Jelajahi
         </ButtonLink>
       </GlassCard>
     );
@@ -84,10 +84,10 @@ export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
         <ButtonLink href="/sppg/explore" intent="secondary">
-          Kembali ke Explore
+          Kembali ke Jelajahi
         </ButtonLink>
         <ButtonLink href="/sppg/meal-planner" intent="outline">
-          Buka Meal Planner
+          Buka Perencana Makan
         </ButtonLink>
       </div>
 
@@ -96,7 +96,7 @@ export function SppgExploreDetail({ level, groupIndex, planHash }: Props) {
         className="flex flex-wrap items-center gap-2 text-xs text-stone-500"
       >
         <Link href="/sppg/explore" className="hover:underline">
-          Explore
+          Jelajahi
         </Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page" className="font-medium text-stone-700 dark:text-stone-200">

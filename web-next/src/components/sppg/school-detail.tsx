@@ -1,6 +1,6 @@
 "use client";
 
-import { Pencil, Plus, Trash2, Users } from "lucide-react";
+import { ArrowLeft, Pencil, Plus, Trash2, Users } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { EmptyState } from "@/components/empty-state";
@@ -284,9 +284,9 @@ export function SchoolDetail({ schoolId }: { schoolId: number }) {
     <div className="space-y-5">
       <Link
         href="/sppg/schools"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-500 hover:text-brand-700"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-brand-700 dark:text-stone-300"
       >
-        Data Sekolah
+        <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke Data Sekolah
       </Link>
 
       <div className="glass rounded-2xl p-5">
@@ -305,6 +305,9 @@ export function SchoolDetail({ schoolId }: { schoolId: number }) {
             </Badge>
             <Badge tone="harvest">
               <Users className="size-3.5" aria-hidden="true" /> {totalStudents(school)} siswa
+            </Badge>
+            <Badge tone={school.includeSaturday ? "brand" : "neutral"}>
+              {school.includeSaturday ? "Masuk Sabtu" : "Senin–Jumat"}
             </Badge>
           </div>
         </div>
@@ -328,7 +331,7 @@ export function SchoolDetail({ schoolId }: { schoolId: number }) {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl glass">
+        <div className="overflow-x-auto rounded-2xl glass">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Kelompok penerima manfaat</caption>
             <thead className="bg-white/50 text-[11px] tracking-wider text-stone-500 uppercase dark:bg-stone-900/40">

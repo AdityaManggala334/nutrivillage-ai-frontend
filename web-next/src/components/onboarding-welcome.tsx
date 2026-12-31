@@ -8,7 +8,7 @@ import { ButtonLink, GlassCard } from "@/components/ui";
 import { useProfile } from "@/hooks/use-profile";
 
 const FEATURES = [
-  "Rekomendasi sesuai budget & alergi",
+  "Rekomendasi sesuai anggaran & alergi",
   "Porsi gizi dihitung otomatis per anggota",
   "Utamakan bahan lokal & musiman",
 ] as const;

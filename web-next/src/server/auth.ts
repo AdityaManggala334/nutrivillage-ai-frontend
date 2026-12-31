@@ -13,6 +13,7 @@ import {
   type UserRole,
 } from "@/schemas/auth";
 import {
+  backendGoogleLogin,
   backendLogin,
   backendRegister,
   backendUserCount,
@@ -126,6 +127,7 @@ function decodeJwtClaims(token: string): Record<string, unknown> | null {
 export interface AuthResult {
   readonly user: User;
   readonly token: string;
+  readonly csrf_token?: string | null;
 }
 
 export interface RegisterUserInput {
@@ -147,7 +149,7 @@ export async function registerUser(input: RegisterUserInput): Promise<AuthResult
   };
   const session = await backendRegister(payload);
   cacheUser(session.user);
-  return { user: session.user, token: session.token };
+  return { user: session.user, token: session.token, csrf_token: session.csrf_token };
 }
 
 export async function authenticateUser(input: {
@@ -156,7 +158,14 @@ export async function authenticateUser(input: {
 }): Promise<AuthResult> {
   const session = await backendLogin(input);
   cacheUser(session.user);
-  return { user: session.user, token: session.token };
+  return { user: session.user, token: session.token, csrf_token: session.csrf_token };
+}
+
+/** Login Google: backend memverifikasi ID token lalu mengembalikan sesi JWT. */
+export async function authenticateGoogle(idToken: string): Promise<AuthResult> {
+  const session = await backendGoogleLogin(idToken);
+  cacheUser(session.user);
+  return { user: session.user, token: session.token, csrf_token: session.csrf_token };
 }
 
 /**

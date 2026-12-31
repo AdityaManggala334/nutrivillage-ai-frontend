@@ -9,7 +9,7 @@ import { V3HowItWorks } from "@/components/landing-v3/how-it-works";
 import { V3Nav } from "@/components/landing-v3/nav";
 
 export const metadata: Metadata = {
-  title: "NutriVillage AI (Draft Editorial V3) — Contoh Landing Page",
+  title: "NutriVillage AI (Draf Editorial V3) — Contoh Halaman Utama",
   robots: { index: false, follow: false },
 };
 

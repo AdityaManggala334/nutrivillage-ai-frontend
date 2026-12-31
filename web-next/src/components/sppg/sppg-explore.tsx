@@ -91,7 +91,7 @@ interface SavedInput {
   readonly schoolId: string;
 }
 
-/** Explore Menu SPPG — input manual atau template dari Data Sekolah. */
+/** Jelajahi Menu SPPG — isian manual atau salin dari Data Sekolah. */
 export function SppgExplore() {
   const schoolsQuery = useSchools();
   const recipesQuery = useRecipes();
@@ -104,7 +104,7 @@ export function SppgExplore() {
 
   const [rows, setRows] = useState<RowInput[]>([]);
   const [templateSchoolId, setTemplateSchoolId] = useState("");
-  const [label, setLabel] = useState("Input manual");
+  const [label, setLabel] = useState("Isian manual");
   const [allergies, setAllergies] = useState<string[]>([]);
   const [payload, setPayload] = useState<SppgPlanInput | null>(null);
   /** Rencana dari sessionStorage; dipakai agar Back tidak perlu memanggil mesin. */
@@ -151,18 +151,6 @@ export function SppgExplore() {
         .filter((row) => row.studentCount > 0),
     [rows],
   );
-  /** Baris valid beserta anggarannya sendiri (bukan dicocokkan per jenjang). */
-  const porsiRows = useMemo(
-    () =>
-      rows
-        .map((row) => ({
-          level: row.level,
-          studentCount: Math.floor(Number(row.count) || 0),
-          budgetPerPortion: Number(row.budget) || 0,
-        }))
-        .filter((row) => row.studentCount > 0),
-    [rows],
-  );
   const total = numericRows.reduce((acc, row) => acc + row.studentCount, 0);
 
   /** Anggaran total per hari = Σ(anggaran per porsi × siswa) tiap jenjang. */
@@ -183,22 +171,22 @@ export function SppgExplore() {
 
   const pakaiAnggaranMinimum = (level: BeneficiaryLevel, minimum: number) => {
     const nilai = String(Math.ceil(minimum));
-    setRows((current) => {
-      let sudah = false;
-      return current.map((row) => {
-        if (!sudah && row.level === level && Math.floor(Number(row.count) || 0) > 0) {
-          sudah = true;
-          return { ...row, budget: nilai };
-        }
-        return row;
-      });
+    let sudah = false;
+    const nextRows = rows.map((row) => {
+      if (!sudah && row.level === level && Math.floor(Number(row.count) || 0) > 0) {
+        sudah = true;
+        return { ...row, budget: nilai };
+      }
+      return row;
     });
+    setRows(nextRows);
+    handleGenerate(nextRows);
   };
 
   const loadTemplate = () => {
     const school = (schoolsQuery.data ?? []).find((item) => String(item.id) === templateSchoolId);
     if (!school) {
-      setFormError("Pilih sekolah terlebih dahulu untuk memuat template.");
+      setFormError("Pilih sekolah terlebih dahulu untuk memuat data sekolah.");
       return;
     }
     setRows(
@@ -214,12 +202,26 @@ export function SppgExplore() {
     setFormError(null);
   };
 
-  const handleGenerate = () => {
-    if (numericRows.length === 0) {
-      setFormError("Isi minimal satu jenjang dengan jumlah siswa, atau muat template dari Data Sekolah.");
+  const handleGenerate = (rowsOverride?: RowInput[]) => {
+    const activeRows = rowsOverride ?? rows;
+    const activeNumeric = activeRows
+      .map((row) => ({
+        level: row.level,
+        studentCount: Math.floor(Number(row.count) || 0),
+      }))
+      .filter((row) => row.studentCount > 0);
+    const activePorsi = activeRows
+      .map((row) => ({
+        level: row.level,
+        studentCount: Math.floor(Number(row.count) || 0),
+        budgetPerPortion: Number(row.budget) || 0,
+      }))
+      .filter((row) => row.studentCount > 0);
+    if (activeNumeric.length === 0) {
+      setFormError("Isi minimal satu jenjang dengan jumlah siswa, atau muat data dari Data Sekolah.");
       return;
     }
-    const tanpaAnggaran = rows.find(
+    const tanpaAnggaran = activeRows.find(
       (row) => Math.floor(Number(row.count) || 0) > 0 && !(Number(row.budget) > 0),
     );
     if (tanpaAnggaran) {
@@ -230,16 +232,16 @@ export function SppgExplore() {
     }
     setFormError(null);
     setContext({
-      rows: numericRows,
+      rows: activeNumeric,
       label,
       // Planner & Daftar Belanja bekerja per satu kelompok.
-      budgetPerPortion: porsiRows[0]?.budgetPerPortion || null,
+      budgetPerPortion: activePorsi[0]?.budgetPerPortion || null,
     });
     const payloadBaru: SppgPlanInput = {
       name: label.trim().length >= 3 ? label.trim() : "SPPG Contoh",
       region: MADIUN_REGION,
       allergies,
-      groups: porsiRows.map((row) => ({
+      groups: activePorsi.map((row) => ({
         level: row.level,
         studentCount: row.studentCount,
         budgetPerPortion: row.budgetPerPortion || null,
@@ -248,7 +250,7 @@ export function SppgExplore() {
     setPayload(payloadBaru);
     saveSppgInput({
       payload: payloadBaru,
-      rows: porsiRows.map((row) => ({
+      rows: activePorsi.map((row) => ({
         level: row.level,
         count: String(row.studentCount),
         budget: String(row.budgetPerPortion),
@@ -266,7 +268,7 @@ export function SppgExplore() {
     );
     const group = school?.groups.find((item) => item.level === addTarget.level) ?? null;
     if (!school || !group) {
-      setAssignedMsg("Muat template dari Data Sekolah dulu agar menu bisa disimpan ke paket kelompok.");
+      setAssignedMsg("Muat data dari Data Sekolah dulu agar menu bisa disimpan ke paket kelompok.");
       setAddTarget(null);
       return;
     }
@@ -299,7 +301,7 @@ export function SppgExplore() {
         <div className="space-y-5">
           {/* Template dari Data Sekolah */}
           <div className="space-y-2">
-            <Label htmlFor="template-school">Template dari Data Sekolah</Label>
+            <Label htmlFor="template-school">Salin dari Data Sekolah</Label>
             <div className="flex gap-2">
               <Select
                 id="template-school"
@@ -318,7 +320,7 @@ export function SppgExplore() {
               </Button>
             </div>
             <p className="text-xs text-stone-500">
-              Atau isi manual di bawah. Template mengisi jumlah siswa per jenjang dari sekolah
+              Atau isi manual di bawah. Data sekolah mengisi jumlah siswa per jenjang dari sekolah
               tersimpan.
             </p>
           </div>
@@ -338,7 +340,7 @@ export function SppgExplore() {
 
             {rows.length === 0 ? (
               <p className="rounded-xl border border-dashed border-stone-300 px-3 py-4 text-center text-xs text-stone-400 dark:border-stone-700">
-                Belum ada jenjang. Tambah baris atau muat template.
+                Belum ada jenjang. Tambah baris atau muat data sekolah.
               </p>
             ) : (
               <ul className="space-y-2">
@@ -509,7 +511,7 @@ export function SppgExplore() {
 
           {formError ? <FieldError>{formError}</FieldError> : null}
 
-          <Button fullWidth size="lg" loading={planQuery.isFetching} onClick={handleGenerate}>
+          <Button fullWidth size="lg" loading={planQuery.isFetching} onClick={() => handleGenerate()}>
             <Sparkles className="size-4" aria-hidden="true" /> Hitung Rekomendasi
           </Button>
         </div>
@@ -526,7 +528,7 @@ export function SppgExplore() {
           <GlassCard tone="subtle" className="p-8 text-center">
             <p className="text-sm font-semibold text-stone-800">Belum ada rekomendasi</p>
             <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500">
-              Tambahkan jenjang & jumlah siswa (atau muat template dari Data Sekolah), tetapkan
+              Tambahkan jenjang & jumlah siswa (atau muat data dari Data Sekolah), tetapkan
               anggaran per porsi untuk tiap jenjang, lalu tekan Hitung Rekomendasi.
             </p>
           </GlassCard>

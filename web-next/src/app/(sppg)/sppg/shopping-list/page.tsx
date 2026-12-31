@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Shopping List khusus Petugas SPPG. */
+/** Daftar Belanja khusus Petugas SPPG. */
 export default function SppgShoppingListPage() {
   return (
     <div className="space-y-5">
       <SectionHeading
         eyebrow="Kebutuhan Bahan Pangan"
         title="Daftar Belanja SPPG"
-        description="Dihitung dari Meal Planner yang dipilih. Bahan yang sama digabung setelah satuan diseragamkan. Hanya biaya bahan pangan, bukan biaya operasional."
+        description="Dihitung dari Perencana Makan yang dipilih. Bahan yang sama digabung setelah satuan diseragamkan. Hanya biaya bahan pangan, bukan biaya operasional."
       />
       <SppgShoppingList />
     </div>

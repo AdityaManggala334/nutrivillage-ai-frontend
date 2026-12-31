@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { apiGet, apiSend } from "@/lib/api-client";
 import { queryKeys } from "@/lib/query-keys";
-import { NotificationSchema } from "@/schemas/content";
+import { NotificationSchema, type Notification } from "@/schemas/content";
 
 const NotificationListSchema = z.array(NotificationSchema);
 
@@ -33,9 +33,11 @@ export function useUnreadNotificationCount() {
   });
 }
 
-/** B9: tandai satu notifikasi sudah dibaca. */
+/** B9: tandai satu notifikasi sudah dibaca (optimistis + sinkron ulang). */
 export function useMarkNotificationReadMutation() {
   const queryClient = useQueryClient();
+  const listKey = queryKeys.notifications.list();
+  const countKey = [...queryKeys.notifications.all, "unread-count"] as const;
   return useMutation({
     mutationFn: (id: number) =>
       apiSend(
@@ -44,7 +46,26 @@ export function useMarkNotificationReadMutation() {
         {},
         NotificationSchema,
       ),
-    onSuccess: () => {
+    onMutate: async (id: number) => {
+      await queryClient.cancelQueries({ queryKey: queryKeys.notifications.all });
+      const previousList = queryClient.getQueryData<Notification[]>(listKey);
+      const previousCount = queryClient.getQueryData<{ count: number }>(countKey);
+      const wasUnread = previousList?.some((item) => item.id === id && !item.read) ?? false;
+      queryClient.setQueryData<Notification[]>(listKey, (items) =>
+        items?.map((item) => (item.id === id ? { ...item, read: true } : item)),
+      );
+      if (wasUnread) {
+        queryClient.setQueryData<{ count: number }>(countKey, (current) =>
+          current ? { count: Math.max(0, current.count - 1) } : current,
+        );
+      }
+      return { previousList, previousCount };
+    },
+    onError: (_error, _id, context) => {
+      if (context?.previousList) queryClient.setQueryData(listKey, context.previousList);
+      if (context?.previousCount) queryClient.setQueryData(countKey, context.previousCount);
+    },
+    onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.notifications.all });
     },
   });

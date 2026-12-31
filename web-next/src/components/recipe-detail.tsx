@@ -30,7 +30,7 @@ export function RecipeDetail({ recipe }: RecipeDetailProps) {
         href="/explore"
         className="inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:underline dark:text-brand-300"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke Explore
+        <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke Jelajahi
       </Link>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">

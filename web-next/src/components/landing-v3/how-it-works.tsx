@@ -12,7 +12,7 @@ const STEPS = [
     number: "02",
     Icon: Sparkles,
     title: "Analisis Rekomendasi AI",
-    description: "Recommendation Engine menilai dan memeringkat menu berdasarkan empat kriteria berbobot.",
+    description: "Mesin Rekomendasi menilai dan memeringkat menu berdasarkan empat kriteria berbobot.",
   },
   {
     number: "03",

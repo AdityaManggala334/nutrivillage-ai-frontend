@@ -126,9 +126,9 @@ export const AdminUserCreateBodySchema = z
     email: z.email("Format email tidak valid"),
     password: z
       .string()
-      .min(8, "Password minimal 8 karakter")
-      .regex(/[A-Za-z]/, "Password harus memuat huruf")
-      .regex(/[0-9]/, "Password harus memuat angka"),
+      .min(8, "Kata sandi minimal 8 karakter")
+      .regex(/[A-Za-z]/, "Kata sandi harus memuat huruf")
+      .regex(/[0-9]/, "Kata sandi harus memuat angka"),
     role: UserRoleSchema.exclude(["guest"]),
     isActive: z.boolean().default(true),
     nip: z.string().trim().max(50).optional(),

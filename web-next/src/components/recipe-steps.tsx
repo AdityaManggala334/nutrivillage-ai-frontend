@@ -16,16 +16,23 @@ export function RecipeSteps({ recipe }: RecipeStepsProps) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <ol className="space-y-3">
-          {recipe.cookingSteps.map((step, index) => (
-            <li key={step} className="flex gap-3 text-sm text-stone-700 dark:text-stone-200">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-                {index + 1}
-              </span>
-              <span className="leading-relaxed">{step}</span>
-            </li>
-          ))}
-        </ol>
+        {recipe.cookingSteps.length === 0 ? (
+          <p className="text-sm leading-relaxed text-stone-500 dark:text-stone-400">
+            Belum ada langkah memasak untuk menu ini. Langkah dapat diisi admin melalui menu
+            Menu &amp; Resep.
+          </p>
+        ) : (
+          <ol className="space-y-3">
+            {recipe.cookingSteps.map((step, index) => (
+              <li key={step} className="flex gap-3 text-sm text-stone-700 dark:text-stone-200">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                  {index + 1}
+                </span>
+                <span className="leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+        )}
       </CardContent>
     </Card>
   );

@@ -12,10 +12,10 @@ import {
   Utensils,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { ConfirmDialog } from "@/components/confirm-dialog";
 import { EmptyState } from "@/components/empty-state";
 import { ErrorState } from "@/components/error-state";
 import { SppgContextSelector } from "@/components/sppg/sppg-context-selector";
+import { useToast } from "@/components/toast";
 import {
   Badge,
   Button,
@@ -32,7 +32,12 @@ import {
   Select,
   Skeleton,
 } from "@/components/ui";
+import {
+  useApplyMealPlanMutation,
+  useGenerateMealPlanMutation,
+} from "@/hooks/use-meal-planner";
 import { useMealPlanEntryMutations, useSppgMealPlan } from "@/hooks/use-sppg-meal-plan";
+import { distributionDaysOf } from "@/schemas/school";
 import { useRecipes } from "@/hooks/use-recipes";
 import { useSppgPlan } from "@/hooks/use-sppg-plan";
 import { useSchools } from "@/hooks/use-schools";
@@ -41,12 +46,11 @@ import {
   SPPG_BUDGET_PER_PORSI,
   SPPG_COMPONENT_LABELS,
   SPPG_COMPONENTS,
-  SPPG_DAYS,
   SPPG_REQUIRED_COMPONENTS,
 } from "@/lib/constants";
 import { DEFAULT_WEEK_ID } from "@/lib/constants";
 import { cn, formatRupiah } from "@/lib/utils";
-import type { DayOfWeek, Recipe, SppgComponent } from "@/schemas/domain";
+import type { DayOfWeek, Recipe, SppgComponent, WeeklyMealPlan } from "@/schemas/domain";
 import { SERVING_TIME_LABELS, servingTimeOf, type BeneficiaryLevel } from "@/schemas/school";
 import { useSppgStore } from "@/stores/sppg-store";
 
@@ -85,7 +89,7 @@ function DayCard({
   targetProtein,
   busy,
   onPick,
-  onClear,
+  onRemoveEntry,
   onFillFromPlan,
   canFillFromPlan,
 }: {
@@ -98,7 +102,7 @@ function DayCard({
   targetProtein: number;
   busy: boolean;
   onPick: (day: DayOfWeek, component: SppgComponent) => void;
-  onClear: (day: DayOfWeek) => void;
+  onRemoveEntry: (entryId: string) => void;
   onFillFromPlan: (day: DayOfWeek) => void;
   canFillFromPlan: boolean;
 }) {
@@ -183,7 +187,7 @@ function DayCard({
                         size="icon"
                         className="size-9 text-red-500"
                         aria-label={`Hapus ${SPPG_COMPONENT_LABELS[component]} hari ${DAY_LABELS[day]}`}
-                        onClick={() => onClear(day)}
+                        onClick={() => onRemoveEntry(entry.entryId)}
                         disabled={busy}
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" />
@@ -251,7 +255,7 @@ function DayCard({
   );
 }
 
-/** Meal Planner SPPG — paket MBG sekali makan per hari, Senin–Sabtu. */
+/** Meal Planner SPPG — paket MBG sekali makan per hari, Senin–Jumat. */
 export function SppgMealPlanner() {
   const rows = useSppgStore((state) => state.rows);
   const label = useSppgStore((state) => state.label);
@@ -264,6 +268,16 @@ export function SppgMealPlanner() {
   const schoolsQuery = useSchools();
   const planQuery = useSppgMealPlan(DEFAULT_WEEK_ID, schoolId, groupId);
   const { assign, remove, copy, isBusy } = useMealPlanEntryMutations(DEFAULT_WEEK_ID);
+  const generateMutation = useGenerateMealPlanMutation();
+  const applyMutation = useApplyMealPlanMutation(DEFAULT_WEEK_ID);
+  const toast = useToast();
+  const [generated, setGenerated] = useState<WeeklyMealPlan | null>(null);
+  const [applyMode, setApplyMode] = useState<"replace" | "fill_empty">("replace");
+
+  const school = schoolsQuery.data?.find((item) => String(item.id) === schoolId) ?? null;
+  const distributionDays = distributionDaysOf(school?.includeSaturday ?? false);
+  const distributionLabel =
+    distributionDays.length > 5 ? "Senin–Sabtu" : "Senin–Jumat";
 
   const group = rows[0] ?? null;
   const studentCount = group?.studentCount ?? 0;
@@ -280,11 +294,16 @@ export function SppgMealPlanner() {
     setAppliedBudget(initial);
   }, [budgetPerPortion, level, schoolId, groupId]);
 
+  useEffect(() => {
+    setGenerated(null);
+  }, [schoolId, groupId]);
+
   const terapkanBudget = (value: number) => {
     const bulat = Math.round(value);
     if (!Number.isFinite(bulat) || bulat <= 0) return;
     setBudgetDraft(String(bulat));
     setAppliedBudget(bulat);
+    setGenerated(null);
     if (schoolId) {
       setContext({ rows, label, budgetPerPortion: bulat, schoolId, groupId });
     }
@@ -313,28 +332,28 @@ export function SppgMealPlanner() {
   const [salin, setSalin] = useState(false);
   const [salinFrom, setSalinFrom] = useState<DayOfWeek>("senin");
   const [salinTo, setSalinTo] = useState<DayOfWeek>("selasa");
-  const [konfirmasi, setKonfirmasi] = useState<{ day: DayOfWeek } | null>(null);
+
 
   const byDay = useMemo(() => {
     const map = {} as Record<
       DayOfWeek,
       Partial<Record<SppgComponent, { recipe: Recipe; entryId: string }>>
     >;
-    for (const day of SPPG_DAYS) map[day] = {};
+    for (const day of distributionDays) map[day] = {};
     for (const entry of planQuery.data?.entries ?? []) {
       if (!entry.component) continue;
       map[entry.day][entry.component] = { recipe: entry.recipe, entryId: entry.id };
     }
     return map;
-  }, [planQuery.data]);
+  }, [planQuery.data, distributionDays]);
 
-  const plannedDays = SPPG_DAYS.filter(
-    (day) => Object.keys(byDay[day]).length > 0,
+  const plannedDays = distributionDays.filter(
+    (day) => Object.keys(byDay[day] ?? {}).length > 0,
   ).length;
-  const totalCost = SPPG_DAYS.reduce(
+  const totalCost = distributionDays.reduce(
     (total, day) =>
       total +
-      Object.values(byDay[day]).reduce(
+      Object.values(byDay[day] ?? {}).reduce(
         (sum, item) => sum + (item ? perPortionOf(item.recipe) * studentCount : 0),
         0,
       ),
@@ -374,11 +393,50 @@ export function SppgMealPlanner() {
     }
   };
 
-  const clearDay = async (day: DayOfWeek) => {
-    const entries = byDay[day];
-    for (const item of Object.values(entries)) {
-      if (item) await remove.mutateAsync(item.entryId);
-    }
+  const recipeName = (id: number): string =>
+    (recipesQuery.data ?? []).find((recipe) => Number(recipe.id) === id)?.name ??
+    `Menu #${id}`;
+
+  const runGenerateWeek = () => {
+    if (!schoolId || !groupId) return;
+    generateMutation.mutate(
+      {
+        weekId: DEFAULT_WEEK_ID,
+        scope: "sppg",
+        schoolId,
+        groupId,
+        budgetPerPortion: activeBudget,
+      },
+      {
+        onSuccess: (data) => setGenerated(data),
+        onError: () => setGenerated(null),
+      },
+    );
+  };
+
+  const applyGeneratedWeek = () => {
+    if (!schoolId || !groupId) return;
+    applyMutation.mutate(
+      {
+        weekId: DEFAULT_WEEK_ID,
+        scope: "sppg",
+        schoolId,
+        groupId,
+        budgetPerPortion: activeBudget,
+        mode: applyMode,
+      },
+      {
+        onSuccess: (result) => {
+          setGenerated(null);
+          toast.notify(
+            "success",
+            result.saved > 0
+              ? `${result.saved} komponen paket ditambahkan ke jadwal pekan ini.`
+              : "Tidak ada hari atau komponen kosong yang perlu diisi.",
+          );
+        },
+      },
+    );
   };
 
   return (
@@ -439,7 +497,7 @@ export function SppgMealPlanner() {
             <p role="status" className="sr-only">
               Memuat konteks sekolah…
             </p>
-            {SPPG_DAYS.map((day) => (
+            {distributionDays.map((day) => (
               <Skeleton key={day} className="h-80 w-full" />
             ))}
           </div>
@@ -454,7 +512,7 @@ export function SppgMealPlanner() {
           <p role="status" className="sr-only">
             Memuat rencana menu…
           </p>
-          {SPPG_DAYS.map((day) => (
+          {distributionDays.map((day) => (
             <Skeleton key={day} className="h-80 w-full" />
           ))}
         </div>
@@ -475,8 +533,8 @@ export function SppgMealPlanner() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-sm text-stone-500">
-                {plannedDays}/{SPPG_DAYS.length} hari terisi • {SPPG_DAYS.length} hari distribusi
-                (Senin–Sabtu)
+                {plannedDays}/{distributionDays.length} hari terisi • {distributionDays.length} hari
+                distribusi ({distributionLabel})
               </p>
               <p className="text-sm font-semibold text-stone-800 dark:text-stone-100">
                 Estimasi biaya pekan: {formatRupiah(Math.round(totalCost))}
@@ -484,9 +542,18 @@ export function SppgMealPlanner() {
             </div>
             <div className="flex flex-wrap gap-2">
               <Button
+                intent="primary"
+                onClick={runGenerateWeek}
+                loading={generateMutation.isPending}
+                disabled={!schoolId || !groupId || applyMutation.isPending}
+              >
+                <Sparkles className="size-4" aria-hidden="true" />
+                Susun pekan otomatis
+              </Button>
+              <Button
                 intent="outline"
                 onClick={() => {
-                  setSalinFrom(SPPG_DAYS.find((day) => Object.keys(byDay[day]).length > 0) ?? "senin");
+                  setSalinFrom(distributionDays.find((day) => Object.keys(byDay[day] ?? {}).length > 0) ?? "senin");
                   setSalin(true);
                 }}
               >
@@ -497,6 +564,140 @@ export function SppgMealPlanner() {
               </ButtonLink>
             </div>
           </div>
+
+          {generateMutation.isError ? (
+            <p
+              role="alert"
+              className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300"
+            >
+              {generateMutation.error instanceof Error
+                ? generateMutation.error.message
+                : "Gagal menyusun rencana pekan."}
+            </p>
+          ) : null}
+
+          {generated ? (
+            <GlassCard className="p-4">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-bold text-stone-800 dark:text-stone-100">
+                    Pratinjau rencana pekan
+                  </h3>
+                  <p className="mt-0.5 text-xs text-stone-500">
+                    Belum disimpan ke jadwal sampai Anda menekan Terapkan.
+                  </p>
+                </div>
+                <Button
+                  intent="ghost"
+                  size="sm"
+                  onClick={() => setGenerated(null)}
+                  disabled={applyMutation.isPending}
+                >
+                  Tutup
+                </Button>
+              </div>
+
+              {generated.warnings.length > 0 ? (
+                <ul className="mt-3 space-y-1 rounded-lg bg-harvest-50 px-3 py-2 text-xs text-harvest-900 dark:bg-harvest-950/30 dark:text-harvest-100">
+                  {generated.warnings.map((warning) => (
+                    <li key={warning}>• {warning}</li>
+                  ))}
+                </ul>
+              ) : null}
+
+              {generated.status !== "ok" ? (
+                <div className="mt-3 space-y-2 text-xs text-stone-600 dark:text-stone-300">
+                  <p className="font-semibold text-red-700 dark:text-red-300">
+                    {generated.reason ??
+                      "Rencana pekan belum bisa disusun untuk anggaran kelompok ini."}
+                  </p>
+                  {generated.suggestion ? <p>{generated.suggestion}</p> : null}
+                  {generated.minimumBudget !== null ? (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p>
+                        Saran anggaran minimum:{" "}
+                        <strong className="tabular-nums">
+                          {formatRupiah(Math.ceil(generated.minimumBudget))}
+                        </strong>
+                        .
+                      </p>
+                      <Button
+                        size="sm"
+                        intent="secondary"
+                        onClick={() => {
+                          terapkanBudget(Math.ceil(generated.minimumBudget ?? activeBudget));
+                        }}
+                      >
+                        Pakai anggaran minimum
+                      </Button>
+                    </div>
+                  ) : null}
+                </div>
+              ) : (
+                <>
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                    {generated.days.map((day) => (
+                      <div
+                        key={day.day}
+                        className="rounded-lg border border-white/50 bg-white/50 px-3 py-2 text-xs dark:border-white/10 dark:bg-stone-900/40"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="font-semibold text-stone-800 dark:text-stone-100">
+                            {DAY_LABELS[day.day]}
+                          </p>
+                          <p className="text-stone-500 tabular-nums">
+                            {formatRupiah(Math.round(day.costPerDay))}
+                          </p>
+                        </div>
+                        <p className="mt-1 leading-relaxed text-stone-600 dark:text-stone-300">
+                          {day.items
+                            .map(
+                              (item) =>
+                                `${item.component ? SPPG_COMPONENT_LABELS[item.component] : ""}: ${recipeName(item.recipeId)}`,
+                            )
+                            .join(" • ")}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-4 flex flex-col gap-3 border-t border-white/50 pt-3 dark:border-white/10 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="sppg-apply-mode">Cara menerapkan</Label>
+                      <Select
+                        id="sppg-apply-mode"
+                        value={applyMode}
+                        onChange={(event) =>
+                          setApplyMode(event.target.value as "replace" | "fill_empty")
+                        }
+                      >
+                        <option value="replace">Ganti semua rencana pekan ini</option>
+                        <option value="fill_empty">Isi komponen yang masih kosong</option>
+                      </Select>
+                      <p className="text-[11px] text-stone-500">
+                        Total estimasi biaya pekan:{" "}
+                        {formatRupiah(Math.round(generated.totalCost))}.
+                      </p>
+                    </div>
+                    <Button onClick={applyGeneratedWeek} loading={applyMutation.isPending}>
+                      Terapkan ke jadwal
+                    </Button>
+                  </div>
+                </>
+              )}
+            </GlassCard>
+          ) : null}
+
+          {applyMutation.isError ? (
+            <p
+              role="alert"
+              className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300"
+            >
+              {applyMutation.error instanceof Error
+                ? applyMutation.error.message
+                : "Gagal menerapkan rencana pekan."}
+            </p>
+          ) : null}
 
           {recommendation.data && recommendation.data.status !== "ok" ? (
             <GlassCard tone="subtle" className="border-harvest-300/60 p-4">
@@ -545,12 +746,12 @@ export function SppgMealPlanner() {
           ) : null}
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {SPPG_DAYS.map((day) => (
+            {distributionDays.map((day) => (
               <DayCard
                 key={day}
                 day={day}
                 servingTime={servingTime}
-                entries={byDay[day]}
+                entries={byDay[day] ?? {}}
                 studentCount={studentCount}
                 budgetPerPortion={activeBudget}
                 targetKcal={recommended?.targetKcal ?? 0}
@@ -560,7 +761,7 @@ export function SppgMealPlanner() {
                   setSearch("");
                   setTarget({ day: value, component });
                 }}
-                onClear={(value) => setKonfirmasi({ day: value })}
+                onRemoveEntry={(entryId) => remove.mutate(entryId)}
                 onFillFromPlan={(value) => void fillDayFromPlan(value)}
                 canFillFromPlan={Boolean(recommended?.items.length)}
               />
@@ -568,9 +769,10 @@ export function SppgMealPlanner() {
           </div>
 
           <p className="text-xs leading-relaxed text-stone-500">
-            Minggu bukan hari distribusi: dipakai untuk penerimaan bahan dan pemeriksaan mutu
-            (Juknis BGN 401.1/2025). Rencana tersimpan otomatis dan tetap ada setelah halaman
-            dimuat ulang.
+            {distributionDays.length > 5
+              ? "Sekolah ini masuk hari Sabtu. Minggu bukan hari distribusi: dipakai untuk penerimaan bahan dan pemeriksaan mutu."
+              : "Sabtu dan Minggu bukan hari distribusi: dipakai untuk penerimaan bahan dan pemeriksaan mutu."}{" "}
+            Rencana tersimpan otomatis dan tetap ada setelah halaman dimuat ulang.
           </p>
         </>
       )}
@@ -666,7 +868,7 @@ export function SppgMealPlanner() {
                 value={salinFrom}
                 onChange={(event) => setSalinFrom(event.target.value as DayOfWeek)}
               >
-                {SPPG_DAYS.map((day) => (
+                {distributionDays.map((day) => (
                   <option key={day} value={day}>
                     {DAY_LABELS[day]}
                   </option>
@@ -680,7 +882,7 @@ export function SppgMealPlanner() {
                 value={salinTo}
                 onChange={(event) => setSalinTo(event.target.value as DayOfWeek)}
               >
-                {SPPG_DAYS.map((day) => (
+                {distributionDays.map((day) => (
                   <option key={day} value={day}>
                     {DAY_LABELS[day]}
                   </option>
@@ -714,17 +916,6 @@ export function SppgMealPlanner() {
         </DialogContent>
       </Dialog>
 
-      <ConfirmDialog
-        open={konfirmasi !== null}
-        onOpenChange={(open) => (open ? undefined : setKonfirmasi(null))}
-        title={`Kosongkan paket hari ${konfirmasi ? DAY_LABELS[konfirmasi.day] : ""}?`}
-        description="Seluruh komponen pada hari itu dihapus. Daftar belanja tidak ikut terhapus sampai dibuat ulang."
-        confirmLabel="Kosongkan"
-        onConfirm={() => {
-          if (konfirmasi) void clearDay(konfirmasi.day);
-          setKonfirmasi(null);
-        }}
-      />
     </div>
   );
 }

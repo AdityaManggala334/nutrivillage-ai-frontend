@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowRight,
   CalendarDays,
   History,
   ShoppingBasket,
@@ -147,7 +146,7 @@ function SummaryCard({
         href={href}
         className="mt-auto inline-flex min-h-11 items-center gap-1 pt-3 text-xs font-semibold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300"
       >
-        {linkLabel} <ArrowRight className="size-3.5" aria-hidden="true" />
+        {linkLabel}
       </Link>
     </GlassCard>
   );
@@ -162,7 +161,8 @@ export function DashboardHome() {
   const lastExploreGoal = useExploreStore((state) => state.payload?.goal ?? null);
   const goal: RecommendationGoal = lastExploreGoal ?? "seimbang";
   const payload = profile ? toPayload(profile, goal) : null;
-  const recommendations = useRecommendations(payload);
+  const [mintaRekomendasi, setMintaRekomendasi] = useState(false);
+  const recommendations = useRecommendations(mintaRekomendasi ? payload : null);
   const mealPlanQuery = useMealPlan(DEFAULT_WEEK_ID);
   const shoppingQuery = useShoppingList();
   const historyQuery = useHistory("all");
@@ -192,7 +192,7 @@ export function DashboardHome() {
   );
 
   const todayCost = todayEntries.reduce((total, entry) => total + entry.recipe.estimatedCost, 0);
-  const recommendedCost = recommendations.data?.totalDailyCost ?? null;
+  const recommendedCost = mintaRekomendasi ? (recommendations.data?.totalDailyCost ?? null) : null;
   const budget = profile?.dailyBudget ?? null;
   const hasTodayPlan = todayEntries.length > 0;
   const budgetCost = hasTodayPlan ? todayCost : recommendedCost;
@@ -235,7 +235,7 @@ export function DashboardHome() {
             Halo, {userName}
           </h1>
           <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-pretty text-stone-500 dark:text-stone-400">
-            Temukan pilihan makanan yang sesuai kebutuhan keluarga dan budget harianmu.
+            Temukan pilihan makanan yang sesuai kebutuhan keluarga dan anggaran harianmu.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
@@ -245,7 +245,7 @@ export function DashboardHome() {
           </ButtonLink>
           <ButtonLink href="/meal-planner" intent="secondary" size="md">
             <CalendarDays className="size-4" aria-hidden="true" />
-            Meal Planner
+            Perencana Makan
           </ButtonLink>
         </div>
       </section>
@@ -290,8 +290,8 @@ export function DashboardHome() {
             value={budgetCost !== null ? formatRupiah(Math.round(budgetCost)) : "—"}
             hint={budgetHint}
             href="/explore"
-            linkLabel="Buka Explore"
-            loading={recommendations.isPending && mealPlanQuery.isPending}
+            linkLabel="Buka Jelajahi"
+            loading={mealPlanQuery.isPending || (mintaRekomendasi && recommendations.isPending)}
             progress={budgetProgress}
             tone={overBudget ? "danger" : "brand"}
           />
@@ -308,7 +308,7 @@ export function DashboardHome() {
                 ? "Daftar belanja gagal dimuat."
                 : shoppingItems.length > 0
                   ? `${checkedItems}/${shoppingItems.length} bahan sudah dibeli`
-                  : "Buat daftar dari Meal Planner."
+                  : "Buat daftar dari Perencana Makan."
             }
             href="/shopping-list"
             linkLabel="Buka daftar belanja"
@@ -325,7 +325,7 @@ export function DashboardHome() {
                 : `${weekEntries.length} menu terjadwal${favoriteCount > 0 ? ` • ${favoriteCount} favorit` : ""}`
             }
             href="/meal-planner"
-            linkLabel="Lihat meal planner"
+            linkLabel="Lihat perencana makan"
             loading={mealPlanQuery.isPending}
             progress={(plannedDays / 7) * 100}
           />
@@ -377,7 +377,6 @@ export function DashboardHome() {
                 aria-haspopup="dialog"
               >
                 Lihat detail
-                <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
             </div>
           </div>
@@ -397,7 +396,7 @@ export function DashboardHome() {
               </p>
             </div>
             <div className="border-b border-stone-100 p-5 sm:border-r sm:border-b-0 dark:border-stone-800">
-              <p className="text-[11px] font-medium text-stone-400">Budget harian</p>
+              <p className="text-[11px] font-medium text-stone-400">Anggaran harian</p>
               <p className="mt-1 text-xl font-bold text-stone-900 dark:text-stone-50">
                 {formatRupiah(profile.dailyBudget)}
               </p>
@@ -472,7 +471,7 @@ export function DashboardHome() {
             </h2>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-stone-500 dark:text-stone-400">
               {profile
-                ? `Disesuaikan dengan profil, budget ${formatRupiah(profile.dailyBudget)}, dan tujuan ${GOAL_LABELS[goal]}.`
+                ? `Disesuaikan dengan profil, anggaran ${formatRupiah(profile.dailyBudget)}, dan tujuan ${GOAL_LABELS[goal]}.`
                 : "Lengkapi profil keluarga untuk mendapatkan rekomendasi."}
             </p>
           </div>
@@ -480,7 +479,7 @@ export function DashboardHome() {
             href="/explore"
             className="inline-flex min-h-11 items-center text-xs font-semibold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300"
           >
-            Atur di Explore
+            Atur di Jelajahi
           </Link>
         </div>
 
@@ -490,10 +489,28 @@ export function DashboardHome() {
               Belum ada rekomendasi
             </p>
             <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500 dark:text-stone-400">
-              Lengkapi profil keluarga terlebih dahulu, lalu buat rekomendasi melalui Explore.
+              Lengkapi profil keluarga terlebih dahulu, lalu buat rekomendasi melalui Jelajahi.
             </p>
             <div className="mt-4">
               <ButtonLink href="/onboarding/family">Lengkapi Profil</ButtonLink>
+            </div>
+          </div>
+        ) : !mintaRekomendasi ? (
+          <div className="glass-subtle rounded-2xl p-8 text-center">
+            <p className="text-sm font-semibold text-stone-800 dark:text-stone-100">
+              Rekomendasi tidak dimuat otomatis
+            </p>
+            <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+              Supaya kuota rekomendasi (5x per jam) tidak terpakai hanya dengan membuka Dasbor,
+              muat rekomendasi saat dibutuhkan.
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <Button intent="primary" onClick={() => setMintaRekomendasi(true)}>
+                Tampilkan rekomendasi
+              </Button>
+              <ButtonLink href="/explore" intent="secondary">
+                Atur di Jelajahi
+              </ButtonLink>
             </div>
           </div>
         ) : recommendations.isPending ? (
@@ -526,10 +543,10 @@ export function DashboardHome() {
               Belum ada rekomendasi
             </p>
             <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500 dark:text-stone-400">
-              Coba buat rekomendasi menu melalui Explore berdasarkan kebutuhan keluarga.
+              Coba buat rekomendasi menu melalui Jelajahi berdasarkan kebutuhan keluarga.
             </p>
             <div className="mt-4">
-              <ButtonLink href="/explore">Buka Explore</ButtonLink>
+              <ButtonLink href="/explore">Buka Jelajahi</ButtonLink>
             </div>
           </div>
         ) : (
@@ -547,7 +564,7 @@ export function DashboardHome() {
               Aktivitas terakhir
             </h2>
             <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
-              Menu yang terakhir kamu simpan dari Explore atau Meal Planner.
+              Menu yang terakhir kamu simpan dari Jelajahi atau Perencana Makan.
             </p>
           </div>
           <Link
@@ -570,7 +587,7 @@ export function DashboardHome() {
           </p>
         ) : recentHistory.length === 0 ? (
           <div className="glass-subtle rounded-2xl p-5 text-sm text-stone-500 dark:text-stone-400">
-            Belum ada riwayat. Simpan rekomendasi dari Explore atau Meal Planner.
+            Belum ada riwayat. Simpan rekomendasi dari Jelajahi atau Perencana Makan.
           </div>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-3">
@@ -588,7 +605,7 @@ export function DashboardHome() {
                       {entry.recipe.name}
                     </span>
                     <span className="mt-1 block text-[11px] text-stone-500 dark:text-stone-400">
-                      {entry.kind === "meal-plan" ? "Meal Planner" : "Explore"} •{" "}
+                      {entry.kind === "meal-plan" ? "Perencana Makan" : "Jelajahi"} •{" "}
                       {formatDateId(entry.savedAt)}
                     </span>
                     {entry.favorite ? (
@@ -606,7 +623,7 @@ export function DashboardHome() {
 
       <section className="border-t border-stone-200 pt-4 dark:border-stone-800">
         <p className="max-w-[75ch] text-xs leading-relaxed text-pretty text-stone-500 dark:text-stone-400">
-          <span className="font-semibold text-stone-700 dark:text-stone-200">Tips.</span>{" "}
+          <span className="font-semibold text-stone-700 dark:text-stone-200">Saran.</span>{" "}
           Kombinasikan bahan lokal dengan sumber protein agar menu tetap sederhana, terjangkau, dan
           bergizi.
         </p>

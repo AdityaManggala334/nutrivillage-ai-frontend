@@ -12,11 +12,11 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Katalog Resep",
   description:
-    "Katalog resep pangan lokal Kabupaten Madiun yang dapat dibaca tanpa mendaftar (guest mode).",
+    "Katalog resep pangan lokal Kabupaten Madiun yang dapat dibaca tanpa mendaftar (mode tamu).",
   alternates: { canonical: "/katalog" },
 };
 
-/** FR-03: katalog resep umum untuk pengunjung tanpa daftar (guest mode). */
+/** FR-03: katalog resep umum untuk pengunjung tanpa daftar (mode tamu). */
 export default async function KatalogPage() {
   const recipes = await listRecipes();
 

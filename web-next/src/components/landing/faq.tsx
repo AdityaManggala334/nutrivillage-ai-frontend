@@ -5,7 +5,7 @@ const FAQS = [
   {
     question: "Apakah NutriVillage AI gratis digunakan?",
     answer:
-      "Ya. Fitur dasar seperti Explore Menu, Meal Planner, dan Shopping List dapat diakses secara gratis, termasuk mode tamu untuk melihat katalog.",
+      "Ya. Fitur dasar seperti Jelajahi Menu, Perencana Makan, dan Daftar Belanja dapat diakses secara gratis, termasuk mode tamu untuk melihat katalog.",
   },
   {
     question: "Bagaimana sistem menentukan menu yang direkomendasikan?",
@@ -29,13 +29,13 @@ const FAQS = [
   },
 ] as const;
 
-/** FAQ interaktif memakai <details> tanpa dependensi tambahan. */
+/** Pertanyaan umum interaktif memakai <details> tanpa dependensi tambahan. */
 export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="py-24 sm:py-32">
       <div className="landing-container max-w-3xl">
         <Reveal className="mb-12 text-center">
-          <p className="landing-eyebrow">FAQ</p>
+          <p className="landing-eyebrow">Pertanyaan Umum</p>
           <h2 id="faq-title" className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
             Pertanyaan yang Sering Diajukan
           </h2>

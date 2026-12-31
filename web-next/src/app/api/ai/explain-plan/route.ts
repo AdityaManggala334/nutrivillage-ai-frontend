@@ -14,6 +14,9 @@ const BodySchema = z.object({
   total_biaya: z.number().min(0).optional(),
   anggaran: z.number().min(0).optional(),
   daftar_menu: z.array(z.string().max(160)).max(8).optional(),
+  kualitas_gizi: z.record(z.string(), z.unknown()).optional(),
+  gizi_meta: z.record(z.string(), z.unknown()).optional(),
+  sumber_meta: z.record(z.string(), z.unknown()).optional(),
 });
 /** POST /api/ai/explain-plan - narasi satu paket makan penuh (FR-03). */
 export async function POST(request: Request): Promise<NextResponse> {

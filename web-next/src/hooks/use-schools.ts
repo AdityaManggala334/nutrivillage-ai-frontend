@@ -20,6 +20,7 @@ export interface SchoolInput {
   readonly address?: string;
   readonly region: string;
   readonly isActive?: boolean;
+  readonly includeSaturday?: boolean;
   readonly groups?: ReadonlyArray<{
     readonly level: BeneficiaryLevel;
     readonly studentCount: number;

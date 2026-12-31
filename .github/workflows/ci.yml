@@ -22,8 +22,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - project: "."
-            lint: biome:check
           - project: "web-next"
             lint: lint
     defaults:
@@ -54,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [".", "web-next"]
+        project: ["web-next"]
     steps:
       - name: Checkout
         uses: actions/checkout@v4

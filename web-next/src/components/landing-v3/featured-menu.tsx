@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 
 /* Foto = contoh visual hidangan sejenis. Angka = estimasi dari data aplikasi. */
@@ -43,7 +42,7 @@ export function V3FeaturedMenu() {
             Inspirasi Menu Bergizi dari Pangan Lokal
           </h2>
           <p className="mt-4 font-body text-base leading-relaxed text-cream/70">
-            Temukan inspirasi hidangan yang mempertimbangkan kebutuhan nutrisi, anggaran,
+            Temukan inspirasi hidangan yang mempertimbangkan kebutuhan gizi, anggaran,
             dan ketersediaan bahan pangan lokal.
           </p>
         </Reveal>
@@ -84,7 +83,7 @@ export function V3FeaturedMenu() {
 
         <Reveal className="mt-12 text-center">
           <a href="/katalog" className="landing-btn landing-btn-solid">
-            Lihat Semua Menu <ArrowRight className="size-4" aria-hidden="true" />
+            Lihat Semua Menu
           </a>
         </Reveal>
 

@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 
 /** Hero full-bleed gaya travel editorial: foto dramatis, headline serif besar ter-center. */
@@ -34,8 +33,8 @@ export function V3Hero() {
 
       {/* Baris label atas — satu label di mobile, dua di layar lebih besar */}
       <div className="landing-container relative flex items-center justify-between pt-36 sm:pt-44">
-        <p className="landing-eyebrow">AI-Powered Nutrition</p>
-        <p className="hidden landing-eyebrow md:block">Local Food — Kab. Madiun</p>
+        <p className="landing-eyebrow">Gizi Berbasis AI</p>
+        <p className="hidden landing-eyebrow md:block">Pangan Lokal — Kab. Madiun</p>
       </div>
 
       {/* Headline besar ter-center */}
@@ -55,7 +54,7 @@ export function V3Hero() {
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <a href="/katalog" className="landing-btn landing-btn-solid">
-              Jelajahi Rekomendasi Menu <ArrowRight className="size-4" aria-hidden="true" />
+              Jelajahi Rekomendasi Menu
             </a>
             <a href="#tentang" className="landing-btn landing-btn-outline">
               Pelajari NutriVillage AI

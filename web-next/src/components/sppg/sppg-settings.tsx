@@ -3,6 +3,7 @@
 import { AlertTriangle, BadgeCheck, Building2, IdCard, MapPin } from "lucide-react";
 import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
+import { SppgAccountSettings } from "@/components/sppg/sppg-account-settings";
 import { Badge, ButtonLink, GlassCard } from "@/components/ui";
 import { useSchools } from "@/hooks/use-schools";
 import { useSession } from "@/hooks/use-session";
@@ -58,6 +59,8 @@ export function SppgSettings() {
           />
         )}
       </GlassCard>
+
+      <SppgAccountSettings />
 
       <GlassCard className="p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">

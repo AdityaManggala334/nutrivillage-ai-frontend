@@ -106,8 +106,9 @@ export function ShoppingListClient() {
     ? Math.round((checkedCount / list.items.length) * 100)
     : 0;
   const weeklyBudget = planTargets.data ? planTargets.data.dailyBudget * 7 : null;
-  const remaining = weeklyBudget === null ? null : weeklyBudget - list.totalEstimatedCost;
-  const unpricedCount = list.items.filter((item) => item.estimatedPrice === 0).length;
+  const unpricedCount =
+    list.unpricedCount || list.items.filter((item) => !item.priceAvailable).length;
+  const remaining = list.totalRemainingCost;
   const regenerate = () => {
     setActionError(null);
     regenerateMutation.mutate(undefined, {
@@ -219,7 +220,7 @@ export function ShoppingListClient() {
       {list.items.length === 0 ? (
         <EmptyState
           title="Daftar belanja masih kosong"
-          description="Jadwalkan menu di Meal Planner, lalu tekan Perbarui dari jadwal untuk mengisi daftar belanja."
+          description="Jadwalkan menu di Perencana Makan, lalu tekan Perbarui dari jadwal untuk mengisi daftar belanja."
         />
       ) : (
         <div className="space-y-3">
@@ -228,19 +229,8 @@ export function ShoppingListClient() {
               <span className="font-medium text-stone-800 dark:text-stone-100">
                 {checkedCount} dari {list.items.length} bahan dibeli
               </span>
-              <span
-                className={cn(
-                  "shrink-0 font-semibold tabular-nums",
-                  remaining !== null && remaining < 0
-                    ? "text-red-600 dark:text-red-400"
-                    : "text-stone-800 dark:text-stone-100",
-                )}
-              >
-                {remaining === null
-                  ? `Total ${formatRupiah(list.totalEstimatedCost)}`
-                  : remaining < 0
-                    ? `Lewat ${formatRupiah(Math.abs(remaining))}`
-                    : `Sisa ${formatRupiah(remaining)}`}
+              <span className="shrink-0 font-semibold tabular-nums text-stone-800 dark:text-stone-100">
+                Sisa belanja {formatRupiah(remaining)}
               </span>
             </div>
             <div
@@ -309,7 +299,7 @@ export function ShoppingListClient() {
                     </span>
                   </button>
                   <span className="shrink-0 text-right text-xs tabular-nums text-stone-600 sm:text-sm dark:text-stone-300">
-                    {item.estimatedPrice > 0
+                    {item.priceAvailable
                       ? formatRupiah(item.estimatedPrice)
                       : "Harga belum tersedia"}
                   </span>
@@ -336,12 +326,22 @@ export function ShoppingListClient() {
               ))}
             </ul>
             <div className="border-t border-stone-200 px-4 py-3 dark:border-stone-800">
-              <p className="flex items-center justify-between text-sm font-semibold text-stone-900 dark:text-stone-50">
-                <span>Total estimasi</span>
-                <span className="tabular-nums">{formatRupiah(list.totalEstimatedCost)}</span>
-              </p>
+              <dl className="space-y-1 text-sm">
+                <div className="flex items-center justify-between text-stone-600 dark:text-stone-300">
+                  <dt>Total estimasi</dt>
+                  <dd className="tabular-nums">{formatRupiah(list.totalEstimatedCost)}</dd>
+                </div>
+                <div className="flex items-center justify-between text-stone-600 dark:text-stone-300">
+                  <dt>Sudah dibeli</dt>
+                  <dd className="tabular-nums">{formatRupiah(list.totalCheckedCost)}</dd>
+                </div>
+                <div className="flex items-center justify-between font-semibold text-stone-900 dark:text-stone-50">
+                  <dt>Sisa belanja</dt>
+                  <dd className="tabular-nums">{formatRupiah(list.totalRemainingCost)}</dd>
+                </div>
+              </dl>
               {unpricedCount > 0 ? (
-                <p className="mt-0.5 text-right text-xs text-stone-500 dark:text-stone-400">
+                <p className="mt-1 text-right text-xs text-stone-500 dark:text-stone-400">
                   Belum termasuk {unpricedCount} bahan tanpa harga.
                 </p>
               ) : null}

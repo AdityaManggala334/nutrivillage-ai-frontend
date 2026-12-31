@@ -63,6 +63,28 @@ export function useRegenerateShoppingListMutation(weekId: string) {
   });
 }
 
+/** FR-29 (SPPG): susun daftar belanja dari paket MBG satu kelompok sekolah. */
+export function useRegenerateSppgShoppingListMutation(
+  weekId: string,
+  schoolId: string | null,
+  groupId: string | null,
+) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      apiSend(
+        "/api/shopping-list",
+        "POST",
+        { weekId, schoolId, groupId },
+        ShoppingListSchema,
+      ),
+    onSuccess: (data) => {
+      queryClient.setQueryData(queryKeys.shoppingList.current(), data);
+      void queryClient.invalidateQueries({ queryKey: queryKeys.shoppingList.all });
+    },
+  });
+}
+
 /** FR-06 (manual): tambah bahan secara manual ke daftar aktif. */
 export function useAddManualShoppingItemMutation() {
   const queryClient = useQueryClient();

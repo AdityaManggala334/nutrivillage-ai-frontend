@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Daftar Belanja",
-  description: "Checklist bahan belanja dari menu yang dijadwalkan pada Meal Planner.",
+  description: "Daftar bahan belanja dari menu yang dijadwalkan pada Perencana Makan.",
   robots: { index: false, follow: false },
 };
 
@@ -19,7 +19,7 @@ export default function ShoppingListPage() {
         description="Centang bahan yang sudah dibeli, hapus bila tidak jadi, dan tambahkan catatan."
         action={
           <ButtonLink intent="secondary" href="/meal-planner">
-            Atur di Meal Planner
+            Atur di Perencana Makan
           </ButtonLink>
         }
       />

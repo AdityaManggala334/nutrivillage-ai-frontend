@@ -370,7 +370,7 @@ export function AdminScrapedPrices() {
       if (result.status === "failed") {
         toast.notify(
           "danger",
-          result.errors.join(" ") || "Scraping gagal. Lihat Monitoring Scraper untuk detail.",
+          result.errors.join(" ") || "Pengambilan harga gagal. Lihat Pemantauan Pengambil Harga untuk detail.",
         );
         return;
       }

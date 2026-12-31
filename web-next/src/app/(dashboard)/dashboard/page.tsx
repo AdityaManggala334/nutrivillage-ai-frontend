@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { DashboardHome } from "@/components/dashboard-home";
 
 export const metadata: Metadata = {
-  title: "Dashboard",
+  title: "Dasbor",
   description:
-    "Ringkasan profil keluarga, rekomendasi menu terakhir, dan akses cepat ke Explore, Meal Planner, serta Riwayat.",
+    "Ringkasan profil keluarga, rekomendasi menu terakhir, dan akses cepat ke Jelajahi, Perencana Makan, serta Riwayat.",
   robots: { index: false, follow: false },
 };
 

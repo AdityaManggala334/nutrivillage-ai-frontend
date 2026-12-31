@@ -11,7 +11,7 @@ const LINKS = [
   { label: "Rekomendasi Menu", href: "/landing-v3/#menu" },
   { label: "Untuk Masyarakat", href: "/landing-v3/#masyarakat" },
   { label: "Untuk SPPG", href: "/landing-v3/#sppg" },
-  { label: "FAQ", href: "/landing-v3/#faq" },
+  { label: "Pertanyaan Umum", href: "/landing-v3/#faq" },
 ] as const;
 
 /** Navigasi gelap transparan, berubah solid saat scroll. */

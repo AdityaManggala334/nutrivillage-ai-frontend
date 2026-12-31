@@ -63,13 +63,24 @@ export function Button({
   return (
     <button
       type={type}
-      className={cn(buttonVariants({ intent, size, fullWidth }), className)}
+      className={cn("relative", buttonVariants({ intent, size, fullWidth }), className)}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...props}
     >
-      {loading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
-      {children}
+      <span
+        className={cn(
+          "inline-flex items-center justify-center gap-2",
+          loading && "opacity-0",
+        )}
+      >
+        {children}
+      </span>
+      {loading ? (
+        <span className="pointer-events-none absolute inset-0 inline-flex items-center justify-center">
+          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+        </span>
+      ) : null}
     </button>
   );
 }

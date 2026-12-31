@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 
 /** Hero editorial: foto besar hijau gelap + headline Playfair. */
@@ -43,7 +42,7 @@ export function Hero() {
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <a href="/katalog" className="landing-btn landing-btn-solid">
-              Jelajahi Rekomendasi Menu <ArrowRight className="size-4" aria-hidden="true" />
+              Jelajahi Rekomendasi Menu
             </a>
             <a href="#tentang" className="landing-btn landing-btn-outline">
               Pelajari NutriVillage AI

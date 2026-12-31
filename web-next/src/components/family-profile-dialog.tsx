@@ -38,7 +38,7 @@ export function FamilyProfileDialog({
               <p className="mt-0.5 text-lg font-bold">{profile.members.length} orang</p>
             </div>
             <div className="rounded-xl bg-stone-50 p-3 dark:bg-stone-800/60">
-              <p className="text-[11px] font-medium text-stone-400">Budget harian</p>
+              <p className="text-[11px] font-medium text-stone-400">Anggaran harian</p>
               <p className="mt-0.5 text-lg font-bold">{formatRupiah(profile.dailyBudget)}</p>
             </div>
             <div className="rounded-xl bg-stone-50 p-3 dark:bg-stone-800/60">

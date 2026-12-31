@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ROLE_COOKIE, SESSION_COOKIE } from "@/lib/constants";
+import { CSRF_COOKIE, ROLE_COOKIE, SESSION_COOKIE } from "@/lib/constants";
 import { backendLogout } from "@/server/backend-api";
 import { getSessionToken } from "@/server/auth";
 
@@ -22,7 +22,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   const response = NextResponse.json({ ok: true });
-  for (const name of [SESSION_COOKIE, ROLE_COOKIE]) {
+  for (const name of [SESSION_COOKIE, ROLE_COOKIE, CSRF_COOKIE]) {
     response.cookies.set({
       name,
       value: "",

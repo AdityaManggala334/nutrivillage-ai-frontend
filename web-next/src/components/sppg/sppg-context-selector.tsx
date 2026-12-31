@@ -94,7 +94,7 @@ export function SppgContextSelector() {
     return (
       <EmptyState
         title="Belum ada data sekolah"
-        description="Tambahkan sekolah yang Anda kelola beserta jumlah siswa per jenjang sebelum menyusun menu, atau gunakan input manual di Explore."
+        description="Tambahkan sekolah yang Anda kelola beserta jumlah siswa per jenjang sebelum menyusun menu, atau gunakan isian manual di Jelajahi."
         action={<ButtonLink href="/sppg/schools">Kelola Data Sekolah</ButtonLink>}
       />
     );

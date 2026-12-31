@@ -42,7 +42,7 @@ export function DietaryPreferences({
       <div>
         {hideHeading ? null : (
           <h3 id="dietary-heading" className="text-sm font-semibold text-stone-800 dark:text-stone-100">
-            Dietary preferences
+            Preferensi Makanan
           </h3>
         )}
         <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">

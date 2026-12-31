@@ -15,7 +15,7 @@ export default function HistoryPage() {
       <SectionHeading
         eyebrow="Arsip Menu"
         title="Riwayat Rekomendasi"
-        description="Semua menu yang Anda simpan dari Explore dan Meal Planner tersimpan di sini. Gunakan filter dan pencarian untuk menemukan kembali."
+        description="Semua menu yang Anda simpan dari Jelajahi dan Perencana Makan tersimpan di sini. Gunakan filter dan pencarian untuk menemukan kembali."
       />
       <HistoryList />
     </div>

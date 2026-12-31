@@ -6,11 +6,14 @@ import { apiDelete, apiGet, apiSend } from "@/lib/api-client";
 import { queryKeys } from "@/lib/query-keys";
 import {
   DayOfWeekSchema,
+  MealPlanApplyResultSchema,
   MealPlanEntrySchema,
   MealPlanSchema,
   MealSlotSchema,
+  RecommendationGoalSchema,
   ShoppingListSchema,
   SppgComponentSchema,
+  WeeklyMealPlanSchema,
 } from "@/schemas/domain";
 
 const RemoveResultSchema = z.object({ entryId: z.string() });
@@ -25,9 +28,25 @@ export const AssignMealInputSchema = z.object({
   schoolId: z.string().min(1).nullish(),
   groupId: z.string().min(1).nullish(),
   component: SppgComponentSchema.nullish(),
+  /** Tambah hidangan ke paket slot yang sudah berisi (keluarga). */
+  append: z.boolean().optional(),
+  /** Ganti satu hidangan di dalam paket tanpa menghapus lainnya. */
+  replaceEntryId: z.string().min(1).nullish(),
 });
 
 export type AssignMealInput = z.infer<typeof AssignMealInputSchema>;
+
+export const GenerateMealPlanInputSchema = z.object({
+  weekId: z.string().min(1),
+  scope: z.enum(["keluarga", "sppg"]),
+  goal: RecommendationGoalSchema.optional(),
+  schoolId: z.string().min(1).nullish(),
+  groupId: z.string().min(1).nullish(),
+  budgetPerPortion: z.number().positive().nullish(),
+  mode: z.enum(["replace", "fill_empty"]).optional(),
+});
+
+export type GenerateMealPlanInput = z.infer<typeof GenerateMealPlanInputSchema>;
 
 export const CopyMealDayInputSchema = z.object({
   weekId: z.string().min(1),
@@ -91,6 +110,37 @@ export function useCopyMealDayMutation(weekId: string) {
         "POST",
         CopyMealDayInputSchema.parse(input),
         z.array(MealPlanEntrySchema),
+      ),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.mealPlans.all });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.shoppingList.byWeek(weekId) });
+    },
+  });
+}
+
+/** Pratinjau rencana pekan otomatis; tidak mengubah jadwal. */
+export function useGenerateMealPlanMutation() {
+  return useMutation({
+    mutationFn: (input: GenerateMealPlanInput) =>
+      apiSend(
+        "/api/meal-plans/generate",
+        "POST",
+        GenerateMealPlanInputSchema.parse(input),
+        WeeklyMealPlanSchema,
+      ),
+  });
+}
+
+/** Terapkan rencana pekan otomatis ke jadwal (ganti semua / isi kosong). */
+export function useApplyMealPlanMutation(weekId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: GenerateMealPlanInput) =>
+      apiSend(
+        "/api/meal-plans/apply",
+        "POST",
+        GenerateMealPlanInputSchema.parse(input),
+        MealPlanApplyResultSchema,
       ),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.mealPlans.all });

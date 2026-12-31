@@ -184,7 +184,7 @@ function UserDialog({ open, onOpenChange, user }: UserDialogProps) {
           <DialogDescription>
             {isEdit
               ? "Perbarui nama, peran, status, atau data petugas SPPG."
-              : "Buat akun baru. Pengguna akan masuk sendiri lewat halaman login."}
+              : "Buat akun baru. Pengguna akan masuk sendiri lewat halaman masuk."}
           </DialogDescription>
         </DialogHeader>
 
@@ -216,7 +216,7 @@ function UserDialog({ open, onOpenChange, user }: UserDialogProps) {
 
           {!isEdit ? (
             <div className="space-y-1.5">
-              <Label htmlFor="au-password">Password</Label>
+              <Label htmlFor="au-password">Kata Sandi</Label>
               <Input
                 id="au-password"
                 type="password"

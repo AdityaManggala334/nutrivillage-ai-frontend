@@ -8,7 +8,7 @@ import type { ScraperLog } from "@/schemas/admin";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Monitoring Scraper",
+  title: "Pemantauan Pengambil Harga",
   robots: { index: false, follow: false },
 };
 
@@ -20,15 +20,15 @@ export default async function AdminMonitoringPage() {
   try {
     logs = await listScraperLogsForSession();
   } catch (error) {
-    loadError = error instanceof Error ? error.message : "Gagal memuat log scraper.";
+    loadError = error instanceof Error ? error.message : "Gagal memuat log pengambil harga.";
   }
 
   if (loadError) {
     return (
       <div>
         <AdminPageHeader
-          title="Monitoring Scraper"
-          description="Status dan log kegagalan scraper harga pangan."
+          title="Pemantauan Pengambil Harga"
+          description="Status dan log kegagalan pengambil harga pangan."
         />
         <EmptyState
           title="Log tidak dapat dimuat"
@@ -43,17 +43,17 @@ export default async function AdminMonitoringPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Monitoring Scraper"
+        title="Pemantauan Pengambil Harga"
         description={
           logs.length === 0
-            ? "Belum ada eksekusi scraper yang tercatat."
+            ? "Belum ada eksekusi pengambil harga yang tercatat."
             : `Total ${logs.length} eksekusi terakhir, ${failures} di antaranya gagal.`
         }
       />
       {logs.length === 0 ? (
         <EmptyState
-          title="Belum ada log scraper"
-          description="Log akan tercatat otomatis setiap kali scraper harga pangan dijalankan."
+          title="Belum ada log pengambil harga"
+          description="Log akan tercatat otomatis setiap kali pengambil harga pangan dijalankan."
         />
       ) : (
         <AdminTable headers={["Waktu", "Status", "Sumber", "Pesan", "Item Terambil"]}>

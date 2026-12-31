@@ -58,7 +58,7 @@ const mapIssues = (issues: ReadonlyArray<{ path: PropertyKey[]; message: string 
   return errors;
 };
 
-/** Onboarding Petugas SPPG: pengenalan + input data sekolah & jumlah siswa. */
+/** Pengenalan Petugas SPPG: pengenalan + input data sekolah & jumlah siswa. */
 export function SppgOnboarding() {
   const router = useRouter();
   const schoolsQuery = useSchools();
@@ -73,7 +73,7 @@ export function SppgOnboarding() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [cekSelesai, setCekSelesai] = useState(false);
 
-  // Sudah onboarding / sudah punya sekolah → langsung ke dashboard SPPG.
+  // Sudah melewati pengenalan / sudah punya sekolah → langsung ke dashboard SPPG.
   useEffect(() => {
     if (hasOnboardedCookie()) {
       router.replace("/sppg");
@@ -91,7 +91,7 @@ export function SppgOnboarding() {
     return (
       <section aria-labelledby="sppg-onboarding-title" className="mx-auto w-full max-w-2xl py-10">
         <h1 id="sppg-onboarding-title" className="sr-only">
-          Onboarding Petugas SPPG
+          Pengenalan Petugas SPPG
         </h1>
         <GlassCard tone="strong" className="mt-6 flex items-center justify-center gap-2 p-8 text-sm text-stone-500">
           <span className="size-4 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" aria-hidden="true" />
@@ -144,7 +144,7 @@ export function SppgOnboarding() {
   return (
     <section aria-labelledby="sppg-onboarding-title" className="mx-auto w-full max-w-2xl py-10">
       <h1 id="sppg-onboarding-title" className="sr-only">
-        Onboarding Petugas SPPG
+        Pengenalan Petugas SPPG
       </h1>
 
       <ol className="flex items-center justify-center gap-2" aria-label="Progres onboarding">

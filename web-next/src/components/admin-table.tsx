@@ -154,7 +154,7 @@ export type AdminStatus =
   | "verified";
 
 const STATUS_MAP: Record<AdminStatus, { tone: "harvest" | "brand" | "danger"; label: string }> = {
-  pending: { tone: "harvest", label: "Pending" },
+  pending: { tone: "harvest", label: "Menunggu" },
   approved: { tone: "brand", label: "Disetujui" },
   rejected: { tone: "danger", label: "Ditolak" },
   verified: { tone: "brand", label: "Terverifikasi" },

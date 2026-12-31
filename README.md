@@ -10,7 +10,7 @@ Repository ini memuat kode aplikasi, dataset final, dokumentasi stage, dan salin
 | `DatasetV2/NutriVillage_AI_Dataset_FINAL/` | Dataset final kanonik (CSV + README) |
 | `Dokument/` | Laporan seluruh stage, termasuk `IMPLEMENTATION_5B323_*`, `IMPLEMENTATION_5B324_*`, dan `GITHUB_RELEASE/` |
 | `Dokument/GITHUB_RELEASE/database_backup/` | Backup database development **sanitized** + SHA256 + metadata + daftar tabel |
-| `src/`, `SETUP.md` | Aplikasi Vite lama yang masih dipertahankan; bukan aplikasi utama |
+| `SETUP.md` | Cara menjalankan frontend |
 
 Catatan: backup database mentah (mengandung data pengguna uji) **tidak** diunggah ke repository; backup mentah disimpan lokal dan tercatat di laporan release.
 
@@ -42,7 +42,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Buka `http://127.0.0.1:3000`. Akun demo yang didokumentasikan: `keluarga@nutrivillage.id` / `nutrivillage`, `sppg@nutrivillage.id` / `sppg12345`, `admin@nutrivillage.id` / `admin12345`.
+Buka `http://127.0.0.1:3000`. Tidak ada akun demo yang di-seed; daftar lewat halaman registrasi atau buat admin awal lewat env `BOOTSTRAP_ADMIN_*` di backend.
 
 ## Validasi
 

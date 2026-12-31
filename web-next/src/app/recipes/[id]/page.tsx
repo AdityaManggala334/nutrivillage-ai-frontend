@@ -50,7 +50,7 @@ export default async function RecipeDetailPage({ params }: RecipePageProps) {
           href="/explore"
           className="text-sm font-medium text-brand-700 hover:underline dark:text-brand-300"
         >
-          Explore Menu
+          Jelajahi Menu
         </Link>
       </header>
 

@@ -55,6 +55,7 @@ function toSchool(school: BackendSchool): School {
     address: school.address,
     region: school.region,
     isActive: school.is_active,
+    includeSaturday: school.include_saturday ?? false,
     officerName: school.officer_name ?? null,
     groups: (school.groups ?? []).map(toGroup),
     createdAt: school.created_at,
@@ -68,6 +69,7 @@ export interface SchoolInput {
   readonly address?: string;
   readonly region: string;
   readonly isActive?: boolean;
+  readonly includeSaturday?: boolean;
 }
 
 export interface GroupInput {
@@ -91,6 +93,7 @@ export async function createSchoolForSession(input: SchoolInput): Promise<School
     address: input.address,
     region: input.region,
     is_active: input.isActive,
+    include_saturday: input.includeSaturday,
   });
   return toSchool(school);
 }
@@ -106,6 +109,7 @@ export async function updateSchoolForSession(
     address: input.address,
     region: input.region,
     is_active: input.isActive,
+    include_saturday: input.includeSaturday,
   });
   return toSchool(school);
 }

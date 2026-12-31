@@ -26,7 +26,7 @@ export default function RecipeError({ error, reset }: RecipeErrorProps) {
               Coba lagi
             </Button>
             <ButtonLink intent="secondary" href="/explore">
-              Kembali ke Explore
+              Kembali ke Jelajahi
             </ButtonLink>
           </div>
         }

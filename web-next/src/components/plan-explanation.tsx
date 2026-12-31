@@ -3,18 +3,20 @@ import { useMutation } from "@tanstack/react-query";
 import {
   BarChart3,
   BicepsFlexed,
-  Check,
   Cookie,
-  Info,
   Loader2,
   Moon,
+  RefreshCw,
   Sparkles,
   Sun,
   Sunrise,
-  TriangleAlert,
   Zap,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import {
+  PemenuhanBar,
+  statusPemenuhan,
+} from "@/components/explore/gizi-bar";
 import { cn } from "@/lib/utils";
 import type { MealPlan } from "@/schemas/meal-plan";
 
@@ -67,92 +69,6 @@ function infoWaktu(slot: string | null | undefined, label: string) {
   };
 }
 
-function statusPemenuhan(
-  energyPct: number | null,
-  proteinPct: number | null,
-): { readonly label: string; readonly tone: "ideal" | "kurang" | "lebih" | "kosong"; readonly icon: typeof Check } {
-  if (energyPct === null && proteinPct === null) {
-    return { label: "Data belum lengkap", tone: "kosong", icon: Info };
-  }
-  const energiKurang = energyPct !== null && energyPct < 80;
-  const proteinKurang = proteinPct !== null && proteinPct < 80;
-  const energiLebih = energyPct !== null && energyPct > 160;
-  const proteinLebih = proteinPct !== null && proteinPct > 160;
-  if (!energiKurang && !proteinKurang && !energiLebih && !proteinLebih) {
-    const bagian = [
-      energyPct !== null ? `${Math.round(energyPct)}%` : null,
-      proteinPct !== null ? `${Math.round(proteinPct)}%` : null,
-    ].filter(Boolean);
-    return { label: `Ideal (${bagian.join(" · ")})`, tone: "ideal", icon: Check };
-  }
-  if (energiKurang && proteinKurang) {
-    return { label: "Energi & protein kurang", tone: "kurang", icon: TriangleAlert };
-  }
-  if (energiKurang) return { label: "Energi Kurang", tone: "kurang", icon: TriangleAlert };
-  if (proteinKurang) return { label: "Protein Kurang", tone: "kurang", icon: TriangleAlert };
-  if (energiLebih && proteinLebih) {
-    return { label: "Energi & protein berlebih", tone: "lebih", icon: TriangleAlert };
-  }
-  if (energiLebih) return { label: "Energi Berlebih", tone: "lebih", icon: TriangleAlert };
-  return { label: "Protein Berlebih", tone: "lebih", icon: TriangleAlert };
-}
-
-function PemenuhanBar({
-  label,
-  pct,
-  icon: Icon,
-}: {
-  readonly label: string;
-  readonly pct: number;
-  readonly icon: typeof Zap;
-}) {
-  const skala = Math.max(0, Math.min(pct, 200));
-  const lebar = (skala / 200) * 100;
-  const kurang = pct < 80;
-  const lebih = pct > 160;
-  const isi = kurang
-    ? "from-red-400 to-red-500"
-    : lebih
-      ? "from-amber-400 to-amber-500"
-      : "from-emerald-400 to-emerald-500";
-  const titik = kurang ? "bg-red-500" : lebih ? "bg-amber-500" : "bg-emerald-500";
-  const teks = kurang ? "text-red-600 dark:text-red-400" : lebih ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400";
-  const keterangan = kurang ? " (Kurang)" : lebih ? " (Lebih)" : "";
-  return (
-    <div>
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-200">
-          <Icon
-            className={cn(
-              "size-3.5 shrink-0",
-              kurang ? "text-red-500" : lebih ? "text-amber-500" : "text-emerald-500",
-            )}
-            aria-hidden="true"
-          />
-          {label}
-        </span>
-        <span className={cn("font-semibold tabular-nums", teks)}>
-          {Math.round(pct)}%{keterangan}
-        </span>
-      </div>
-      <div className="relative mt-2 h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800">
-        <div
-          className={cn("absolute inset-y-0 left-0 rounded-full bg-gradient-to-r", isi)}
-          style={{ width: `${lebar}%` }}
-        />
-        <span
-          aria-hidden="true"
-          className={cn(
-            "absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm dark:border-slate-900",
-            titik,
-          )}
-          style={{ left: `${Math.max(0, Math.min(lebar, 100))}%` }}
-        />
-      </div>
-    </div>
-  );
-}
-
 /** FR-03: narasi AI + diagram pemenuhan nutrisi di bawah hasil generate. */
 export function PlanExplanation({ plan }: { readonly plan: MealPlan }) {
   const [teks, setTeks] = useState<string | null>(null);
@@ -198,25 +114,56 @@ export function PlanExplanation({ plan }: { readonly plan: MealPlan }) {
     },
   });
 
-  // Narasi otomatis dipanggil sekali setiap paket baru muncul.
+  // Narasi otomatis dipanggil ulang saat isi paket atau konteks anggaran berubah.
+  const planKey = JSON.stringify({
+    meals: plan.meals.map((meal) => [meal.slot, meal.label, meal.items.map((item) => item.name)]),
+    cost: plan.totalDailyCost,
+    budget: plan.dailyBudget,
+    energy: plan.ringkasanNutrisiHarian?.energyPct ?? null,
+    protein: plan.ringkasanNutrisiHarian?.proteinPct ?? null,
+    quality: plan.ringkasanNutrisiHarian?.quality ?? null,
+  });
   useEffect(() => {
     if (plan.status === "ok") mutasi.mutate();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plan.totalDailyCost, plan.meals.length]);
+  }, [planKey]);
 
   return (
     <div className="glass rounded-2xl p-5">
-      <p className="flex items-center gap-1.5 text-sm font-semibold text-stone-800 dark:text-stone-100">
-        <Sparkles className="size-4 text-brand-600" aria-hidden="true" /> Penjelasan Paket Makan
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-stone-800 dark:text-stone-100">
+          <Sparkles className="size-4 text-brand-600" aria-hidden="true" /> Penjelasan Paket Makan
+        </p>
+        <button
+          type="button"
+          onClick={() => mutasi.mutate()}
+          disabled={mutasi.isPending}
+          className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 hover:underline disabled:opacity-50 dark:text-brand-300"
+        >
+          <RefreshCw
+            className={cn("size-3.5", mutasi.isPending && "animate-spin")}
+            aria-hidden="true"
+          />
+          Segarkan
+        </button>
+      </div>
       {mutasi.isPending ? (
         <p className="mt-3 flex items-center gap-2 text-xs text-stone-500">
           <Loader2 className="size-4 animate-spin" aria-hidden="true" /> Menyusun penjelasan&hellip;
         </p>
       ) : mutasi.isError ? (
-        <p className="mt-3 text-xs text-red-600 dark:text-red-400">
-          {mutasi.error instanceof Error ? mutasi.error.message : "Narasi gagal dimuat."}
-        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <p className="text-xs text-red-600 dark:text-red-400">
+            {mutasi.error instanceof Error ? mutasi.error.message : "Narasi gagal dimuat."}
+          </p>
+          <button
+            type="button"
+            onClick={() => mutasi.mutate()}
+            className="text-xs font-semibold text-brand-700 underline underline-offset-2 dark:text-brand-300"
+          >
+            Coba lagi
+          </button>
+        </div>
       ) : teks ? (
         <div>
           <p className="mt-2 text-sm leading-relaxed text-stone-700 dark:text-stone-200">{teks}</p>
@@ -316,16 +263,6 @@ export function PlanExplanation({ plan }: { readonly plan: MealPlan }) {
             );
           })}
         </div>
-        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-sky-100 bg-sky-50/70 px-3 py-2 text-[11px] text-slate-600 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-slate-300">
-          <span className="inline-flex items-center gap-1.5">
-            <Info className="size-3.5 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-            Hijau = 80&ndash;160% target (ideal)
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-red-500" aria-hidden="true" />
-            Kuning/Merah = di luar rentang
-          </span>
-        </p>
       </div>
     </div>
   );

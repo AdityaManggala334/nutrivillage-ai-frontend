@@ -43,6 +43,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       address: parsed.data.address || undefined,
       region: parsed.data.region,
       isActive: parsed.data.isActive,
+      includeSaturday: parsed.data.includeSaturday,
     });
 
     for (const group of parsed.data.groups ?? []) {

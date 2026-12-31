@@ -305,6 +305,43 @@ export const MealPlanSchema = z.object({
 export type MealPlanEntry = z.infer<typeof MealPlanEntrySchema>;
 export type MealPlan = z.infer<typeof MealPlanSchema>;
 
+/** Pratinjau rencana pekan otomatis (keluarga atau SPPG). */
+export const GeneratedMealItemSchema = z.object({
+  recipeId: z.number().int().positive(),
+  slot: MealSlotSchema,
+  component: SppgComponentSchema.nullable(),
+});
+
+export const GeneratedMealDaySchema = z.object({
+  day: DayOfWeekSchema,
+  items: z.array(GeneratedMealItemSchema),
+  costPerDay: z.number().nonnegative(),
+  costPerPortion: z.number().nonnegative().nullable(),
+});
+
+export const WeeklyMealPlanSchema = z.object({
+  status: z.enum(["ok", "infeasible"]),
+  weekId: z.string().min(1),
+  scope: z.enum(["keluarga", "sppg"]),
+  goal: z.string().nullable(),
+  days: z.array(GeneratedMealDaySchema),
+  warnings: z.array(z.string()),
+  reason: z.string().nullable(),
+  suggestion: z.string().nullable(),
+  minimumBudget: z.number().nonnegative().nullable(),
+  totalCost: z.number().nonnegative(),
+  dailyBudget: z.number().nonnegative().nullable(),
+  budgetPerPortion: z.number().nonnegative().nullable(),
+});
+
+export const MealPlanApplyResultSchema = z.object({
+  saved: z.number().int().nonnegative(),
+});
+
+export type GeneratedMealItem = z.infer<typeof GeneratedMealItemSchema>;
+export type GeneratedMealDay = z.infer<typeof GeneratedMealDaySchema>;
+export type WeeklyMealPlan = z.infer<typeof WeeklyMealPlanSchema>;
+
 /* ------------------------------------------------------------------ */
 /* Shopping List (FR-15, FR-29)                                        */
 /* ------------------------------------------------------------------ */
@@ -315,6 +352,8 @@ export const ShoppingItemSchema = z.object({
   quantity: z.number().positive(),
   unit: z.string().min(1),
   estimatedPrice: z.number().nonnegative(),
+  /** False = harga belum tersedia; estimatedPrice 0 bukan berarti gratis. */
+  priceAvailable: z.boolean().default(true),
   checked: z.boolean(),
 });
 
@@ -325,6 +364,9 @@ export const ShoppingListSchema = z.object({
   /** FR-17: catatan tambahan opsional pada daftar belanja. */
   note: z.string(),
   totalEstimatedCost: z.number().nonnegative(),
+  totalCheckedCost: z.number().nonnegative().default(0),
+  totalRemainingCost: z.number().nonnegative().default(0),
+  unpricedCount: z.number().int().nonnegative().default(0),
   generatedAt: z.string().min(1),
 });
 

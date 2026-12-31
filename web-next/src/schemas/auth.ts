@@ -13,7 +13,7 @@ import { isValidPhone } from "./account";
 
 export const LoginSchema = z.object({
   email: z.email("Format email tidak valid"),
-  password: z.string().min(8, "Password minimal 8 karakter"),
+  password: z.string().min(8, "Kata sandi minimal 8 karakter"),
 });
 
 /** Peran yang boleh dipilih sendiri saat registrasi publik. */
@@ -44,10 +44,10 @@ export const RegisterSchema = z
     email: z.email("Format email tidak valid"),
     password: z
       .string()
-      .min(8, "Password minimal 8 karakter")
-      .regex(/[A-Za-z]/, "Password harus memuat huruf")
-      .regex(/[0-9]/, "Password harus memuat angka"),
-    confirmPassword: z.string().min(1, "Konfirmasi password wajib diisi"),
+      .min(8, "Kata sandi minimal 8 karakter")
+      .regex(/[A-Za-z]/, "Kata sandi harus memuat huruf")
+      .regex(/[0-9]/, "Kata sandi harus memuat angka"),
+    confirmPassword: z.string().min(1, "Konfirmasi kata sandi wajib diisi"),
     role: RegistrableRoleSchema.default("user"),
     /** Opsional untuk pengguna pribadi, wajib untuk petugas SPPG. */
     phone: z
@@ -59,7 +59,7 @@ export const RegisterSchema = z
     acceptTerms: z.boolean().refine((value) => value, "Anda harus menyetujui Syarat & Ketentuan"),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Konfirmasi password tidak sama",
+    message: "Konfirmasi kata sandi tidak sama",
     path: ["confirmPassword"],
   })
   .superRefine((data, ctx) => {
@@ -131,6 +131,8 @@ export const UserSchema = z.object({
 export const AuthSessionSchema = z.object({
   user: UserSchema,
   token: z.string().min(1),
+  // Token CSRF dari backend; web menyimpannya di cookie nv_csrf.
+  csrf_token: z.string().nullable().optional(),
 });
 
 export type UserRole = z.infer<typeof UserRoleSchema>;

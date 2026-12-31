@@ -2,7 +2,7 @@ import "server-only";
 
 import { NextResponse } from "next/server";
 import type { z } from "zod";
-import { ROLE_COOKIE, SESSION_COOKIE } from "@/lib/constants";
+import { CSRF_COOKIE, ROLE_COOKIE, SESSION_COOKIE } from "@/lib/constants";
 import { BackendError } from "@/server/backend-api";
 
 export function jsonError(message: string, status: number): NextResponse {
@@ -30,18 +30,26 @@ export function backendErrorResponse(error: unknown): NextResponse {
 /** Menulis cookie sesi + role (RBAC) pada respons autentikasi. */
 export function setSessionCookies(
   response: NextResponse,
-  session: { readonly token: string; readonly user: { readonly role: string } },
+  session: {
+    readonly token: string;
+    readonly user: { readonly role: string };
+    readonly csrf_token?: string | null;
+  },
   maxAgeSeconds: number,
 ): NextResponse {
-  const cookies: ReadonlyArray<readonly [string, string]> = [
-    [SESSION_COOKIE, session.token],
-    [ROLE_COOKIE, session.user.role],
+  const cookies: ReadonlyArray<readonly [string, string, boolean]> = [
+    [SESSION_COOKIE, session.token, true],
+    [ROLE_COOKIE, session.user.role, true],
+    // Token CSRF harus terbaca JavaScript klien supaya bisa dikirim di header
+    // X-CSRF-Token; nilainya bukan rahasia sesi (hanya pembanding header).
+    [CSRF_COOKIE, session.csrf_token ?? "", false],
   ];
-  for (const [name, value] of cookies) {
+  for (const [name, value, httpOnly] of cookies) {
+    if (!value) continue;
     response.cookies.set({
       name,
       value,
-      httpOnly: true,
+      httpOnly,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
       path: "/",

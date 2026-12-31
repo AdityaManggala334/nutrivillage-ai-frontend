@@ -64,6 +64,7 @@ export async function PATCH(request: Request, context: RouteContext): Promise<Ne
       address: parsed.data.address,
       region: parsed.data.region,
       isActive: parsed.data.isActive,
+      includeSaturday: parsed.data.includeSaturday,
     });
 
     if (parsed.data.groups) {

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { cookies } from "next/headers";
+
 import {
   AuthSessionSchema,
   UserSchema,
@@ -53,6 +55,7 @@ interface BackendUser {
 interface BackendAuthSession {
   readonly user: BackendUser;
   readonly token: string;
+  readonly csrf_token?: string | null;
 }
 
 // 429 ikut diulang: Render berada di belakang Cloudflare, yang membalas 429
@@ -129,10 +132,18 @@ export async function backendFetch<T>(
   timeoutMs: number = TOTAL_BUDGET_MS,
 ): Promise<T> {
   const isForm = typeof FormData !== "undefined" && init.body instanceof FormData;
+  // Teruskan token CSRF (cookie non-HttpOnly nv_csrf) ke backend untuk request mutasi.
+  let csrf = "";
+  try {
+    csrf = (await cookies()).get("nv_csrf")?.value ?? "";
+  } catch {
+    csrf = "";
+  }
   const headers: Record<string, string> = {
     Accept: "application/json",
     ...(init.body && !isForm ? { "Content-Type": "application/json" } : {}),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(csrf ? { "X-CSRF-Token": csrf } : {}),
   };
 
   let response: Response;
@@ -207,6 +218,7 @@ function toSession(payload: BackendAuthSession): AuthSession {
   return AuthSessionSchema.parse({
     user: toUser(payload.user),
     token: payload.token,
+    csrf_token: payload.csrf_token ?? null,
   });
 }
 
@@ -299,6 +311,15 @@ export async function backendLogin(input: {
   return toSession(payload);
 }
 
+/** Login/daftar dengan Google ID token (diverifikasi ulang oleh backend). */
+export async function backendGoogleLogin(idToken: string): Promise<AuthSession> {
+  const payload = await backendFetch<BackendAuthSession>("/auth/google", {
+    method: "POST",
+    body: JSON.stringify({ id_token: idToken }),
+  });
+  return toSession(payload);
+}
+
 /**
  * Cabut sesi di backend saat logout.
  *
@@ -350,6 +371,7 @@ export interface BackendSchool {
   readonly address: string | null;
   readonly region: string;
   readonly is_active: boolean;
+  readonly include_saturday?: boolean;
   readonly groups: BackendBeneficiaryGroup[];
   readonly officer_name?: string | null;
   readonly created_at: string;
@@ -362,6 +384,7 @@ export interface BackendSchoolInput {
   readonly address?: string;
   readonly region: string;
   readonly is_active?: boolean;
+  readonly include_saturday?: boolean;
 }
 
 export interface BackendGroupInput {
@@ -1313,10 +1336,72 @@ export async function backendAssignMealPlan(
     readonly school_id?: number | null;
     readonly group_id?: number | null;
     readonly mbg_slot?: string | null;
+    readonly append?: boolean;
+    readonly replace_entry_id?: number | null;
   },
 ): Promise<BackendMealPlanEntry> {
   return backendFetch<BackendMealPlanEntry>(
     "/meal-plans",
+    { method: "POST", body: JSON.stringify(input) },
+    token,
+  );
+}
+
+export interface BackendGeneratedMealItem {
+  readonly recipe_id: number;
+  readonly slot: string;
+  readonly component: string | null;
+}
+
+export interface BackendGeneratedMealDay {
+  readonly day: string;
+  readonly items: BackendGeneratedMealItem[];
+  readonly cost_per_day: number;
+  readonly cost_per_portion: number | null;
+}
+
+export interface BackendWeeklyMealPlan {
+  readonly status: "ok" | "infeasible";
+  readonly week_id: string;
+  readonly scope: "keluarga" | "sppg";
+  readonly goal: string | null;
+  readonly days: BackendGeneratedMealDay[];
+  readonly warnings: string[];
+  readonly reason: string | null;
+  readonly suggestion: string | null;
+  readonly minimum_budget: number | null;
+  readonly total_cost: number;
+  readonly daily_budget: number | null;
+  readonly budget_per_portion: number | null;
+}
+
+export interface BackendGenerateMealPlanInput {
+  readonly week_id: string;
+  readonly scope: "keluarga" | "sppg";
+  readonly goal?: string;
+  readonly school_id?: number | null;
+  readonly group_id?: number | null;
+  readonly budget_per_portion?: number | null;
+  readonly mode?: "replace" | "fill_empty";
+}
+
+export async function backendGenerateMealPlan(
+  token: string,
+  input: BackendGenerateMealPlanInput,
+): Promise<BackendWeeklyMealPlan> {
+  return backendFetch<BackendWeeklyMealPlan>(
+    "/meal-plans/generate",
+    { method: "POST", body: JSON.stringify(input) },
+    token,
+  );
+}
+
+export async function backendApplyMealPlan(
+  token: string,
+  input: BackendGenerateMealPlanInput,
+): Promise<{ readonly saved: number }> {
+  return backendFetch<{ readonly saved: number }>(
+    "/meal-plans/apply",
     { method: "POST", body: JSON.stringify(input) },
     token,
   );
@@ -1356,6 +1441,7 @@ export interface BackendShoppingItem {
   readonly quantity: number;
   readonly unit: string;
   readonly estimated_price: number;
+  readonly price_available?: boolean;
   readonly checked: boolean;
 }
 
@@ -1364,6 +1450,9 @@ export interface BackendShoppingList {
   readonly title: string;
   readonly note: string | null;
   readonly total_estimated_cost: number;
+  readonly total_checked_cost?: number;
+  readonly total_remaining_cost?: number;
+  readonly unpriced_count?: number;
   readonly generated_at: string;
   readonly items: readonly BackendShoppingItem[];
 }

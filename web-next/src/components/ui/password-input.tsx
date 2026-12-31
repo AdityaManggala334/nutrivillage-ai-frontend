@@ -36,7 +36,7 @@ export function PasswordInput({ className, invalid = false, ...props }: Password
       <button
         type="button"
         onClick={() => setIsVisible((current) => !current)}
-        aria-label={isVisible ? "Sembunyikan password" : "Tampilkan password"}
+        aria-label={isVisible ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
         aria-pressed={isVisible}
         className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-stone-400 transition hover:text-stone-600 focus-visible:text-brand-600 focus-visible:outline-none dark:hover:text-stone-200"
       >

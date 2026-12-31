@@ -2,14 +2,21 @@ import "server-only";
 
 import { cookies } from "next/headers";
 import { SESSION_COOKIE } from "@/lib/constants";
-import type { MealPlan, MealPlanEntry, ShoppingList } from "@/schemas/domain";
+import type {
+  MealPlan,
+  MealPlanEntry,
+  ShoppingList,
+  WeeklyMealPlan,
+} from "@/schemas/domain";
 import { DayOfWeekSchema, MealSlotSchema, SppgComponentSchema } from "@/schemas/domain";
 import {
   BackendError,
+  backendApplyMealPlan,
   backendAssignMealPlan,
   backendCopyMealPlanDay,
   backendDeleteShoppingItem,
   backendAddManualShoppingItem,
+  backendGenerateMealPlan,
   backendGenerateShoppingList,
   backendGetShoppingList,
   backendListMealPlans,
@@ -17,6 +24,7 @@ import {
   backendRemoveMealPlan,
   type BackendMealPlanEntry,
   type BackendShoppingList,
+  type BackendWeeklyMealPlan,
   type MealPlanScope,
 } from "@/server/backend-api";
 import { getUserByToken } from "@/server/auth";
@@ -122,10 +130,16 @@ export async function assignMealPlanDb(input: {
   readonly schoolId?: string | null;
   readonly groupId?: string | null;
   readonly component?: MealPlanEntry["component"];
+  readonly append?: boolean;
+  readonly replaceEntryId?: string | null;
 }): Promise<MealPlanEntry> {
   const recipeId = Number(input.recipeId);
   if (!Number.isInteger(recipeId) || recipeId <= 0) {
     throw new BackendError("Resep tidak valid.", 400);
+  }
+  const replaceEntryId = input.replaceEntryId ? Number(input.replaceEntryId) : null;
+  if (replaceEntryId !== null && (!Number.isInteger(replaceEntryId) || replaceEntryId <= 0)) {
+    throw new BackendError("Jadwal tidak valid.", 400);
   }
 
   const token = await accountToken();
@@ -138,6 +152,8 @@ export async function assignMealPlanDb(input: {
     school_id: input.schoolId ? Number(input.schoolId) : null,
     group_id: input.groupId ? Number(input.groupId) : null,
     mbg_slot: input.component ?? null,
+    append: Boolean(input.append),
+    replace_entry_id: replaceEntryId,
   });
 
   const mapped = toMealPlanEntry(entry);
@@ -176,6 +192,87 @@ export async function removeMealPlanDb(entryId: string): Promise<{ entryId: stri
   return { entryId: String(removed.entry_id) };
 }
 
+export interface GenerateMealPlanDbInput {
+  readonly weekId: string;
+  readonly scope: "keluarga" | "sppg";
+  readonly goal?: string;
+  readonly schoolId?: string | null;
+  readonly groupId?: string | null;
+  readonly budgetPerPortion?: number | null;
+  readonly mode?: "replace" | "fill_empty";
+}
+
+function toBackendGenerateInput(input: GenerateMealPlanDbInput) {
+  return {
+    week_id: input.weekId,
+    scope: input.scope,
+    ...(input.goal ? { goal: input.goal } : {}),
+    school_id: input.schoolId ? Number(input.schoolId) : null,
+    group_id: input.groupId ? Number(input.groupId) : null,
+    budget_per_portion:
+      input.budgetPerPortion !== undefined && input.budgetPerPortion !== null
+        ? input.budgetPerPortion
+        : null,
+    ...(input.mode ? { mode: input.mode } : {}),
+  };
+}
+
+function toWeeklyMealPlan(raw: BackendWeeklyMealPlan): WeeklyMealPlan {
+  return {
+    status: raw.status,
+    weekId: raw.week_id,
+    scope: raw.scope,
+    goal: raw.goal ?? null,
+    days: (raw.days ?? []).map((day) => ({
+      day: DayOfWeekSchema.parse(day.day),
+      items: (day.items ?? []).map((item) => ({
+        recipeId: Number(item.recipe_id),
+        slot: MealSlotSchema.parse(item.slot),
+        component: item.component ? SppgComponentSchema.parse(item.component) : null,
+      })),
+      costPerDay: Number(day.cost_per_day ?? 0),
+      costPerPortion:
+        day.cost_per_portion === null || day.cost_per_portion === undefined
+          ? null
+          : Number(day.cost_per_portion),
+    })),
+    warnings: raw.warnings ?? [],
+    reason: raw.reason ?? null,
+    suggestion: raw.suggestion ?? null,
+    minimumBudget:
+      raw.minimum_budget === null || raw.minimum_budget === undefined
+        ? null
+        : Number(raw.minimum_budget),
+    totalCost: Number(raw.total_cost ?? 0),
+    dailyBudget:
+      raw.daily_budget === null || raw.daily_budget === undefined
+        ? null
+        : Number(raw.daily_budget),
+    budgetPerPortion:
+      raw.budget_per_portion === null || raw.budget_per_portion === undefined
+        ? null
+        : Number(raw.budget_per_portion),
+  };
+}
+
+/** Pratinjau rencana pekan otomatis; tidak menulis jadwal. */
+export async function generateMealPlanDb(
+  input: GenerateMealPlanDbInput,
+): Promise<WeeklyMealPlan> {
+  const token = await accountToken();
+  const raw = await backendGenerateMealPlan(token, toBackendGenerateInput(input));
+  return toWeeklyMealPlan(raw);
+}
+
+/** Terapkan rencana pekan otomatis secara transaksional di backend. */
+export async function applyMealPlanDb(
+  input: GenerateMealPlanDbInput,
+): Promise<{ saved: number }> {
+  const token = await accountToken();
+  const raw = await backendApplyMealPlan(token, toBackendGenerateInput(input));
+  return { saved: Number(raw.saved ?? 0) };
+}
+
 /* ------------------------------------------------------------------ */
 /* Daftar belanja                                                      */
 /* ------------------------------------------------------------------ */
@@ -188,6 +285,9 @@ export function emptyShoppingList(title: string): ShoppingList {
     items: [],
     note: "",
     totalEstimatedCost: 0,
+    totalCheckedCost: 0,
+    totalRemainingCost: 0,
+    unpricedCount: 0,
     generatedAt: new Date().toISOString(),
   };
 }
@@ -201,16 +301,37 @@ function toShoppingList(list: BackendShoppingList): ShoppingList {
       quantity: Number(item.quantity),
       unit: item.unit,
       estimatedPrice: Math.max(0, Number(item.estimated_price)),
+      priceAvailable: item.price_available ?? Number(item.estimated_price) > 0,
       checked: Boolean(item.checked),
     }))
     .filter((item) => item.quantity > 0);
+
+  const totalEstimatedCost =
+    typeof list.total_estimated_cost === "number"
+      ? list.total_estimated_cost
+      : items.reduce((total, item) => total + item.estimatedPrice, 0);
+  const totalCheckedCost =
+    typeof list.total_checked_cost === "number"
+      ? list.total_checked_cost
+      : items.filter((item) => item.checked).reduce((total, item) => total + item.estimatedPrice, 0);
+  const totalRemainingCost =
+    typeof list.total_remaining_cost === "number"
+      ? list.total_remaining_cost
+      : items.filter((item) => !item.checked).reduce((total, item) => total + item.estimatedPrice, 0);
+  const unpricedCount =
+    typeof list.unpriced_count === "number"
+      ? list.unpriced_count
+      : items.filter((item) => !item.priceAvailable).length;
 
   return {
     id: String(list.id || 0),
     title: list.title || "Daftar Belanja",
     items,
     note: list.note ?? "",
-    totalEstimatedCost: items.reduce((total, item) => total + item.estimatedPrice, 0),
+    totalEstimatedCost,
+    totalCheckedCost,
+    totalRemainingCost,
+    unpricedCount,
     generatedAt: Number.isNaN(generated.getTime()) ? new Date().toISOString() : generated.toISOString(),
   };
 }

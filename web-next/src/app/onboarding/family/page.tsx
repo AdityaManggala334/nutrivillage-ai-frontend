@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Data Keluarga",
   description:
-    "Isi data keluarga (anggota, usia, budget, alergi) sebagai dasar rekomendasi menu NutriVillage AI.",
+    "Isi data keluarga (anggota, usia, anggaran, alergi) sebagai dasar rekomendasi menu NutriVillage AI.",
   robots: { index: false, follow: false },
 };
 

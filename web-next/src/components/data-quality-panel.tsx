@@ -76,7 +76,7 @@ export function DataQualityPanel({ ingredients }: DataQualityPanelProps) {
         <span>Label harga:</span>
         <StatusBadge status="MADIUN_LOCAL" />
         <StatusBadge status="PROXY_JAWA_TIMUR" />
-        <span>Harga proxy adalah perkiraan regional, bukan harga aktual Madiun; hanya harga approved yang ditampilkan.</span>
+        <span>Harga proxy adalah perkiraan regional, bukan harga aktual Madiun; hanya harga yang disetujui yang ditampilkan.</span>
       </div>
 
       <div className="flex flex-wrap gap-2" aria-label="Arti label status kualitas">
@@ -284,7 +284,7 @@ export function DataQualityPanel({ ingredients }: DataQualityPanelProps) {
                       </div>
                     ) : (
                       <p className="rounded-lg border border-dashed border-stone-200 p-3 text-xs text-stone-500 dark:border-stone-700">
-                        Harga approved belum tersedia untuk bahan ini. Nilai tidak ditampilkan sebagai nol.
+                        Harga yang disetujui belum tersedia untuk bahan ini. Nilai tidak ditampilkan sebagai nol.
                       </p>
                     )}
                   </section>
@@ -310,7 +310,7 @@ export function DataQualityPanel({ ingredients }: DataQualityPanelProps) {
                             <dl className="grid gap-2 sm:grid-cols-2">
                               <Field label="Status verifikasi">{labelKualitasStatus(ev.status_verifikasi)}</Field>
                               <Field label="Kualitas bukti">{labelKualitasStatus(ev.quality_status)}</Field>
-                              <Field label="Cross-contact">{labelKualitasStatus(ev.cross_contact_status)}</Field>
+                              <Field label="Kontak silang">{labelKualitasStatus(ev.cross_contact_status)}</Field>
                               <Field label="Tidak dijamin bebas alergen">{teksAtauBelumTersedia(ev.not_guaranteed_free)}</Field>
                               <Field label="Sumber">{teksAtauBelumTersedia(ev.source)}</Field>
                               <Field label="Kemungkinan alergen">{teksAtauBelumTersedia(ev.possible_allergens)}</Field>
@@ -329,7 +329,7 @@ export function DataQualityPanel({ ingredients }: DataQualityPanelProps) {
                       </p>
                     )}
                     <p className="text-[11px] leading-relaxed text-stone-500 dark:text-stone-400">
-                      Cross-contact UNKNOWN dan not_guaranteed_free tidak boleh dibaca sebagai jaminan bebas alergen.
+                      Status kontak silang tidak diketahui dan tidak dijamin bebas alergen tidak boleh dibaca sebagai jaminan bebas alergen.
                     </p>
                   </section>
 

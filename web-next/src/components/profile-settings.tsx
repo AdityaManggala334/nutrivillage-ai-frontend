@@ -139,6 +139,7 @@ export function ProfileSettings() {
   const [pwdErrors, setPwdErrors] = useState<Record<string, string>>({});
   const [pwdError, setPwdError] = useState<string | null>(null);
   const [pwdSaved, setPwdSaved] = useState(false);
+  const [showPasswordForm, setShowPasswordForm] = useState(false);
 
   const handleSaveAccount = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -180,7 +181,7 @@ export function ProfileSettings() {
 
     const budgetValue = Number(dailyBudget);
     if (!dailyBudget || !Number.isFinite(budgetValue) || budgetValue <= 0) {
-      setBudgetError("Budget harian harus lebih dari 0.");
+      setBudgetError("Anggaran harian harus lebih dari 0.");
       return;
     }
     setBudgetError(null);
@@ -231,13 +232,13 @@ export function ProfileSettings() {
       return;
     }
     if (parsed.data.newPassword !== parsed.data.confirmPassword) {
-      setPwdErrors({ confirmPassword: "Konfirmasi password tidak sama." });
-      setPwdError("Konfirmasi password tidak sama.");
+      setPwdErrors({ confirmPassword: "Konfirmasi kata sandi tidak sama." });
+      setPwdError("Konfirmasi kata sandi tidak sama.");
       return;
     }
     if (!/[A-Za-z]/.test(parsed.data.newPassword) || !/[0-9]/.test(parsed.data.newPassword)) {
-      setPwdErrors({ newPassword: "Password baru harus memuat huruf dan angka." });
-      setPwdError("Password baru harus memuat huruf dan angka.");
+      setPwdErrors({ newPassword: "Kata sandi baru harus memuat huruf dan angka." });
+      setPwdError("Kata sandi baru harus memuat huruf dan angka.");
       return;
     }
 
@@ -473,7 +474,7 @@ export function ProfileSettings() {
               <>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="profile-budget">Budget harian</Label>
+                    <Label htmlFor="profile-budget">Anggaran harian</Label>
                     <RupiahInput
                       id="profile-budget"
                       value={dailyBudget}
@@ -620,21 +621,34 @@ export function ProfileSettings() {
             </div>
 
             {/* Ganti password */}
-            <form
-              onSubmit={handleChangePassword}
-              className="space-y-3 border-t border-stone-100 pt-5 dark:border-stone-800"
-              noValidate
-            >
-              <p className="flex items-center gap-2 text-sm font-semibold text-stone-700 dark:text-stone-200">
-                <KeyRound className="size-4 text-brand-600" aria-hidden="true" /> Ganti Password
-              </p>
+            <div className="space-y-3 border-t border-stone-100 pt-5 dark:border-stone-800">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="flex items-center gap-2 text-sm font-semibold text-stone-700 dark:text-stone-200">
+                  <KeyRound className="size-4 text-brand-600" aria-hidden="true" /> Ganti Kata Sandi
+                </p>
+                {!isGuest ? (
+                  <Button
+                    type="button"
+                    intent="secondary"
+                    size="sm"
+                    aria-expanded={showPasswordForm}
+                    onClick={() => setShowPasswordForm((open) => !open)}
+                  >
+                    {showPasswordForm ? "Tutup" : "Ganti Kata Sandi"}
+                  </Button>
+                ) : null}
+              </div>
 
               {isGuest ? (
                 <p className="text-sm text-stone-600 dark:text-stone-300">
-                  Mode tamu tidak memiliki password.
+                  Mode tamu tidak memiliki kata sandi.
+                </p>
+              ) : !showPasswordForm ? (
+                <p className="text-xs text-stone-500 dark:text-stone-400">
+                  Kata sandi hanya diubah saat Anda membuka formulir ini.
                 </p>
               ) : (
-                <>
+                <form onSubmit={handleChangePassword} className="space-y-3" noValidate>
                   {pwdError ? (
                     <p
                       role="alert"
@@ -645,7 +659,7 @@ export function ProfileSettings() {
                   ) : null}
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="pwd-current">Password lama</Label>
+                    <Label htmlFor="pwd-current">Kata sandi lama</Label>
                     <PasswordInput
                       id="pwd-current"
                       autoComplete="current-password"
@@ -660,7 +674,7 @@ export function ProfileSettings() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="pwd-new">Password baru</Label>
+                    <Label htmlFor="pwd-new">Kata sandi baru</Label>
                     <PasswordInput
                       id="pwd-new"
                       autoComplete="new-password"
@@ -677,7 +691,7 @@ export function ProfileSettings() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="pwd-confirm">Ulangi password baru</Label>
+                    <Label htmlFor="pwd-confirm">Ulangi kata sandi baru</Label>
                     <PasswordInput
                       id="pwd-confirm"
                       autoComplete="new-password"
@@ -693,13 +707,13 @@ export function ProfileSettings() {
 
                   <div className="flex flex-wrap items-center gap-3">
                     <Button type="submit" intent="secondary" loading={changePassword.isPending}>
-                      <ShieldCheck className="size-4" aria-hidden="true" /> Ganti Password
+                      <ShieldCheck className="size-4" aria-hidden="true" /> Ganti Kata Sandi
                     </Button>
                     <SavedFlag show={pwdSaved} />
                   </div>
-                </>
+                </form>
               )}
-            </form>
+            </div>
           </CardContent>
         </Card>
       </div>

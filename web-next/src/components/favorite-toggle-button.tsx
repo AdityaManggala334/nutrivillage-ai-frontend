@@ -1,7 +1,7 @@
 "use client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Heart } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui";
 import { apiGet, apiSend } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
@@ -22,17 +22,20 @@ export function FavoriteToggleButton({
 }) {
   const queryClient = useQueryClient();
   const [entry, setEntry] = useState<HistoryEntry | null>(null);
-  const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
+  const dimuat = useRef(false);
 
   const muat = useMutation({
     mutationFn: () => apiGet(`/api/history/by-recipe/${recipeId}`, EntryOrNull),
-    onSuccess: (data) => {
-      setEntry(data);
-      setReady(true);
-    },
+    onSuccess: (data) => setEntry(data),
   });
-  if (!ready && !muat.isPending && !muat.isError) void muat.mutate();
+
+  useEffect(() => {
+    if (dimuat.current) return;
+    dimuat.current = true;
+    muat.mutate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- cukup sekali per recipeId
+  }, [recipeId]);
 
   const toggle = useMutation({
     mutationFn: async () => {

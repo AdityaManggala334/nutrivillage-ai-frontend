@@ -64,8 +64,8 @@ export const familyMemberFormSchema = z
 export const familyProfileFormSchema = z.object({
   dailyBudget: z.coerce
     .number()
-    .positive("Budget harian harus lebih dari 0")
-    .max(50_000_000, "Budget harian tidak wajar"),
+    .positive("Anggaran harian harus lebih dari 0")
+    .max(50_000_000, "Anggaran harian tidak wajar"),
   region: z.string().trim().min(3, "Wilayah wajib diisi"),
   preferences: stringList,
   avoidedIngredients: stringList,

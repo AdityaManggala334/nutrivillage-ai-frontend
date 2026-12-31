@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Loader2 } from "lucide-react";
+import { FileText } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, FieldError, GlassCard, Input, Label } from "@/components/ui";
@@ -184,13 +184,7 @@ export function SppgProfileForm() {
             </div>
 
             <Button type="submit" size="lg" fullWidth loading={loading}>
-              {loading ? (
-                <>
-                  <Loader2 className="size-4 animate-spin" aria-hidden="true" /> Mengunggah…
-                </>
-              ) : (
-                "Simpan Profil & Lanjut Verifikasi"
-              )}
+              Simpan Profil &amp; Lanjut Verifikasi
             </Button>
           </form>
         </GlassCard>

@@ -16,7 +16,7 @@ export async function PUT(request: Request): Promise<NextResponse> {
   const user = getUserByToken(token);
   if (!user) return jsonError("Sesi tidak valid. Silakan masuk kembali.", 401);
   if (user.role === "guest") {
-    return jsonError("Mode tamu tidak memiliki password. Silakan masuk atau daftar.", 403);
+    return jsonError("Mode tamu tidak memiliki kata sandi. Silakan masuk atau daftar.", 403);
   }
 
   const parsed = await parseJsonBody(request, PasswordChangeSchema);
@@ -24,13 +24,13 @@ export async function PUT(request: Request): Promise<NextResponse> {
 
   const { currentPassword, newPassword, confirmPassword } = parsed.data;
   if (newPassword !== confirmPassword) {
-    return jsonError("Konfirmasi password baru tidak sama.", 422);
+    return jsonError("Konfirmasi kata sandi baru tidak sama.", 422);
   }
   if (!/[A-Za-z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
-    return jsonError("Password baru harus memuat huruf dan angka.", 422);
+    return jsonError("Kata sandi baru harus memuat huruf dan angka.", 422);
   }
   if (newPassword === currentPassword) {
-    return jsonError("Password baru tidak boleh sama dengan password lama.", 422);
+    return jsonError("Kata sandi baru tidak boleh sama dengan kata sandi lama.", 422);
   }
 
   try {
@@ -42,6 +42,6 @@ export async function PUT(request: Request): Promise<NextResponse> {
     return NextResponse.json({ ok: true });
   } catch (error) {
     if (error instanceof BackendError) return jsonError(error.message, error.status);
-    return jsonError(error instanceof Error ? error.message : "Gagal mengganti password", 400);
+    return jsonError(error instanceof Error ? error.message : "Gagal mengganti kata sandi", 400);
   }
 }

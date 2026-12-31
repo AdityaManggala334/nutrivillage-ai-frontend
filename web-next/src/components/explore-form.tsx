@@ -197,7 +197,7 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
   const [budgetInput, setBudgetInput] = useState("50000");
   const [goal, setGoal] = useState<ExploreFormData["goal"]>("seimbang");
   const [members, setMembers] = useState<ExploreMember[]>([]);
-  const [preferences, setPreferences] = useState<string[]>(["Sayur"]);
+  const [preferences, setPreferences] = useState<string[]>([]);
   const [allergies, setAllergies] = useState<string[]>([]);
   const [mealSlots, setMealSlots] = useState<MealSlotValue[]>(() => defaultMealSlots(3));
   const [includeSusu, setIncludeSusu] = useState(true);
@@ -262,7 +262,7 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
     setBudgetInput("50000");
     setGoal("seimbang");
     setMembers([]);
-    setPreferences(["Sayur"]);
+    setPreferences([]);
     setAllergies([]);
     setMealSlots(defaultMealSlots(3));
     setIncludeSusu(true);
@@ -459,7 +459,7 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
         </div>
         {!profile && !profileQuery.isPending ? (
           <p className="text-xs text-stone-500 dark:text-stone-400">
-            Belum ada profil keluarga. Lengkapi onboarding atau tambah anggota manual.
+            Belum ada profil keluarga. Lengkapi data keluarga atau tambah anggota manual.
           </p>
         ) : null}
         <FieldError>{errors.members}</FieldError>
@@ -468,7 +468,7 @@ export function ExploreForm({ onGenerate, isLoading }: ExploreFormProps) {
       <details className="group border-t border-stone-200 pt-3 dark:border-stone-800">
         <summary className="flex cursor-pointer items-center justify-between gap-2">
           <span className="text-sm font-semibold text-stone-800 dark:text-stone-100">
-            Dietary preferences
+            Preferensi Makanan
           </span>
           <span className="flex items-center gap-2">
             <span className="text-xs tabular-nums text-stone-500 dark:text-stone-400">

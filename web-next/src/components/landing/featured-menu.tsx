@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 
 const MENUS = [
@@ -48,7 +47,7 @@ export function FeaturedMenu() {
             href="/katalog"
             className="inline-flex shrink-0 items-center gap-2 font-body text-sm font-semibold text-gold transition-colors hover:text-cream"
           >
-            Lihat Katalog Menu <ArrowRight className="size-4" aria-hidden="true" />
+            Lihat Katalog Menu
           </a>
         </Reveal>
 

@@ -1,5 +1,8 @@
+"use client";
+
 import { CookingPot, Egg, Fish, Leaf, Salad, Soup, UtensilsCrossed } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface ImageTheme {
@@ -29,10 +32,7 @@ export interface RecipeImageProps {
   readonly priority?: boolean;
 }
 
-/**
- * Placeholder foto menu berbasis gradien (tanpa aset eksternal, LCP cepat).
- * RSC: tidak ada interaktivitas, tetap di server.
- */
+/** Foto menu dengan fallback gradien bila URL gagal dimuat atau kosong. */
 export function RecipeImage({
   imageKey,
   imageUrl,
@@ -41,11 +41,20 @@ export function RecipeImage({
   priority = false,
 }: RecipeImageProps) {
   const theme = IMAGE_THEMES[imageKey] ?? FALLBACK;
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
-  if (imageUrl) {
+  if (imageUrl && failedUrl !== imageUrl) {
     return (
       <div className={cn("relative overflow-hidden", className)}>
-        <Image src={imageUrl} alt={alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" priority={priority} />
+        <Image
+          src={imageUrl}
+          alt={alt}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover"
+          priority={priority}
+          onError={() => setFailedUrl(imageUrl)}
+        />
       </div>
     );
   }
@@ -67,9 +76,7 @@ export function RecipeImage({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.35),transparent_55%)]"
       />
-      {priority ? (
-        <span className="sr-only">{alt}</span>
-      ) : null}
+      {priority ? <span className="sr-only">{alt}</span> : null}
     </div>
   );
 }

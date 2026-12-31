@@ -1,7 +1,6 @@
 # NutriVillage AI — Frontend (Next.js 15)
 
-Repo ini adalah **frontend**. Aplikasi Next.js ada di folder **`web-next/`**
-(folder root berisi versi lama berbasis Vite, hanya sebagai referensi).
+Repo ini adalah **frontend**. Aplikasi Next.js ada di folder **`web-next/`**.
 
 Ia dipakai bersama repo backend
 [`nutrivillage-ai-backend`](https://github.com/AdityaManggala334/nutrivillage-ai-backend).
@@ -23,7 +22,7 @@ Dengan cara ini kamu **tidak perlu** install Node.js/Python/MySQL.
 
 ## Cara manual (tanpa Docker)
 
-Butuh **Node.js 22** (sama dengan versi CI GitHub Actions — lihat `.nvmrc` dan
+Butuh **Node.js 22** (sama dengan versi CI GitHub Actions — lihat
 `web-next/.nvmrc`). Backend harus sudah berjalan di `http://127.0.0.1:8000`
 (lihat SETUP.md repo backend).
 
@@ -66,17 +65,11 @@ API_BASE_URL=http://127.0.0.1:8000
 API_PREFIX=/api/v1
 ```
 
-### Akun demo
+### Akun
 
-Akun ini dibuat otomatis oleh `python scripts/init_db.py` **hanya bila**
-`SEED_DEMO_ACCOUNTS=true` (default di lokal; di produksi `render.yaml` menyetel `0`,
-sehingga yang dibuat hanya admin dari `BOOTSTRAP_ADMIN_*`).
-
-| Peran | Email | Password |
-| --- | --- | --- |
-| Masyarakat | `keluarga@nutrivillage.id` | `nutrivillage` |
-| Petugas SPPG | `sppg@nutrivillage.id` | `sppg12345` |
-| Admin | `admin@nutrivillage.id` | `admin12345` |
+Tidak ada akun demo yang dibuat otomatis. Pengguna mendaftar lewat `/register`.
+Admin awal dibuat di backend lewat `BOOTSTRAP_ADMIN_*` saat `scripts/init_db.py`
+dijalankan.
 
 ---
 

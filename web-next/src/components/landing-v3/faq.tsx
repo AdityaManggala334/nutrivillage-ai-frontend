@@ -10,7 +10,7 @@ const FAQS = [
   {
     question: "Bagaimana sistem menghasilkan rekomendasi menu?",
     answer:
-      "Sistem memakai algoritma Simple Additive Weighting (SAW) dengan empat kriteria berbobot: gizi (40%), efisiensi anggaran bahan pangan (30%), ketersediaan pangan lokal (15%), dan kesesuaian musim (15%). Recommendation Engine menyusun perangkingan; model bahasa hanya menjelaskan hasilnya.",
+      "Sistem memakai algoritma Simple Additive Weighting (SAW) dengan empat kriteria berbobot: gizi (40%), efisiensi anggaran bahan pangan (30%), ketersediaan pangan lokal (15%), dan kesesuaian musim (15%). Mesin Rekomendasi menyusun perangkingan; model bahasa hanya menjelaskan hasilnya.",
   },
   {
     question: "Apakah rekomendasi dapat disesuaikan dengan anggaran?",
@@ -35,17 +35,17 @@ const FAQS = [
   {
     question: "Apakah pengguna harus mendaftar terlebih dahulu?",
     answer:
-      "Tidak wajib. Fitur dasar seperti Explore Menu dan Katalog dapat diakses lewat mode tamu tanpa daftar. Untuk menyimpan profil keluarga dan Meal Planner, Anda perlu membuat akun.",
+      "Tidak wajib. Fitur dasar seperti Jelajahi Menu dan Katalog dapat diakses lewat mode tamu tanpa daftar. Untuk menyimpan profil keluarga dan Perencana Makan, Anda perlu membuat akun.",
   },
 ] as const;
 
-/** FAQ accordion memakai <details> tanpa dependensi tambahan. */
+/** Pertanyaan umum accordion memakai <details> tanpa dependensi tambahan. */
 export function V3Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="py-24 sm:py-32">
       <div className="landing-container max-w-3xl">
         <Reveal className="mb-12 text-center">
-          <p className="landing-eyebrow">FAQ</p>
+          <p className="landing-eyebrow">Pertanyaan Umum</p>
           <h2 id="faq-title" className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
             Pertanyaan yang Sering Diajukan
           </h2>

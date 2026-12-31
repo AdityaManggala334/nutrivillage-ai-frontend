@@ -1,30 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { ThemeScript } from "@/components/theme-script";
 import "./globals.css";
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-/* Font editorial landing redesign: Playfair Display (heading) + DM Sans (body). */
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -41,8 +18,7 @@ export const metadata: Metadata = {
     "menu bergizi",
     "pangan lokal Madiun",
     "rekomendasi gizi keluarga",
-    "meal planner",
-    "Next.js App Router",
+    "perencana makan",
   ],
   authors: [{ name: "Aditya Manggala Putra, Chelsea Dealova Islamey" }],
   openGraph: {
@@ -74,11 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="id"
-      suppressHydrationWarning
-      className={`${plusJakarta.variable} ${playfair.variable} ${dmSans.variable}`}
-    >
+    <html lang="id" suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

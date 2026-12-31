@@ -54,17 +54,26 @@ const FOOD_SAFETY_VERIFICATION: Record<string, string> = {
 };
 
 const VERIFICATION_OPTIONS = [
-  { value: "UNVERIFIED", label: "UNVERIFIED — belum diperiksa" },
-  { value: "REVIEWED", label: "REVIEWED — sudah ditinjau" },
-  { value: "VERIFIED", label: "VERIFIED — terverifikasi" },
-  { value: "REJECTED", label: "REJECTED — ditolak" },
-  { value: "EXPIRED", label: "EXPIRED — kedaluwarsa" },
-  { value: "NOT_AVAILABLE", label: "NOT_AVAILABLE — belum tersedia" },
+  { value: "UNVERIFIED", label: "Belum diperiksa" },
+  { value: "REVIEWED", label: "Sudah ditinjau" },
+  { value: "VERIFIED", label: "Terverifikasi" },
+  { value: "REJECTED", label: "Ditolak" },
+  { value: "EXPIRED", label: "Kedaluwarsa" },
+  { value: "NOT_AVAILABLE", label: "Belum tersedia" },
 ];
-const MENU_CATEGORY_OPTIONS = [
-  "MAKANAN_LENGKAP", "MAKANAN_POKOK", "LAUK_HEWANI", "LAUK_NABATI",
-  "SAYURAN", "BUAH", "MAKANAN_RINGAN", "MINUMAN", "OTHER",
-].map((c) => ({ value: c, label: c }));
+const MENU_CATEGORY_LABELS: Record<string, string> = {
+  MAKANAN_LENGKAP: "Makanan lengkap", MAKANAN_POKOK: "Makanan pokok", LAUK_HEWANI: "Lauk hewani",
+  LAUK_NABATI: "Lauk nabati", SAYURAN: "Sayuran", BUAH: "Buah", MAKANAN_RINGAN: "Makanan ringan",
+  MINUMAN: "Minuman", OTHER: "Lainnya",
+};
+const MENU_FORM_LABELS: Record<string, string> = {
+  KOMPONEN_TUNGGAL: "Komponen tunggal", PAKET_LENGKAP: "Paket lengkap",
+  PAKET_SEBAGIAN: "Paket sebagian", UNKNOWN: "Tidak diketahui",
+};
+const AVAILABILITY_LABELS: Record<string, string> = {
+  AVAILABLE: "Tersedia", NOT_AVAILABLE: "Tidak tersedia", UNKNOWN: "Tidak diketahui",
+};
+const MENU_CATEGORY_OPTIONS = Object.entries(MENU_CATEGORY_LABELS).map(([value, label]) => ({ value, label }));
 const READY_UNIT_OPTIONS = ["porsi", "paket", "gelas", "botol", "potong", "buah", "bungkus"].map(
   (u) => ({ value: u, label: u }),
 );
@@ -75,7 +84,8 @@ const SOFT_DELETE_RESOURCES: readonly MasterResource[] = [
 function VerifikasiBadge({ value, effective }: { readonly value: string; readonly effective?: string }) {
   const shown = effective && effective !== value ? effective : value;
   const tone = shown === "VERIFIED" ? "brand" : shown === "REVIEWED" ? "harvest" : shown === "REJECTED" || shown === "EXPIRED" ? "danger" : "neutral";
-  return <Badge tone={tone}>{shown || "UNVERIFIED"}</Badge>;
+  const label = ({ UNVERIFIED: "Belum diperiksa", REVIEWED: "Sudah ditinjau", VERIFIED: "Terverifikasi", REJECTED: "Ditolak", EXPIRED: "Kedaluwarsa", NOT_AVAILABLE: "Belum tersedia" } as Record<string, string>)[shown] ?? (shown || "Belum diperiksa");
+  return <Badge tone={tone}>{label}</Badge>;
 }
 
 type Ctx = {
@@ -124,7 +134,7 @@ function checkboxCell(value: unknown): ReactNode {
 /** Asal data harga: nilai enum + keterangan bebas dari pengisi. */
 const SUMBER_LABEL: Record<string, { tone: "brand" | "harvest" | "info" | "neutral"; label: string }> = {
   manual: { tone: "info", label: "Manual" },
-  scraper: { tone: "harvest", label: "Scraper" },
+  scraper: { tone: "harvest", label: "Pengambil Harga" },
   lapangan: { tone: "brand", label: "Lapangan" },
 };
 
@@ -249,7 +259,7 @@ const FLAT_CONFIG: Partial<Record<MasterResource, FlatConfig>> = {
   prices: {
     title: "Harga Pangan",
     description:
-      "Data harga bahan. Masukkan harga asli + satuan (mis. kg, 400 gr/dos, 1 liter); server menormalkan ke kg/liter. Verifikasi agar boleh dipakai Recommendation Engine dan nonaktifkan tanpa menghapus riwayat.",
+      "Data harga bahan. Masukkan harga asli + satuan (mis. kg, 400 gr/dos, 1 liter); server menormalkan ke kg/liter. Verifikasi agar boleh dipakai Mesin Rekomendasi dan nonaktifkan tanpa menghapus riwayat.",
     columns: [
       { header: "Bahan", render: (r) => <span className="font-medium">{String(r.ingredient_name)}</span> },
       {
@@ -297,11 +307,11 @@ const FLAT_CONFIG: Partial<Record<MasterResource, FlatConfig>> = {
           <div className="space-y-1">
             <VerifikasiBadge value={String(r.verification_status ?? "UNVERIFIED")} effective={r.effective_status ? String(r.effective_status) : undefined} />
             {r.is_active === false ? <Badge tone="danger">NONAKTIF</Badge> : null}
-            {r.expires_at ? <p className="text-[10px] text-stone-500">exp {formatDateId(String(r.expires_at))}</p> : null}
+            {r.expires_at ? <p className="text-[10px] text-stone-500">kedaluwarsa {formatDateId(String(r.expires_at))}</p> : null}
           </div>
         ),
       },
-      { header: "Status engine", align: "center", render: (r) => <AdminStatusBadge status={String(r.status) as AdminStatus} /> },
+      { header: "Status mesin", align: "center", render: (r) => <AdminStatusBadge status={String(r.status) as AdminStatus} /> },
     ],
     fields: [
       { name: "ingredient_id", label: "Bahan", type: "select", required: true, options: [] },
@@ -386,9 +396,9 @@ const FLAT_CONFIG: Partial<Record<MasterResource, FlatConfig>> = {
     columns: [
       { header: "Menu", render: (r) => <span className="font-medium">{String(r.vendor_menu_name)}</span> },
       { header: "Warung", render: (r) => String(r.vendor_name ?? "—") },
-      { header: "Kategori", render: (r) => <Badge tone="neutral">{String(r.menu_category)}</Badge> },
-      { header: "Bentuk", render: (r) => String(r.menu_form) },
-      { header: "Ketersediaan", render: (r) => String(r.availability_status ?? "AVAILABLE") },
+      { header: "Kategori", render: (r) => <Badge tone="neutral">{MENU_CATEGORY_LABELS[String(r.menu_category)] ?? String(r.menu_category)}</Badge> },
+      { header: "Bentuk", render: (r) => MENU_FORM_LABELS[String(r.menu_form)] ?? String(r.menu_form) },
+      { header: "Ketersediaan", render: (r) => AVAILABILITY_LABELS[String(r.availability_status ?? "AVAILABLE")] ?? String(r.availability_status ?? "AVAILABLE") },
       {
         header: "Status",
         align: "center",
@@ -404,9 +414,9 @@ const FLAT_CONFIG: Partial<Record<MasterResource, FlatConfig>> = {
       { name: "vendor_id", label: "Warung", type: "select", required: true, options: [] },
       { name: "vendor_menu_name", label: "Nama menu dari penjual", type: "text", required: true },
       { name: "menu_category", label: "Kategori menu", type: "select", required: true, options: MENU_CATEGORY_OPTIONS },
-      { name: "menu_form", label: "Bentuk menu", type: "select", required: true, options: ["KOMPONEN_TUNGGAL", "PAKET_LENGKAP", "PAKET_SEBAGIAN", "UNKNOWN"].map((v) => ({ value: v, label: v })) },
+      { name: "menu_form", label: "Bentuk menu", type: "select", required: true, options: Object.entries(MENU_FORM_LABELS).map(([value, label]) => ({ value, label })) },
       { name: "serving_description", label: "Deskripsi penyajian/porsi", type: "textarea", placeholder: "1 porsi nasi + sayur + peyek" },
-      { name: "availability_status", label: "Ketersediaan", type: "select", options: ["AVAILABLE", "NOT_AVAILABLE", "UNKNOWN"].map((v) => ({ value: v, label: v })) },
+      { name: "availability_status", label: "Ketersediaan", type: "select", options: [{ value: "AVAILABLE", label: "Tersedia" }, { value: "NOT_AVAILABLE", label: "Tidak tersedia" }, { value: "UNKNOWN", label: "Tidak diketahui" }] },
       { name: "source_name", label: "Nama sumber", type: "text", required: true },
       { name: "source_url", label: "URL sumber", type: "text" },
       { name: "source_type", label: "Jenis sumber", type: "text", required: true },
@@ -428,7 +438,7 @@ const FLAT_CONFIG: Partial<Record<MasterResource, FlatConfig>> = {
     columns: [
       { header: "Menu", render: (r) => <span className="font-medium">{String(r.vendor_menu_name)}</span> },
       { header: "Warung", render: (r) => String(r.vendor_name ?? "—") },
-      { header: "Kategori", render: (r) => <Badge tone="neutral">{String(r.menu_category)}</Badge> },
+      { header: "Kategori", render: (r) => <Badge tone="neutral">{MENU_CATEGORY_LABELS[String(r.menu_category)] ?? String(r.menu_category)}</Badge> },
       { header: "Harga", align: "right", render: (r) => <span className="tabular-nums">{formatRupiah(Number(r.observed_price_idr))} / {String(r.original_unit)}</span> },
       { header: "Ternormalisasi", align: "right", render: (r) => r.normalized_price != null ? <span className="tabular-nums">{formatRupiah(Number(r.normalized_price))} / {String(r.normalized_unit)}</span> : <span className="text-xs text-amber-700">—</span> },
       { header: "Sumber", render: (r) => <span className="text-xs text-stone-500">{String(r.source_name)}</span> },

@@ -187,7 +187,7 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
     <section aria-labelledby="onboarding-title" className="app-container flex justify-center py-14">
       <div className="w-full max-w-4xl">
         <h1 id="onboarding-title" className="sr-only">
-          Onboarding NutriVillage AI
+          Pengenalan NutriVillage AI
         </h1>
 
         <div className="glass-strong animate-scale-in mt-6 rounded-3xl p-6 sm:p-10">
@@ -205,7 +205,7 @@ export function OnboardingFlow({ editMode = false }: { readonly editMode?: boole
               {isGuest ? (
                 <div role="alert" className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
                   Mode tamu tidak menyimpan profil keluarga. Daftar atau masuk agar data keluarga,
-                  riwayat, dan rencana menu tersimpan. Anda tetap bisa memakai Explore secara manual.
+                  riwayat, dan rencana menu tersimpan. Anda tetap bisa memakai menu Jelajahi secara manual.
                 </div>
               ) : null}
               <h2 className="text-xl">Ringkasan keluarga</h2>

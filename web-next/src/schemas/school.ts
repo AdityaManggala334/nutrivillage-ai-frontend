@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { SPPG_WEEKDAYS } from "@/lib/constants";
+import type { DayOfWeek } from "@/schemas/domain";
 
 /**
  * school.ts
@@ -65,6 +67,8 @@ export const SchoolSchema = z.object({
   address: z.string().nullable(),
   region: z.string().min(1),
   isActive: z.boolean(),
+  /** Sebagian sekolah tetap masuk pada hari Sabtu (default: libur). */
+  includeSaturday: z.boolean().default(false),
   officerName: z.string().nullable().optional(),
   groups: z.array(BeneficiaryGroupSchema),
   createdAt: z.string().min(1),
@@ -105,6 +109,7 @@ export const SchoolFormSchema = z.object({
     .min(3, "Wilayah wajib diisi")
     .max(100, "Wilayah maksimal 100 karakter"),
   isActive: z.boolean().default(true),
+  includeSaturday: z.boolean().default(false),
 });
 export type SchoolFormInput = z.input<typeof SchoolFormSchema>;
 export type SchoolFormData = z.output<typeof SchoolFormSchema>;
@@ -205,3 +210,7 @@ export const totalFromCounts = (counts: LevelCounts): number =>
 /** Total siswa dari seluruh kelompok sebuah sekolah. */
 export const totalStudents = (school: School): number =>
   school.groups.reduce((total, group) => total + group.studentCount, 0);
+
+/** Hari distribusi MBG kelompok: Senin–Jumat, atau Senin–Sabtu bila sekolah masuk Sabtu. */
+export const distributionDaysOf = (includeSaturday: boolean): readonly DayOfWeek[] =>
+  includeSaturday ? [...SPPG_WEEKDAYS, "sabtu"] : SPPG_WEEKDAYS;

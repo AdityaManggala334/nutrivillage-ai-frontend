@@ -176,7 +176,7 @@ export function SppgMenuActions({
 
       {!siapPaket ? (
         <p className="rounded-xl bg-harvest-50 px-3 py-2.5 text-xs leading-relaxed text-harvest-900 dark:bg-harvest-950/30 dark:text-harvest-100">
-          Muat template dari Data Sekolah dulu agar menu bisa disimpan ke paket kelompok.
+          Muat data dari Data Sekolah dulu agar menu bisa disimpan ke paket kelompok.
         </p>
       ) : null}
 

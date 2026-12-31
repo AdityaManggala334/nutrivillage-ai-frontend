@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PlanExplanation } from "@/components/plan-explanation";
 import { DailyNutritionSummary } from "@/components/daily-nutrition-summary";
+import { PemenuhanLegend } from "@/components/explore/gizi-bar";
 import {
   AlertTriangle,
   Apple,
@@ -399,6 +400,10 @@ export function MealPlanResults({
             </li>
           ))}
         </ul>
+      ) : null}
+
+      {!compact && plan.status === "ok" && plan.meals.some((meal) => meal.summary) ? (
+        <PemenuhanLegend />
       ) : null}
 
       <div className="flex flex-col gap-4">

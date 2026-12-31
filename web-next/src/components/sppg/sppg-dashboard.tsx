@@ -33,7 +33,6 @@ import {
   DAY_LABELS,
   DEFAULT_WEEK_ID,
   SPPG_COMPONENT_LABELS,
-  SPPG_DAYS,
   SPPG_REQUIRED_COMPONENTS,
   todayDayOfWeek,
 } from "@/lib/constants";
@@ -42,13 +41,15 @@ import type { DayOfWeek, MealPlanEntry, SppgComponent } from "@/schemas/domain";
 import {
   BENEFICIARY_LEVEL_LABELS,
   SERVING_TIME_LABELS,
+  distributionDaysOf,
   servingTimeOf,
   totalStudents,
 } from "@/schemas/school";
 import type { BeneficiaryGroup, School } from "@/schemas/school";
 import { useSppgStore } from "@/stores/sppg-store";
 
-const REQUIRED_TOTAL = SPPG_DAYS.length * SPPG_REQUIRED_COMPONENTS.length;
+const requiredTotalOf = (days: number): number =>
+  days * SPPG_REQUIRED_COMPONENTS.length;
 
 type GroupReadiness = {
   readonly filled: number;
@@ -95,9 +96,10 @@ function groupLabel(group: BeneficiaryGroup): string {
 function readinessOf(
   group: BeneficiaryGroup,
   entries: readonly MealPlanEntry[],
+  days: readonly DayOfWeek[],
 ): GroupReadiness {
   const byDay = new Map<DayOfWeek, { components: Set<SppgComponent>; cost: number }>();
-  for (const day of SPPG_DAYS) byDay.set(day, { components: new Set(), cost: 0 });
+  for (const day of days) byDay.set(day, { components: new Set(), cost: 0 });
 
   for (const entry of entries) {
     if (String(entry.groupId) !== String(group.id)) continue;
@@ -127,7 +129,7 @@ function readinessOf(
 
   const missing = SPPG_REQUIRED_COMPONENTS.map((component) => ({
     component,
-    days: SPPG_DAYS.filter((day) => {
+    days: days.filter((day) => {
       const item = byDay.get(day);
       return item !== undefined && item.components.size > 0 && !item.components.has(component);
     }).length,
@@ -145,7 +147,7 @@ function readinessOf(
         ? costs.reduce((total, cost) => total + cost, 0) / costs.length
         : null,
     overDays: budget === null ? 0 : costs.filter((cost) => cost > budget).length,
-    isReady: completeDays === SPPG_DAYS.length,
+    isReady: completeDays === days.length,
     missing,
   };
 }
@@ -586,8 +588,9 @@ export function SppgDashboard() {
   const readiness = useMemo(() => {
     const map = new Map<number, GroupReadiness>();
     if (!planQuery.data) return map;
-    for (const { group } of groups) {
-      map.set(group.id, readinessOf(group, planQuery.data.entries));
+    for (const { school, group } of groups) {
+      const days = distributionDaysOf(school.includeSaturday);
+      map.set(group.id, readinessOf(group, planQuery.data.entries, days));
     }
     return map;
   }, [groups, planQuery.data]);
@@ -599,6 +602,9 @@ export function SppgDashboard() {
   const overBudgetCount = planQuery.isSuccess
     ? groups.filter(({ group }) => (readiness.get(group.id)?.overDays ?? 0) > 0).length
     : null;
+
+  const totalForSchool = (school: School): number =>
+    requiredTotalOf(distributionDaysOf(school.includeSaturday).length);
 
   const actionItems = useMemo<ActionItem[]>(() => {
     if (!planQuery.data) return [];
@@ -628,7 +634,7 @@ export function SppgDashboard() {
           detail:
             stat.filled === 0
               ? `${name} • belum ada menu terjadwal`
-              : `${name} • ${stat.filled}/${REQUIRED_TOTAL} komponen • ${stat.completeDays}/${SPPG_DAYS.length} hari lengkap`,
+              : `${name} • ${stat.filled}/${totalForSchool(school)} komponen • ${stat.completeDays}/${totalForSchool(school) / SPPG_REQUIRED_COMPONENTS.length} hari lengkap`,
           action: "planner",
           actionLabel: "Lengkapi",
         });
@@ -682,7 +688,9 @@ export function SppgDashboard() {
 
   const today = todayDayOfWeek();
   const todayLabel = DAY_LABELS[today];
-  const isDistributionDay = SPPG_DAYS.includes(today);
+  const isDistributionDay = groups.some(({ school }) =>
+    distributionDaysOf(school.includeSaturday).includes(today),
+  );
   const todayGroups = useMemo<TodayGroup[]>(() => {
     if (!planQuery.data || !isDistributionDay) return [];
     const lookup = new Map<number, { school: School; group: BeneficiaryGroup }>();
@@ -693,6 +701,7 @@ export function SppgDashboard() {
       const groupId = entry.groupId ? Number(entry.groupId) : NaN;
       const info = lookup.get(groupId);
       if (!info) continue;
+      if (!distributionDaysOf(info.school.includeSaturday).includes(today)) continue;
       const current = map.get(groupId);
       map.set(
         groupId,
@@ -1033,7 +1042,7 @@ export function SppgDashboard() {
                         setStatusFilter("all");
                       }}
                     >
-                      Reset filter
+                      Atur ulang filter
                     </Button>
                   }
                 />
@@ -1065,8 +1074,10 @@ export function SppgDashboard() {
                           {school.groups.map((group) => {
                             const stat = readiness.get(group.id);
                             const budget = group.budgetPerPortion;
+                            const requiredTotal = totalForSchool(school);
+                            const dayCount = requiredTotal / SPPG_REQUIRED_COMPONENTS.length;
                             const progress = stat
-                              ? Math.round((stat.filled / REQUIRED_TOTAL) * 100)
+                              ? Math.round((stat.filled / requiredTotal) * 100)
                               : 0;
                             const overBudget = (stat?.overDays ?? 0) > 0;
                             const tone = !stat
@@ -1090,7 +1101,7 @@ export function SppgDashboard() {
                                     ? "Siap"
                                     : "Belum lengkap";
                             const unplannedDays = stat
-                              ? SPPG_DAYS.length - stat.plannedDays
+                              ? dayCount - stat.plannedDays
                               : 0;
                             const missingText = stat
                               ? stat.filled === 0
@@ -1130,7 +1141,7 @@ export function SppgDashboard() {
                                     </p>
                                     <p className="mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">
                                       {stat
-                                        ? `${stat.filled}/${REQUIRED_TOTAL} komponen • ${stat.completeDays}/${SPPG_DAYS.length} hari lengkap`
+                                        ? `${stat.filled}/${requiredTotal} komponen • ${stat.completeDays}/${dayCount} hari lengkap`
                                         : planQuery.isPending
                                           ? "Memuat rencana…"
                                           : "Rencana belum tersedia"}
@@ -1148,9 +1159,9 @@ export function SppgDashboard() {
                                   className="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800"
                                   role="progressbar"
                                   aria-valuemin={0}
-                                  aria-valuemax={REQUIRED_TOTAL}
+                                  aria-valuemax={requiredTotal}
                                   aria-valuenow={stat?.filled ?? 0}
-                                  aria-label={`Kelengkapan rencana ${groupLabel(group)}: ${stat?.filled ?? 0} dari ${REQUIRED_TOTAL} komponen`}
+                                  aria-label={`Kelengkapan rencana ${groupLabel(group)}: ${stat?.filled ?? 0} dari ${requiredTotal} komponen`}
                                 >
                                   <div
                                     className={cn(

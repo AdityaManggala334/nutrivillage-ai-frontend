@@ -17,7 +17,7 @@ export default function DashboardError({ error, reset }: DashboardErrorProps) {
 
   return (
     <ErrorState
-      title="Gagal memuat halaman dashboard"
+      title="Gagal memuat halaman dasbor"
       message={error.message || "Terjadi kesalahan saat memuat data. Silakan coba lagi."}
       action={
         <Button intent="danger" onClick={reset}>

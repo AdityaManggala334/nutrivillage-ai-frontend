@@ -1,4 +1,16 @@
 import { z } from "zod";
+import { CSRF_COOKIE } from "@/lib/constants";
+
+/** Token CSRF dari cookie non-HttpOnly yang diset saat login/refresh. */
+function csrfHeader(): Record<string, string> {
+  if (typeof document === "undefined") return {};
+  const match = document.cookie
+    .split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${CSRF_COOKIE}=`));
+  const value = match ? decodeURIComponent(match.slice(CSRF_COOKIE.length + 1)) : "";
+  return value ? { "X-CSRF-Token": value } : {};
+}
 
 /** Error API dengan status HTTP, dipakai oleh TanStack Query error state. */
 export class ApiError extends Error {
@@ -62,7 +74,11 @@ export async function apiSend<TInput, TResult>(
 ): Promise<TResult> {
   const response = await fetch(url, {
     method,
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      ...csrfHeader(),
+    },
     body: JSON.stringify(body),
   });
   return parseResponse(response, schema);
@@ -74,7 +90,7 @@ export async function apiDelete<TResult>(
 ): Promise<TResult> {
   const response = await fetch(url, {
     method: "DELETE",
-    headers: { Accept: "application/json" },
+    headers: { Accept: "application/json", ...csrfHeader() },
   });
   return parseResponse(response, schema);
 }
@@ -89,7 +105,7 @@ export async function apiUpload<TResult>(
   body.append("file", file);
   const response = await fetch(url, {
     method: "POST",
-    headers: { Accept: "application/json" },
+    headers: { Accept: "application/json", ...csrfHeader() },
     body,
   });
   return parseResponse(response, schema);

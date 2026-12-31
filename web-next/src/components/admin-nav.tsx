@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
 const GROUPS = [
   {
     title: "Utama",
-    links: [{ href: "/admin", label: "Dashboard", icon: LayoutDashboard }],
+    links: [{ href: "/admin", label: "Dasbor", icon: LayoutDashboard }],
   },
   {
     title: "Data Master",
@@ -39,13 +39,13 @@ const GROUPS = [
     ],
   },
   {
-    title: "Harga & Scraper",
+    title: "Harga & Pengambil Harga",
     links: [
       { href: "/admin/harga", label: "Verifikasi Harga", icon: Tags },
       { href: "/admin/harga-siap-santap", label: "Harga Siap Santap", icon: Utensils },
       { href: "/admin/impor", label: "Impor Dataset", icon: Upload },
       { href: "/admin/anggaran", label: "Kebijakan Anggaran", icon: Wallet },
-      { href: "/admin/monitoring", label: "Monitoring Scraper", icon: Leaf },
+      { href: "/admin/monitoring", label: "Pemantauan Pengambil Harga", icon: Leaf },
     ],
   },
   {

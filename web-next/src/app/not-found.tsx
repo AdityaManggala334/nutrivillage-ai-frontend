@@ -16,7 +16,7 @@ export default function NotFound() {
       <div className="mt-6 flex gap-2">
         <ButtonLink href="/">Beranda</ButtonLink>
         <ButtonLink intent="secondary" href="/explore">
-          Explore Menu
+          Jelajahi Menu
         </ButtonLink>
       </div>
     </div>

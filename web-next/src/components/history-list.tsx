@@ -111,7 +111,7 @@ export function HistoryList({ lockedFilter }: HistoryListProps) {
       ? "Tandai menu sebagai favorit dari halaman Riwayat agar muncul di sini."
       : activeFilter === "month"
         ? "Menu yang Anda simpan bulan ini akan muncul di sini."
-        : "Simpan rekomendasi dari halaman Explore atau jadwalkan menu di Meal Planner agar muncul di sini.";
+        : "Simpan rekomendasi dari halaman Jelajahi atau jadwalkan menu di Perencana Makan agar muncul di sini.";
 
   const emptyAction =
     activeFilter === "favorite" ? (
@@ -215,7 +215,7 @@ export function HistoryList({ lockedFilter }: HistoryListProps) {
                   .split("·")
                   .map((part) => part.trim())
                   .filter(Boolean);
-                const sourceLabel = entry.kind === "meal-plan" ? "Meal Planner" : "Explore";
+                const sourceLabel = entry.kind === "meal-plan" ? "Perencana Makan" : "Jelajahi";
                 const isSaving =
                   favoriteMutation.isPending && favoriteMutation.variables?.id === entry.id;
                 const isDeleting =

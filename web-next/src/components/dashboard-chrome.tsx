@@ -51,8 +51,8 @@ const FAMILY_NAV: readonly NavGroup[] = [
     title: "Menu",
     links: [
       { label: "Beranda", href: "/dashboard", icon: Home, exact: true },
-      { label: "Explore", href: "/explore", icon: Compass },
-      { label: "Meal Planner", href: "/meal-planner", icon: Calendar },
+      { label: "Jelajahi", href: "/explore", icon: Compass },
+      { label: "Perencana Makan", href: "/meal-planner", icon: Calendar },
       { label: "Daftar Belanja", href: "/shopping-list", icon: ShoppingCart },
     ],
   },
@@ -76,15 +76,15 @@ const SPPG_NAV: readonly NavGroup[] = [
   {
     title: "SPPG",
     links: [
-      { label: "Dashboard SPPG", href: "/sppg", icon: Home, exact: true },
+      { label: "Dasbor SPPG", href: "/sppg", icon: Home, exact: true },
       { label: "Data Sekolah", href: "/sppg/schools", icon: School },
     ],
   },
   {
     title: "Menu Massal",
     links: [
-      { label: "Explore Menu", href: "/sppg/explore", icon: Compass },
-      { label: "Meal Planner", href: "/sppg/meal-planner", icon: Calendar },
+      { label: "Jelajahi Menu", href: "/sppg/explore", icon: Compass },
+      { label: "Perencana Makan", href: "/sppg/meal-planner", icon: Calendar },
       { label: "Daftar Belanja", href: "/sppg/shopping-list", icon: ShoppingCart },
     ],
   },
@@ -101,7 +101,7 @@ const LAPANGAN_NAV: readonly NavGroup[] = [
   {
     title: "Survei Pasar",
     links: [
-      { label: "Input Harga", href: "/lapangan", icon: ShoppingCart, exact: true },
+      { label: "Isi Harga", href: "/lapangan", icon: ShoppingCart, exact: true },
       { label: "Kiriman Saya", href: "/lapangan/kiriman", icon: Bell },
     ],
   },

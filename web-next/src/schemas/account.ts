@@ -37,9 +37,9 @@ export const AccountUpdateSchema = z.object({
 });
 
 export const PasswordChangeSchema = z.object({
-  currentPassword: z.string().min(8, "Password lama minimal 8 karakter"),
-  newPassword: z.string().min(8, "Password baru minimal 8 karakter"),
-  confirmPassword: z.string().min(8, "Konfirmasi password minimal 8 karakter"),
+  currentPassword: z.string().min(8, "Kata sandi lama minimal 8 karakter"),
+  newPassword: z.string().min(8, "Kata sandi baru minimal 8 karakter"),
+  confirmPassword: z.string().min(8, "Konfirmasi kata sandi minimal 8 karakter"),
 });
 
 export type Account = z.infer<typeof AccountSchema>;

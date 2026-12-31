@@ -90,15 +90,17 @@ export const DAY_LABELS: Readonly<Record<DayOfWeek, string>> = {
 export const todayDayOfWeek = (date = new Date()): DayOfWeek =>
   DAYS[(date.getDay() + 6) % 7] ?? "senin";
 
-/** Hari distribusi MBG: Senin–Sabtu (Juknis BGN 401.1/2025). */
-export const SPPG_DAYS: readonly DayOfWeek[] = [
+/** Hari distribusi MBG bawaan: Senin–Jumat; Sabtu untuk sekolah yang masuk Sabtu. */
+export const SPPG_WEEKDAYS: readonly DayOfWeek[] = [
   "senin",
   "selasa",
   "rabu",
   "kamis",
   "jumat",
-  "sabtu",
 ];
+
+/** Seluruh kemungkinan hari distribusi SPPG (Senin–Sabtu). */
+export const SPPG_DAYS: readonly DayOfWeek[] = [...SPPG_WEEKDAYS, "sabtu"];
 
 /**
  * Komponen paket MBG (Isi Piringku + susu). Satu paket sekali makan wajib
@@ -192,6 +194,7 @@ export const DEFAULT_WEEK_ID = "pekan-ini";
 
 export const SESSION_COOKIE = "nutrivillage_session";
 export const ROLE_COOKIE = "nutrivillage_role";
+export const CSRF_COOKIE = "nv_csrf";
 export const THEME_STORAGE_KEY = "nutrivillage-theme";
 export const PROTECTED_ROUTES = [
   "/dashboard",

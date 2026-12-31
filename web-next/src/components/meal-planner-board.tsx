@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Copy, Plus, Search, ShoppingBasket, Trash2 } from "lucide-react";
+import { Copy, Pencil, Plus, Search, ShoppingBasket, Sparkles, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ConfirmButton, ConfirmDialog } from "@/components/confirm-dialog";
 import { ErrorState } from "@/components/error-state";
@@ -16,11 +16,15 @@ import {
   DialogHeader,
   DialogTitle,
   Input,
+  Label,
+  Select,
   Skeleton,
 } from "@/components/ui";
 import {
+  useApplyMealPlanMutation,
   useAssignMealMutation,
   useCopyMealDayMutation,
+  useGenerateMealPlanMutation,
   useGenerateShoppingListMutation,
   useMealPlan,
   useRemoveMealMutation,
@@ -31,12 +35,22 @@ import {
   DAYS,
   DAY_LABELS,
   DEFAULT_WEEK_ID,
+  GOAL_DESCRIPTIONS,
+  GOAL_LABELS,
   MEAL_SLOTS,
   MEAL_SLOT_HINTS,
   MEAL_SLOT_LABELS,
 } from "@/lib/constants";
 import { formatNumber, formatRupiah } from "@/lib/utils";
-import type { DayOfWeek, MealPlanEntry, MealSlot, ShoppingList } from "@/schemas/domain";
+import {
+  RecommendationGoalSchema,
+  type DayOfWeek,
+  type MealPlanEntry,
+  type MealSlot,
+  type RecommendationGoal,
+  type ShoppingList,
+  type WeeklyMealPlan,
+} from "@/schemas/domain";
 import { useMealPlannerStore, type SlotTarget } from "@/stores/meal-planner-store";
 import { usePlanTargetStore } from "@/stores/plan-target-store";
 
@@ -59,6 +73,10 @@ export function MealPlannerBoard() {
   const [actionError, setActionError] = useState<string | null>(null);
   const [pickerQuery, setPickerQuery] = useState("");
   const [pendingCopyDay, setPendingCopyDay] = useState<DayOfWeek | null>(null);
+  const [replaceTarget, setReplaceTarget] = useState<string | null>(null);
+  const [goal, setGoal] = useState<RecommendationGoal>("seimbang");
+  const [generated, setGenerated] = useState<WeeklyMealPlan | null>(null);
+  const [applyMode, setApplyMode] = useState<"replace" | "fill_empty">("replace");
   const toast = useToast();
 
   const mealPlan = useMealPlan(DEFAULT_WEEK_ID);
@@ -71,27 +89,106 @@ export function MealPlannerBoard() {
   const removeMutation = useRemoveMealMutation(DEFAULT_WEEK_ID);
   const copyMutation = useCopyMealDayMutation(DEFAULT_WEEK_ID);
   const shoppingMutation = useGenerateShoppingListMutation(DEFAULT_WEEK_ID);
+  const generateMutation = useGenerateMealPlanMutation();
+  const applyMutation = useApplyMealPlanMutation(DEFAULT_WEEK_ID);
 
   const pickerTarget = useMealPlannerStore((state) => state.pickerTarget);
   const openPicker = useMealPlannerStore((state) => state.openPicker);
   const closePicker = useMealPlannerStore((state) => state.closePicker);
 
   const entries = useMemo(() => mealPlan.data?.entries ?? [], [mealPlan.data]);
+  const profile = profileQuery.data ?? null;
+  const profileComplete = Boolean(profile && profile.members.length > 0);
+  const pantangan = useMemo(() => {
+    const items = new Set<string>();
+    for (const item of profile?.avoidedIngredients ?? []) items.add(item);
+    for (const member of profile?.members ?? []) {
+      for (const item of member.allergies) items.add(item);
+    }
+    return [...items];
+  }, [profile]);
 
-  const findEntry = (day: DayOfWeek, slot: MealSlot): MealPlanEntry | undefined =>
-    entries.find((entry) => entry.day === day && entry.slot === slot);
+  const findEntries = (day: DayOfWeek, slot: MealSlot): MealPlanEntry[] =>
+    entries.filter((entry) => entry.day === day && entry.slot === slot);
+
+  const recipeName = (id: number): string =>
+    (recipesQuery.data ?? []).find((recipe) => Number(recipe.id) === id)?.name ??
+    `Menu #${id}`;
 
   const assign = (recipeId: string, target: SlotTarget, namaMenu: string) => {
     setActionError(null);
+    const replacing = replaceTarget !== null;
     assignMutation.mutate(
-      { weekId: DEFAULT_WEEK_ID, day: target.day, slot: target.slot, recipeId, note: "" },
+      {
+        weekId: DEFAULT_WEEK_ID,
+        day: target.day,
+        slot: target.slot,
+        recipeId,
+        note: "",
+        append: !replacing,
+        replaceEntryId: replaceTarget,
+      },
       {
         onSuccess: () => {
           closePicker();
+          setReplaceTarget(null);
           setPickerQuery("");
           toast.notify(
             "success",
-            `${namaMenu} masuk ke ${DAY_LABELS[target.day]}, ${MEAL_SLOT_LABELS[target.slot]}.`,
+            `${namaMenu} ${replacing ? "menggantikan hidangan" : "masuk"} di ${DAY_LABELS[target.day]}, ${MEAL_SLOT_LABELS[target.slot]}.`,
+          );
+        },
+        onError: (error) => setActionError(error.message),
+      },
+    );
+  };
+
+  const removePackage = async (day: DayOfWeek, slot: MealSlot, list: MealPlanEntry[]) => {
+    setActionError(null);
+    try {
+      for (const entry of list) {
+        await removeMutation.mutateAsync(entry.id);
+      }
+      toast.notify(
+        "success",
+        `Paket ${MEAL_SLOT_LABELS[slot]} hari ${DAY_LABELS[day]} dihapus.`,
+      );
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : "Gagal menghapus paket.");
+    }
+  };
+
+  const runGenerate = () => {
+    setActionError(null);
+    generateMutation.mutate(
+      { weekId: DEFAULT_WEEK_ID, scope: "keluarga", goal },
+      {
+        onSuccess: (data) => {
+          setGenerated(data);
+          toast.notify(
+            data.status === "ok" ? "success" : "danger",
+            data.status === "ok"
+              ? "Pratinjau rencana pekan siap diperiksa."
+              : data.reason ?? "Rencana pekan belum bisa disusun untuk parameter ini.",
+          );
+        },
+        onError: (error) => setActionError(error.message),
+      },
+    );
+  };
+
+  const applyGenerated = () => {
+    setActionError(null);
+    applyMutation.mutate(
+      { weekId: DEFAULT_WEEK_ID, scope: "keluarga", goal, mode: applyMode },
+      {
+        onSuccess: (result) => {
+          setGenerated(null);
+          toast.notify(
+            "success",
+            result.saved > 0
+              ? `${result.saved} hidangan ditambahkan ke jadwal pekan ini.`
+              : "Tidak ada slot kosong yang perlu diisi.",
           );
         },
         onError: (error) => setActionError(error.message),
@@ -265,6 +362,228 @@ export function MealPlannerBoard() {
       </div>
 
       <section
+        aria-labelledby="parameter-rencana-heading"
+        className="rounded-xl border border-brand-200/70 bg-brand-50/40 p-4 dark:border-brand-900/60 dark:bg-brand-950/20"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3
+              id="parameter-rencana-heading"
+              className="text-sm font-semibold text-stone-800 dark:text-stone-100"
+            >
+              Parameter Rencana
+            </h3>
+            <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+              Sumber data: Profil keluarga. Ubah data di sana agar rencana otomatis mengikuti.
+            </p>
+          </div>
+          <Link
+            href="/profile"
+            className="text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300"
+          >
+            Ubah di Profil
+          </Link>
+        </div>
+
+        {profileQuery.isPending ? (
+          <div className="mt-3 space-y-2" aria-busy="true">
+            <p role="status" className="sr-only">
+              Memuat profil…
+            </p>
+            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-4 w-1/2" />
+          </div>
+        ) : !profileComplete ? (
+          <div className="mt-3 space-y-2 text-xs text-stone-600 dark:text-stone-300">
+            <p>
+              Profil keluarga belum lengkap. Lengkapi anggota, anggaran harian, dan wilayah di
+              Profil sebelum menyusun rencana pekan otomatis — mesin tidak memakai angka bawaan
+              diam-diam.
+            </p>
+            <Link
+              href="/profile"
+              className="inline-flex font-semibold text-brand-700 hover:underline dark:text-brand-300"
+            >
+              Lengkapi Profil
+            </Link>
+          </div>
+        ) : (
+          <>
+            <dl className="mt-3 grid gap-x-4 gap-y-2 text-xs sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <dt className="text-stone-500 dark:text-stone-400">Anggota</dt>
+                <dd className="font-semibold text-stone-800 dark:text-stone-100">
+                  {profile!.members.length} orang
+                </dd>
+              </div>
+              <div>
+                <dt className="text-stone-500 dark:text-stone-400">Anggaran harian</dt>
+                <dd className="font-semibold tabular-nums text-stone-800 dark:text-stone-100">
+                  {formatRupiah(profile!.dailyBudget)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-stone-500 dark:text-stone-400">Waktu makan</dt>
+                <dd className="font-semibold text-stone-800 dark:text-stone-100">
+                  {profile!.mealsPerDay} kali sehari
+                </dd>
+              </div>
+              <div>
+                <dt className="text-stone-500 dark:text-stone-400">Alergi & pantangan</dt>
+                <dd className="font-semibold text-stone-800 dark:text-stone-100">
+                  {pantangan.length > 0 ? pantangan.join(", ") : "Tidak ada"}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+              <div className="w-full space-y-1.5 sm:max-w-xs">
+                <Label htmlFor="planner-goal">Tujuan gizi</Label>
+                <Select
+                  id="planner-goal"
+                  value={goal}
+                  onChange={(event) => setGoal(event.target.value as RecommendationGoal)}
+                >
+                  {RecommendationGoalSchema.options.map((option) => (
+                    <option key={option} value={option}>
+                      {GOAL_LABELS[option]}
+                    </option>
+                  ))}
+                </Select>
+                <p className="text-[11px] text-stone-500 dark:text-stone-400">
+                  {GOAL_DESCRIPTIONS[goal]}
+                </p>
+              </div>
+              <Button
+                intent="primary"
+                onClick={runGenerate}
+                loading={generateMutation.isPending}
+                className="sm:mb-5"
+              >
+                <Sparkles className="size-4" aria-hidden="true" />
+                Susun rencana pekan
+              </Button>
+            </div>
+          </>
+        )}
+      </section>
+
+      {generated ? (
+        <section
+          aria-labelledby="pratinjau-rencana-heading"
+          className="rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3
+                id="pratinjau-rencana-heading"
+                className="text-sm font-semibold text-stone-800 dark:text-stone-100"
+              >
+                Pratinjau rencana pekan
+              </h3>
+              <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+                Belum disimpan ke jadwal sampai Anda menekan Terapkan.
+              </p>
+            </div>
+            <Button
+              intent="ghost"
+              size="sm"
+              onClick={() => setGenerated(null)}
+              disabled={applyMutation.isPending}
+            >
+              Tutup
+            </Button>
+          </div>
+
+          {generated.warnings.length > 0 ? (
+            <ul className="mt-3 space-y-1 rounded-lg bg-harvest-50 px-3 py-2 text-xs text-harvest-900 dark:bg-harvest-950/30 dark:text-harvest-100">
+              {generated.warnings.map((warning) => (
+                <li key={warning}>• {warning}</li>
+              ))}
+            </ul>
+          ) : null}
+
+          {generated.status !== "ok" ? (
+            <div className="mt-3 space-y-2 text-xs text-stone-600 dark:text-stone-300">
+              <p className="font-semibold text-red-700 dark:text-red-300">
+                {generated.reason ?? "Rencana pekan belum bisa disusun untuk parameter ini."}
+              </p>
+              {generated.suggestion ? <p>{generated.suggestion}</p> : null}
+              {generated.minimumBudget !== null ? (
+                <p>
+                  Saran anggaran minimum:{" "}
+                  <strong className="tabular-nums">
+                    {formatRupiah(Math.ceil(generated.minimumBudget))}
+                  </strong>
+                  .{" "}
+                  <Link
+                    href="/profile"
+                    className="font-semibold text-brand-700 hover:underline dark:text-brand-300"
+                  >
+                    Sesuaikan di Profil
+                  </Link>
+                </p>
+              ) : null}
+            </div>
+          ) : (
+            <>
+              <div className="mt-3 space-y-2">
+                {generated.days.map((day) => (
+                  <div
+                    key={day.day}
+                    className="rounded-lg border border-stone-100 px-3 py-2 text-xs dark:border-stone-800"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-semibold text-stone-800 dark:text-stone-100">
+                        {DAY_LABELS[day.day]}
+                      </p>
+                      <p className="text-stone-500 tabular-nums dark:text-stone-400">
+                        {formatRupiah(Math.round(day.costPerDay))}
+                      </p>
+                    </div>
+                    <p className="mt-1 leading-relaxed text-stone-600 dark:text-stone-300">
+                      {day.items
+                        .map(
+                          (item) =>
+                            `${MEAL_SLOT_LABELS[item.slot]}: ${recipeName(item.recipeId)}`,
+                        )
+                        .join(" • ")}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 flex flex-col gap-3 border-t border-stone-100 pt-3 dark:border-stone-800 sm:flex-row sm:items-end sm:justify-between">
+                <div className="space-y-1.5">
+                  <Label htmlFor="planner-apply-mode">Cara menerapkan</Label>
+                  <Select
+                    id="planner-apply-mode"
+                    value={applyMode}
+                    onChange={(event) =>
+                      setApplyMode(event.target.value as "replace" | "fill_empty")
+                    }
+                  >
+                    <option value="replace">Ganti semua rencana pekan ini</option>
+                    <option value="fill_empty">Isi slot yang masih kosong</option>
+                  </Select>
+                  <p className="text-[11px] text-stone-500 dark:text-stone-400">
+                    Total biaya pratinjau {formatRupiah(Math.round(generated.totalCost))}
+                    {generated.dailyBudget
+                      ? ` dari anggaran pekan ${formatRupiah(Math.round(generated.dailyBudget * 7))}`
+                      : ""}
+                    .
+                  </p>
+                </div>
+                <Button onClick={applyGenerated} loading={applyMutation.isPending}>
+                  Terapkan ke jadwal
+                </Button>
+              </div>
+            </>
+          )}
+        </section>
+      ) : null}
+
+      <section
         aria-labelledby="rekap-heading"
         className="rounded-xl border border-stone-200 bg-stone-50 dark:border-stone-800"
       >
@@ -290,7 +609,7 @@ export function MealPlannerBoard() {
 
       {!target ? (
         <p className="text-xs text-stone-500 dark:text-stone-400">
-          Target gizi muncul setelah profil keluarga diisi atau rekomendasi dibuat di Explore.
+          Target gizi muncul setelah profil keluarga diisi atau rekomendasi dibuat di Jelajahi.
         </p>
       ) : null}
 
@@ -370,36 +689,90 @@ export function MealPlannerBoard() {
                   </span>
                 </th>
                 {MEAL_SLOTS.map((slot) => {
-                  const entry = findEntry(day, slot);
+                  const cellEntries = findEntries(day, slot);
+                  const openAdd = () => {
+                    setReplaceTarget(null);
+                    setPickerQuery("");
+                    openPicker({ day, slot });
+                  };
+                  const openReplace = (entryId: string) => {
+                    setReplaceTarget(entryId);
+                    setPickerQuery("");
+                    openPicker({ day, slot });
+                  };
                   return (
                     <td key={slot} className="border-r border-stone-200 px-1.5 py-1.5 align-top last:border-r-0 dark:border-stone-800">
-                      {entry ? (
-                        <div className="flex items-start justify-between gap-1 rounded-lg bg-brand-50 px-2 py-1.5">
-                          <div className="min-w-0">
-                            <Link
-                              href={`/recipes/${entry.recipe.id}`}
-                              title={entry.recipe.name}
-                              className="block truncate text-xs font-medium text-stone-800 hover:text-brand-700 hover:underline dark:text-stone-100 dark:hover:text-brand-300"
+                      {cellEntries.length > 0 ? (
+                        <div className="space-y-1">
+                          {cellEntries.map((entry) => (
+                            <div
+                              key={entry.id}
+                              className="flex items-start justify-between gap-1 rounded-lg bg-brand-50 px-2 py-1.5 dark:bg-brand-950/40"
                             >
-                              {entry.recipe.name}
-                            </Link>
-                            <span className="text-xs tabular-nums text-stone-600 dark:text-stone-300">
-                              {formatRupiah(entry.recipe.estimatedCost)}
-                            </span>
+                              <div className="min-w-0">
+                                <Link
+                                  href={`/recipes/${entry.recipe.id}`}
+                                  title={entry.recipe.name}
+                                  className="block truncate text-xs font-medium text-stone-800 hover:text-brand-700 hover:underline dark:text-stone-100 dark:hover:text-brand-300"
+                                >
+                                  {entry.recipe.name}
+                                </Link>
+                                <span className="text-xs tabular-nums text-stone-600 dark:text-stone-300">
+                                  {formatRupiah(entry.recipe.estimatedCost)}
+                                </span>
+                              </div>
+                              <div className="flex shrink-0 flex-col">
+                                <button
+                                  type="button"
+                                  onClick={() => openReplace(entry.id)}
+                                  title="Ganti hidangan"
+                                  aria-label={`Ganti ${entry.recipe.name}`}
+                                  className="rounded p-1.5 text-stone-400 transition hover:bg-white hover:text-brand-700 dark:hover:bg-stone-800 dark:hover:text-brand-300"
+                                >
+                                  <Pencil className="size-3" aria-hidden="true" />
+                                </button>
+                                <ConfirmButton
+                                  intent="ghost"
+                                  size="icon"
+                                  className="size-7 shrink-0 text-stone-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
+                                  title="Hapus dari jadwal?"
+                                  description={`${entry.recipe.name} di ${DAY_LABELS[day]}, ${MEAL_SLOT_LABELS[slot]} akan dihapus.`}
+                                  confirmLabel="Hapus"
+                                  aria-label={`Hapus ${entry.recipe.name} dari jadwal`}
+                                  loading={removeMutation.isPending && removeMutation.variables === entry.id}
+                                  onConfirm={() => remove(entry)}
+                                >
+                                  <Trash2 className="size-3.5" aria-hidden="true" />
+                                </ConfirmButton>
+                              </div>
+                            </div>
+                          ))}
+                          <div className="flex items-center justify-between gap-1 px-0.5">
+                            <button
+                              type="button"
+                              onClick={openAdd}
+                              title="Tambah hidangan ke paket"
+                              aria-label={`Tambah hidangan ${MEAL_SLOT_LABELS[slot]} hari ${DAY_LABELS[day]}`}
+                              className="flex items-center gap-0.5 rounded px-1 py-1 text-[10px] font-medium text-brand-700 hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-brand-950/40"
+                            >
+                              <Plus className="size-3" aria-hidden="true" />
+                              Tambah
+                            </button>
+                            {cellEntries.length > 1 ? (
+                              <ConfirmButton
+                                intent="ghost"
+                                size="sm"
+                                className="h-6 px-1 text-[10px] text-stone-500 hover:text-red-600"
+                                title="Hapus seluruh paket?"
+                                description={`Semua (${cellEntries.length}) hidangan di ${DAY_LABELS[day]}, ${MEAL_SLOT_LABELS[slot]} akan dihapus dari paket.`}
+                                confirmLabel="Hapus paket"
+                                loading={removeMutation.isPending}
+                                onConfirm={() => void removePackage(day, slot, cellEntries)}
+                              >
+                                Hapus paket
+                              </ConfirmButton>
+                            ) : null}
                           </div>
-                          <ConfirmButton
-                            intent="ghost"
-                            size="icon"
-                            className="size-8 shrink-0 text-stone-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
-                            title="Hapus dari jadwal?"
-                            description={`${entry.recipe.name} di ${DAY_LABELS[day]}, ${MEAL_SLOT_LABELS[slot]} akan dihapus.`}
-                            confirmLabel="Hapus"
-                            aria-label={`Hapus ${entry.recipe.name} dari jadwal`}
-                            loading={removeMutation.isPending && removeMutation.variables === entry.id}
-                            onConfirm={() => remove(entry)}
-                          >
-                            <Trash2 className="size-3.5" aria-hidden="true" />
-                          </ConfirmButton>
                         </div>
                       ) : (
                         <button
@@ -408,10 +781,7 @@ export function MealPlannerBoard() {
                             MEAL_SLOT_HINTS[slot] ? ` ${MEAL_SLOT_HINTS[slot]}` : ""
                           } hari ${DAY_LABELS[day]}`}
                           title="Tambah menu"
-                          onClick={() => {
-                            setPickerQuery("");
-                            openPicker({ day, slot });
-                          }}
+                          onClick={openAdd}
                           className="group flex h-11 w-full items-center justify-center rounded-lg text-stone-500 transition hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-600 sm:h-9 dark:text-stone-400 dark:hover:bg-brand-950/40 dark:hover:text-brand-300"
                         >
                           <Plus
@@ -437,16 +807,20 @@ export function MealPlannerBoard() {
           onOpenChange={(open) => {
             if (!open) {
               closePicker();
+              setReplaceTarget(null);
               setPickerQuery("");
             }
           }}
         >
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Pilih menu</DialogTitle>
+              <DialogTitle>{replaceTarget ? "Ganti hidangan" : "Tambah menu"}</DialogTitle>
               <DialogDescription>
                 {DAY_LABELS[pickerTarget.day]}, {MEAL_SLOT_LABELS[pickerTarget.slot]}
                 {MEAL_SLOT_HINTS[pickerTarget.slot] ? ` ${MEAL_SLOT_HINTS[pickerTarget.slot]}` : ""}.
+                {replaceTarget
+                  ? " Pilih hidangan pengganti; hidangan lain di paket tetap."
+                  : " Hidangan baru ditambahkan ke paket slot ini."}
                 {isSelinganSlot(pickerTarget.slot)
                   ? " Hanya menu berlabel Camilan atau Minuman."
                   : ""}

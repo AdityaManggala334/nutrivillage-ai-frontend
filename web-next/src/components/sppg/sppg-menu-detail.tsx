@@ -95,11 +95,11 @@ export function SppgMenuDetail({
             Menu tidak ditemukan
           </p>
           <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500">
-            Rincian menu dibaca dari paket yang sedang dibuka di tab ini. Kembali ke Explore, susun
+            Rincian menu dibaca dari paket yang sedang dibuka di tab ini. Kembali ke Jelajahi, susun
             ulang rekomendasi, lalu klik menunya.
           </p>
           <ButtonLink href="/sppg/explore" intent="secondary" className="mt-4">
-            Kembali ke Explore
+            Kembali ke Jelajahi
           </ButtonLink>
         </GlassCard>
       </div>
@@ -169,7 +169,7 @@ export function SppgMenuDetail({
           <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke Detail Paket
         </Link>
         <ButtonLink href="/sppg/meal-planner" intent="ghost" size="sm" className="ml-auto">
-          Buka Meal Planner
+          Buka Perencana Makan
         </ButtonLink>
       </div>
 

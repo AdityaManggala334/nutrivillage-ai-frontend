@@ -22,6 +22,8 @@ const AssignMealBodySchema = z.object({
   schoolId: z.string().min(1).nullish(),
   groupId: z.string().min(1).nullish(),
   component: SppgComponentSchema.nullish(),
+  append: z.boolean().optional(),
+  replaceEntryId: z.string().min(1).nullish(),
 });
 
 /** Jadwal kosong untuk sesi tanpa data di database (mis. tamu). */

@@ -4,25 +4,25 @@ import { Reveal } from "@/components/motion/reveal";
 const PILLARS = [
   {
     Icon: Salad,
-    title: "Nutrition",
+    title: "Gizi",
     weight: "40%",
     description: "Kandungan gizi (mengacu TKPI) dan kebutuhan tiap anggota keluarga.",
   },
   {
     Icon: Coins,
-    title: "Budget",
+    title: "Anggaran",
     weight: "30%",
     description: "Batas anggaran adalah kendala keras — menu yang melewatinya tidak direkomendasikan.",
   },
   {
     Icon: Leaf,
-    title: "Local Food",
+    title: "Pangan Lokal",
     weight: "15%",
     description: "Komoditas lokal Kabupaten Madiun diutamakan agar hemat dan mudah diperoleh.",
   },
   {
     Icon: Calendar,
-    title: "Seasonal Availability",
+    title: "Ketersediaan Musiman",
     weight: "15%",
     description: "Ketersediaan bahan per musim tanam sehingga bahan selalu segar.",
   },

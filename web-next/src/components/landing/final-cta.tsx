@@ -1,17 +1,16 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-mark";
 import { Reveal } from "@/components/motion/reveal";
 
 const MENU_LINKS = [
-  { label: "Explore Menu", href: "/explore" },
+  { label: "Jelajahi Menu", href: "/explore" },
   { label: "Katalog Menu", href: "/katalog" },
-  { label: "Meal Planner", href: "/meal-planner" },
+  { label: "Perencana Makan", href: "/meal-planner" },
   { label: "Artikel Gizi", href: "/artikel" },
 ] as const;
 
 const HELP_LINKS = [
-  { label: "FAQ", href: "/#faq" },
+  { label: "Pertanyaan Umum", href: "/#faq" },
   { label: "Tentang Kami", href: "/#tentang" },
   { label: "Untuk Masyarakat", href: "/#masyarakat" },
   { label: "Untuk SPPG", href: "/#sppg" },
@@ -42,11 +41,8 @@ export function FinalCta() {
                 menu yang sesuai anggaran bahan pangan Anda.
               </p>
               <div className="mt-9 flex flex-wrap justify-center gap-4">
-                <Link
-                  href="/login"
-                  className="landing-btn bg-white font-semibold text-forest hover:bg-cream"
-                >
-                  Mulai Sekarang <ArrowRight className="size-4" aria-hidden="true" />
+                <Link href="/login" className="landing-btn landing-btn-cta font-semibold">
+                  Mulai Sekarang
                 </Link>
                 <Link
                   href="/katalog"
