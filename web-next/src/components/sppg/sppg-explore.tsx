@@ -27,6 +27,7 @@ import { useSppgPlan } from "@/hooks/use-sppg-plan";
 import { useMealPlanEntryMutations } from "@/hooks/use-sppg-meal-plan";
 import { useRecipes } from "@/hooks/use-recipes";
 import { useSchools } from "@/hooks/use-schools";
+import { useSmartSticky } from "@/hooks/use-smart-sticky";
 import {
   DAYS,
   DAY_LABELS,
@@ -101,6 +102,7 @@ export function SppgExplore() {
   );
   const setContext = useSppgStore((state) => state.setContext);
   const { assign } = useMealPlanEntryMutations(DEFAULT_WEEK_ID);
+  const sticky = useSmartSticky<HTMLDivElement>();
 
   const [rows, setRows] = useState<RowInput[]>([]);
   const [templateSchoolId, setTemplateSchoolId] = useState("");
@@ -296,9 +298,15 @@ export function SppgExplore() {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_1fr]">
-      <GlassCard className="h-fit p-5">
-        <div className="space-y-5">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+      <div className="min-w-0">
+        <div
+          ref={sticky.ref}
+          style={sticky.top === null ? undefined : { top: sticky.top }}
+          className="lg:sticky"
+        >
+          <GlassCard className="p-5">
+            <div className="space-y-5">
           {/* Template dari Data Sekolah */}
           <div className="space-y-2">
             <Label htmlFor="template-school">Salin dari Data Sekolah</Label>
@@ -514,8 +522,10 @@ export function SppgExplore() {
           <Button fullWidth size="lg" loading={planQuery.isFetching} onClick={() => handleGenerate()}>
             <Sparkles className="size-4" aria-hidden="true" /> Hitung Rekomendasi
           </Button>
+            </div>
+          </GlassCard>
         </div>
-      </GlassCard>
+      </div>
 
       <div className="min-w-0">
         {assignedMsg ? (
